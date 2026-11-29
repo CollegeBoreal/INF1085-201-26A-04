@@ -1,18 +1,37 @@
-# INF1085 – Administration Linux
+# INF1085 - Plan de cours
 
-**Nom :** siham
-**Numéro étudiant :** 300153605
+## Informations personnelles
 
-Ce dépôt contient mes travaux et exercices du cours INF1085 – Administration Linux.
+**Nom et prénom :** Siham Ighmouracene  
+**Numéro étudiant :** 300153605  
+**Cours :** INF1085-201 Administration Linux  
 
-## Contenu
-- Commandes Linux
-- Gestion des fichiers et dossiers
-- Utilisateurs et groupes
-- Permissions
-- Réseau
-- Administration du système
+## Introduction
 
-## Session
-Session 3
-C:\Users\siham\OneDrive\Desktop\VS Code
+Ce cours nous permet de découvrir le système Linux et
+d'apprendre à administrer des serveurs.
+
+## Mes objectifs
+
+- Apprendre à utiliser le terminal Linux.
+- Installer et configurer des machines virtuelles.
+- Gérer les utilisateurs et les permissions.
+- Comprendre le fonctionnement des services réseau.
+- Apprendre à utiliser Proxmox et SSH.
+
+## Travaux pratiques
+
+Les travaux pratiques permettent d'appliquer les notions
+apprises en classe et de développer nos compétences en Linux.
+
+## Mes attentes 
+
+À la fin de ce cours, je souhaite être capable de gérer
+un serveur Linux de manière autonome et de résoudre
+les problèmes techniques courants.
+
+## Illustration
+
+![Linux](images/linux.jpeg)
+
+
