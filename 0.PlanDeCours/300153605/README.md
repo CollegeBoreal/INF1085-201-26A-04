@@ -29,3 +29,7 @@ apprises en classe et de développer nos compétences en Linux.
 À la fin de ce cours, je souhaite être capable de gérer
 un serveur Linux de manière autonome et de résoudre
 les problèmes techniques courants.
+
+## Illustration
+
+<img width="500" src="https://github.com/user-attachments/assets/a4a384bf-6c56-400d-8faf-32b0bd0bd331" />
