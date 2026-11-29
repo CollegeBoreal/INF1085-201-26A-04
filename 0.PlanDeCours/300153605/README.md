@@ -30,4 +30,8 @@ apprises en classe et de développer nos compétences en Linux.
 un serveur Linux de manière autonome et de résoudre
 les problèmes techniques courants.
 
+## Illustration
+
+![Linux](images/linux.jpeg)
+
 
