@@ -24,7 +24,7 @@ d'apprendre à administrer des serveurs.
 Les travaux pratiques permettent d'appliquer les notions
 apprises en classe et de développer nos compétences en Linux.
 
-## Mes attentes
+## Mes attentes 
 
 À la fin de ce cours, je souhaite être capable de gérer
 un serveur Linux de manière autonome et de résoudre
