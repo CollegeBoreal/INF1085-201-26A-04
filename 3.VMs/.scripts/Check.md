@@ -1,4 +1,4 @@
-# Precision au 29-11-2026 17:01
+# Precision au 29-11-2026 17:05
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -21,7 +21,7 @@
 | 3 | [300142636](../300142636/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/185518351?s=460&v=4' width=20 height=20></image>](https://github.com/murtada-Nmd) | ndiogoudioum@10.7.236.203 | [10.7.236.237](https://10.7.236.237:8006) | 101 | :white_check_mark: |
 | 4 | [300145955](../300145955/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501283?s=460&v=4' width=20 height=20></image>](https://github.com/arianemaeva03-star) | b300145955@10.7.236.204 | [10.7.236.237](https://10.7.236.237:8006) | 107 | :white_check_mark: |
 | 5 | [300150410](../300150410/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570554?s=460&v=4' width=20 height=20></image>](https://github.com/lahlou06) | lahloulachi@10.7.236.205 | [10.7.236.237](https://10.7.236.237:8006) | 104 | :white_check_mark: |
-| 6 | [300150468](../300150468/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939143?s=460&v=4' width=20 height=20></image>](https://github.com/sahebmohandsaid97-oss) | ubuntu@10.7.236.206 | [10.7.236.237](https://10.7.236.237:8006) | 105 | :no_entry: |
+| 6 | [300150468](../300150468/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939143?s=460&v=4' width=20 height=20></image>](https://github.com/sahebmohandsaid97-oss) | b300150468@10.7.236.206 | [10.7.236.237](https://10.7.236.237:8006) | 105 | :no_entry: |
 | 7 | [300150470](../300150470/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/277295412?s=460&v=4' width=20 height=20></image>](https://github.com/hacene-ifticene) | b300150470@10.7.236.207 | [10.7.236.237](https://10.7.236.237:8006) | 102 | :white_check_mark: |
 | 8 | [300150496](../300150496/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500876?s=460&v=4' width=20 height=20></image>](https://github.com/mohamedaymenmedjras-dev) | ubuntu@10.7.236.208 | [10.7.236.237](https://10.7.236.237:8006) | 0 | :no_entry: |
 | 9 | [300151483](../300151483/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570852?s=460&v=4' width=20 height=20></image>](https://github.com/arnauld-ttad) | b300151483@10.7.236.209 | [10.7.236.235](https://10.7.236.235:8006) | 106 | :white_check_mark: |
