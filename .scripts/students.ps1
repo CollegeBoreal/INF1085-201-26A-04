@@ -65,20 +65,17 @@ function New-Groups {
         $end = [Math]::Min($i + $Size - 1, $Items.Count - 1)
         $groups += ,@($Items[$i..$end])
     }
-
     return $groups
 }
 
 # --------------------------------------
 # BUILD STUDENT GROUPS
 # --------------------------------------
-
 $GROUPS = New-Groups -Items $STUDENTS -Size $GROUP_SIZE
 
 # --------------------------------------
 # SERVERS
 # --------------------------------------
-
 $SERVERS = @(
 "10.7.236.201|ubuntu|0"
 "10.7.236.202|b300142542|100"
