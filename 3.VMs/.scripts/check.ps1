@@ -1,96 +1,207 @@
 # --------------------------------------
-# Script pour accéder aux AD DS des étudiants et générer README.md
+# Validation INF1084 - Service SSH
 # --------------------------------------
 
-# Forcer UTF-8 dans tout le script
+# Forcer UTF-8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $PSDefaultParameterValues['Set-Content:Encoding'] = 'utf8'
 
-# Autorise toutes les IP pour les connexions WinRM
-Set-Item WSMan:\localhost\Client\TrustedHosts -Value "10.7.236.*" -Force
+# Pass parameter to students.ps1
+. ../.scripts/students.ps1
 
-# Charger la liste des VMs depuis students.ps1
-. ../.scripts/students.ps1 # le point suivi d'espace permet d'importer les variables
+# --------------------------------------
+# VALIDATION
+# --------------------------------------
 
-# Vérifier que $SERVERS existe
-if (-not $SERVERS) {
-    Write-Host "La variable `$SERVERS n'a pas été trouvée dans students.ps1" -ForegroundColor Red
+# Importer les fonctions
+. ../.scripts/functions.ps1
+. ../.scripts/commons.ps1
+
+# Importer les fonctions du lab
+. .scripts/functions.ps1
+
+if (-not $WINDOWS_SERVERS) {
+
+    Write-Host `
+        "La variable `$WINDOWS_SERVERS n'a pas été trouvée." `
+        -ForegroundColor Red
+
     exit
 }
 
-# Identifiants administrateur (local ou domaine)
-$User = "Administrator"
-# $Password = Read-Host -AsSecureString "Mot de passe de $User"
-$plain = 'Boreal@2026'
-$Password = ConvertTo-SecureString $plain -AsPlainText -Force
+if (-not $SERVERS) {
 
-# Préparer le contenu Markdown
+    Write-Host `
+        "La variable `$SERVERS n'a pas été trouvée." `
+        -ForegroundColor Red
+
+    exit
+}
+
+# --------------------------------------
+# README
+# --------------------------------------
+
 $timestamp = Get-Date -Format "dd-MM-yyyy HH:mm"
+
 $md = @()
+
 $md += "# Precision au $timestamp"
 $md += ""
-$md += "| Table des matieres            | Description                                             |"
-$md += "|-------------------------------|---------------------------------------------------------|"
-$md += "| :a: [Presence](#a-presence)   | L'etudiant.e a fait son travail    :heavy_check_mark:   |"
-$md += "| :b: [Precision](#b-precision) | L'etudiant.e a reussi son travail  :tada:               |"
-$md += ""
-$md += ":bulb: Le mot de passe Administrateur (en Anglais) de la VM est **Infra@2024**"
+
+$md += "| Table des matieres | Description |"
+$md += "|--------------------|-------------|"
+$md += "| :a: #a-presence | Verification SSH |"
+
 $md += ""
 $md += "## Legende"
 $md += ""
-$md += "| Signe              | Signification                 |"
-$md += "|--------------------|-------------------------------|"
-$md += "| :heavy_check_mark: | AD DS a ete installe          |"
-$md += "| :x:                | AD DS est inexistant          |"
-$md += "| :no_entry:         | Acces refuse                  |"
+
+$md += "| Symbole | Signification |"
+$md += "|----------|-------------|"
+$md += "| :white_check_mark: | Service SSH actif |"
+$md += "| :x: | Service SSH inactif |"
+$md += "| :no_entry: | Connexion SSH impossible |"
+
 $md += ""
-$md += "## :b: Precision"
+$md += "## :a: Presence"
 $md += ""
-$md += "| :hash: | Boreal :id: | :slot_machine: VM   | :tada:   |"
-$md += "|--------|-------------|---------------------|----------|"
 
-# Boucle sur chaque VM
-$i = 0
-$s = 0
-$counter = 1
+$md += "| # | Boreal :id: | :link: VM |  :link: PVE | VM :id: | :lock: SSH |"
+$md += "|---|-------------|-----------|------------|----------|------------|"
 
-foreach ($VM in $SERVERS) {
-    $URL = "[<image src='https://avatars0.githubusercontent.com/u/$($AVATARS[$i])?s=460&v=4' width=20 height=20></image>](https://github.com/$($IDS[$i]))"    
-    $id = $ETUDIANTS[$i]
-    $FILE = "$id/README.md"
-    $server = $SERVERS[$i]
+# --------------------------------------
+# Validation
+# --------------------------------------
 
-    Write-Host "Connexion à $VM ..." -ForegroundColor Cyan
-    try {
-        $Session = New-PSSession -ComputerName $VM -Credential (New-Object PSCredential ($User, $Password))
-        
-        # Vérifier le service AD DS (NTDS)
-        $ADStatus = Invoke-Command -Session $Session -ScriptBlock {
-            $svc = Get-Service -Name NTDS -ErrorAction SilentlyContinue
-            if ($svc) { $svc.Status } else { -1 }
+$StudentsPerPVE = 8
+
+$SuccessCount = 0
+$Counter = 1
+
+for ($PveIndex = 0; $PveIndex -lt $WINDOWS_SERVERS.Count; $PveIndex++) {
+
+    $PveHost = $WINDOWS_SERVERS[$PveIndex]
+
+    Write-Host ""
+    Write-Host "Analyse du groupe associé à $PveHost ..." `
+        -ForegroundColor Cyan
+
+    $StartIndex = $PveIndex * $StudentsPerPVE
+
+    $EndIndex = [Math]::Min(
+        $StartIndex + $StudentsPerPVE - 1,
+        $STUDENTS.Count - 1
+    )
+
+    for ($i = $StartIndex; $i -le $EndIndex; $i++) {
+
+        $parts = $STUDENTS[$i] -split '\|'
+
+        $StudentID = $parts[0]
+        $GitHubID  = $parts[1]
+        $AvatarID  = $parts[2]
+
+        $url = Get-GitHubAvatarLink `
+            -GitHubID $GitHubID `
+            -AvatarID $AvatarID
+
+        #
+        # Format SERVERS:
+        # 10.7.236.196|ayoub|101
+        #
+
+        $server_parts = $SERVERS[$i] -split '\|'
+
+        $VmIP   = $server_parts[0]
+        $VmUser = $server_parts[1]
+        $VmId   = $server_parts[2]
+
+        $PveUrl = "https://$($PveHost):8006"
+
+        Write-Host ""
+        Write-Host `
+            "Verification SSH sur $VmUser@$VmIP ..." `
+            -ForegroundColor Yellow
+
+        try {
+
+            $SSHStatus = ssh `
+                -i ~/.ssh/b300098957@ramena `
+                -o ConnectTimeout=10 `
+                -o BatchMode=yes `
+                "$VmUser@$VmIP" `
+                "systemctl is-active ssh 2>/dev/null"
+
+            if ($LASTEXITCODE -eq 255) {
+                throw "Connexion SSH impossible"
+            }
+
+            $SSHStatus = $SSHStatus.Trim()
+
+            if ($SSHStatus -eq "active") {
+
+                $Status = ":white_check_mark:"
+
+                $SuccessCount++
+
+                Write-Host `
+                    "Étudiant $StudentID : SSH actif" `
+                    -ForegroundColor Green
+            }
+            else {
+
+                $Status = ":x:"
+
+                Write-Host `
+                    "Étudiant $StudentID : SSH inactif" `
+                    -ForegroundColor Red
+            }
+
+        }
+        catch {
+
+            $Status = ":no_entry:"
+
+            Write-Host `
+                "Étudiant $StudentID : SSH inaccessible" `
+                -ForegroundColor Red
+
         }
 
-        $statusIcon = if ($ADStatus -eq 4) { ":heavy_check_mark:"; $s++ } else { ":x:" }
+        $md += "| $Counter | [$StudentID](../$StudentID/README.md) :point_right: $url | $VmUser@$VmIP | [$PveHost]($PveUrl) | $VmId | $Status |"
 
-        # Ajouter la ligne Markdown
-        $md += "| $counter | [$id](../$FILE) $URL | $VM | $statusIcon |"
-
-        # Fermer la session
-        Remove-PSSession $Session
+        $Counter++
     }
-    catch {
-        Write-Host "Échec de connexion à $VM : $($_.Exception.Message)" -ForegroundColor Red
-        $md += "| $counter | [$id](../$FILE) $URL | $VM | :no_entry: |"
-    }
-    $i++
-    $counter++
-    $COUNT = "\$\\frac{$s}{$i}$"
-    $STATS = [math]::Round(($s * 100) / $i, 2)
-    $SUM = "\$\displaystyle\sum_{i=1}^{$i} s_i$"
 }
 
-$md += "| :abacus: | $COUNT = $STATS% | | $SUM = $s |"
+# --------------------------------------
+# Résumé
+# --------------------------------------
 
-# Exporter le README.md
-$md | Set-Content -Path ".scripts/Check.md" -Encoding UTF8
-Write-Host "README.md généré avec succès !" -ForegroundColor Green
+$TotalStudents = $Counter - 1
+$md += Write-Summary -SuccessCount $SuccessCount -TotalCount $TotalStudents
+
+
+# --------------------------------------
+# Export
+# --------------------------------------
+
+$OutputFile = ".scripts/Check.md"
+
+$md | Out-File `
+    -FilePath $OutputFile `
+    -Encoding utf8
+
+Write-Host ""
+Write-Host `
+    "README.md généré avec succès !" `
+    -ForegroundColor Green
+
+Write-Host `
+    "$SuccessCount / $TotalStudents étudiants ont SSH actif." `
+    -ForegroundColor Green
+
+Write-Host `
+    "Fichier : $OutputFile" `
+    -ForegroundColor Yellow
