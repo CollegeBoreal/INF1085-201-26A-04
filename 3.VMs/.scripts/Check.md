@@ -1,4 +1,4 @@
-# Precision au 29-11-2026 16:51
+# Precision au 29-11-2026 17:01
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -18,7 +18,7 @@
 |---|-------------|-----------|------------|----------|------------|
 | 1 | [300139389](../300139389/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/583231?s=460&v=4' width=20 height=20></image>](https://github.com/octocat) | ubuntu@10.7.236.201 | [10.7.236.237](https://10.7.236.237:8006) | 0 | :no_entry: |
 | 2 | [300142542](../300142542/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/157492270?s=460&v=4' width=20 height=20></image>](https://github.com/anouarairn) | b300142542@10.7.236.202 | [10.7.236.237](https://10.7.236.237:8006) | 100 | :white_check_mark: |
-| 3 | [300142636](../300142636/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/185518351?s=460&v=4' width=20 height=20></image>](https://github.com/murtada-Nmd) | b300142636@10.7.236.203 | [10.7.236.237](https://10.7.236.237:8006) | 101 | :no_entry: |
+| 3 | [300142636](../300142636/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/185518351?s=460&v=4' width=20 height=20></image>](https://github.com/murtada-Nmd) | ndiogoudioum@10.7.236.203 | [10.7.236.237](https://10.7.236.237:8006) | 101 | :white_check_mark: |
 | 4 | [300145955](../300145955/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501283?s=460&v=4' width=20 height=20></image>](https://github.com/arianemaeva03-star) | b300145955@10.7.236.204 | [10.7.236.237](https://10.7.236.237:8006) | 107 | :white_check_mark: |
 | 5 | [300150410](../300150410/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570554?s=460&v=4' width=20 height=20></image>](https://github.com/lahlou06) | lahloulachi@10.7.236.205 | [10.7.236.237](https://10.7.236.237:8006) | 104 | :white_check_mark: |
 | 6 | [300150468](../300150468/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939143?s=460&v=4' width=20 height=20></image>](https://github.com/sahebmohandsaid97-oss) | ubuntu@10.7.236.206 | [10.7.236.237](https://10.7.236.237:8006) | 105 | :no_entry: |
@@ -48,4 +48,4 @@
 | 30 | [300157440](../300157440/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231572368?s=460&v=4' width=20 height=20></image>](https://github.com/Houssam-eddinerachdi) | b300157440@10.7.236.230 | [10.7.236.240](https://10.7.236.240:8006) | 106 | :no_entry: |
 | 31 | [300157736](../300157736/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500022?s=460&v=4' width=20 height=20></image>](https://github.com/souhilaazzouz036-tech) | ubuntu@10.7.236.231 | [10.7.236.240](https://10.7.236.240:8006) | 0 | :no_entry: |
 | 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | ubuntu@10.7.236.232 | [10.7.236.240](https://10.7.236.240:8006) | 105 | :no_entry: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{32} s_i\$ = 13 📈 40.62% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{32} s_i\$ = 14 📈 43.75% |
