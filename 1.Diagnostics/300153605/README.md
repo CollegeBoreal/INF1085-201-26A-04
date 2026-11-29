@@ -13,7 +13,7 @@ Le problème concerne principalement le deuxième socket du processeur (CPU2), q
 
 L'objectif du laboratoire était de trouver l'origine de la panne et de vérifier le fonctionnement des composants du serveur.
 
-![Intérieur du serveur](images/photo1.jpg)
+![Intérieur du serveur](images/01_serveur.jpeg)
 
 *Figure 1 : Composants internes du serveur HP ProLiant DL360 G6.*
 
@@ -29,7 +29,7 @@ Trois situations sont possibles :
 - Socket endommagé : réparation spécialisée ou remplacement.
 - Dommages importants : remplacement de la carte mère.
 
-![Socket du processeur](images/photo2.jpg)
+![Socket du processeur](images/02_broches_socket.jpeg)
 
 *Figure 2 : Inspection des broches du socket.*
 
@@ -54,7 +54,7 @@ Le test proposé consiste à retirer le processeur du Socket 2 et à l'installer
 - Une alimentation fonctionnelle.
 - Un système de refroidissement correctement installé.
 
-![Manipulation du serveur](images/photo3.jpg)
+![Manipulation du serveur](images/03_manipulation_processeur.jpeg)
 
 *Figure 3 : Manipulation des composants internes du serveur.*
 
@@ -75,7 +75,7 @@ Le serveur reconnaît correctement un processeur Intel Xeon E5540.
 
 Cependant, ce résultat ne permet pas de confirmer que le deuxième socket est défectueux.
 
-![Informations du BIOS](images/photo4.jpg)
+![Informations du BIOS](images/04_demarrage_bios.jpeg)
 
 *Figure 4 : Détection du processeur dans le BIOS.*
 
@@ -92,7 +92,7 @@ Nous avons consulté les informations du BIOS pour vérifier la mémoire RAM.
 
 Le serveur reconnaît correctement une barrette de mémoire RAM de 8 Go.
 
-![Diagnostic RAM](images/photo5.jpg)
+![Diagnostic RAM](images/05_diagnostic_memoire.jpeg)
 
 *Figure 5 : Vérification de la mémoire RAM.*
 
@@ -114,7 +114,7 @@ Cette erreur indique que le serveur n'a pas réussi à démarrer depuis le rése
 
 Elle ne signifie pas nécessairement que le processeur est défectueux.
 
-![Erreur PXE](images/photo6.jpg)
+![Erreur PXE](images/06_erreur_pxe.jpeg)
 
 *Figure 6 : Message d'erreur pendant le démarrage.*
 
@@ -126,7 +126,7 @@ Nous avons utilisé la commande :
 
 Cette commande permet d'afficher les informations du processeur reconnu par Linux.
 
-![Commande lscpu](images/photo7.jpg)
+![Commande lscpu](images/07_processeur_linux.jpeg)
 
 *Figure 7 : Informations du processeur sous Linux.*
 
