@@ -1,0 +1,11 @@
+[Unit]
+Description=CyberLab - Actualisation automatique Fail2ban
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+AccuracySec=10s
+Unit=cyberlab-fail2ban-collector.service
+
+[Install]
+WantedBy=timers.target
