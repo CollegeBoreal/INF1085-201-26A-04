@@ -31,7 +31,7 @@ Nous avons appuyé sur F11 pour accéder au menu de démarrage, puis sélectionn
 
 ![Initialisation du serveur](images/powercalibration.jpeg)
 
-![Menu de démarrage](images/bootmenu(1).jpeg)
+![Menu de démarrage](images/bootmenu.jpeg)
 
 ## 4. Modification des paramètres GRUB
 
@@ -43,9 +43,9 @@ Nous avons ajouté le paramètre :
 
 Ce paramètre permet d'éviter certains problèmes graphiques pendant le démarrage sur un ancien serveur.
 
-![Menu Proxmox](images/proxmoxboot(1).jpeg)
+![Menu Proxmox](images/proxmoxboot.jpeg)
 
-![Configuration GRUB](images/grubnomodeset(1).jpeg)
+![Configuration GRUB](images/grubnomodeset.jpeg)
 
 ## 5. Initialisation de Proxmox
 
@@ -53,9 +53,9 @@ Le programme d'installation a chargé les pilotes et détecté les composants ma
 
 Nous avons ensuite accepté les conditions d'utilisation.
 
-![Initialisation Proxmox](images/proxmoxstartup(1).jpeg)
+![Initialisation Proxmox](images/proxmoxstartup.jpeg)
 
-![Conditions d'utilisation](images/eula(1).jpeg)
+![Conditions d'utilisation](images/eula.jpeg)
 
 ## 6. Sélection du disque
 
@@ -63,7 +63,7 @@ Nous avons sélectionné le disque SSD NVMe de 1024 Go pour installer Proxmox.
 
 Nous avons conservé le système de fichiers ext4.
 
-![Sélection du disque](images/defaultdiskselection(1).jpeg)
+![Sélection du disque](images/defaultdiskselection.jpeg)
 
 ## 7. Configuration du compte administrateur
 
@@ -71,7 +71,7 @@ Nous avons configuré le mot de passe du compte root ainsi que l'adresse courrie
 
 Le compte root permet d'administrer le serveur et de gérer les machines virtuelles.
 
-![Configuration administrateur](images/credentials(1).jpeg)
+![Configuration administrateur](images/credentials.jpeg)
 
 ## 8. Configuration du réseau
 
@@ -88,7 +88,7 @@ Nous avons attribué une adresse IP statique au serveur selon les paramètres fo
 
 L'adresse IP statique permet d'accéder facilement au serveur depuis un autre ordinateur.
 
-![Configuration réseau](images/networkconfig(1).jpeg)
+![Configuration réseau](images/networkconfig.jpeg)
 
 ## 9. Lancement de l'installation
 
@@ -96,9 +96,9 @@ Nous avons vérifié le résumé de la configuration avant de lancer l'installat
 
 Proxmox a préparé le disque et installé les paquets nécessaires.
 
-![Résumé de la configuration](images/installationsummary(1).jpeg)
+![Résumé de la configuration](images/installationsummary.jpeg)
 
-![Installation en cours](images/installprogress(1).jpeg)
+![Installation en cours](images/installprogress.jpeg)
 
 ## 10. Problème rencontré
 
@@ -108,7 +108,7 @@ Cette erreur a interrompu l'installation. Nous avons effectué une nouvelle tent
 
 La cause exacte de cette erreur n'a pas été identifiée.
 
-![Erreur d'installation](images/installationfailed(1).jpeg)
+![Erreur d'installation](images/installationfailed.jpeg)
 
 ## 11. Installation réussie
 
@@ -120,7 +120,7 @@ L'adresse de l'interface d'administration est :
 
 Cette interface permet de gérer le serveur, le stockage et les machines virtuelles.
 
-![Installation réussie](images/installsuccess(1).jpeg)
+![Installation réussie](images/installsuccess.jpeg)
 
 ## 12. Connexion au serveur
 
@@ -128,7 +128,7 @@ Après le redémarrage, nous nous sommes connectés avec le compte administrateu
 
 Nous avons obtenu l'accès au terminal Linux du serveur server239, ce qui confirme que le système a correctement démarré.
 
-![Connexion au serveur](images/consolelogin(1).jpeg)
+![Connexion au serveur](images/consolelogin.jpeg)
 
 ## 13. Test de connectivité
 
@@ -138,7 +138,7 @@ Nous avons exécuté la commande suivante :
 
 Nous avons reçu plusieurs réponses de la passerelle, ce qui confirme que le serveur communique correctement avec celle-ci.
 
-![Test de connectivité](images/1(4).jpeg)
+![Test de connectivité](images/1.jpeg)
 
 ## 14. Vérification du matériel
 
