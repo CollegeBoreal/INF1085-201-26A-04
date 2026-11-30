@@ -93,9 +93,7 @@ pveum acl list
 
 Dans le navigateur : `https://10.7.236.240:8006`, utilisateur `B300158383`, royaume **Linux PAM standard authentication**.
 
-![Connexion Web](images/04-web-login.png)
-
-*Figure 4 — Interface Web ouverte avec `B300158383@pam` (nom affiché en haut à droite). Capture à ajouter après `passwd`.*
+> Étape à faire après `passwd B300158383` : connexion à l'interface Web avec `B300158383@pam`.
 
 ## 7. Connexion SSH par clé
 
@@ -109,9 +107,7 @@ ssh B300158383@10.7.236.240
 
 À la dernière commande, aucun mot de passe n'est demandé : l'authentification se fait par la clé publique copiée dans `~/.ssh/authorized_keys` du serveur.
 
-![SSH par clé](images/05-ssh-cle.png)
-
-*Figure 5 — Connexion SSH sans mot de passe. Capture à ajouter après `ssh-copy-id`.*
+> Étape à faire depuis mon poste : `ssh-copy-id`, puis connexion sans mot de passe.
 
 ## 8. Vérifications
 
