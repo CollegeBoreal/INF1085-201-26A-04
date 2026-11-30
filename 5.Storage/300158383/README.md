@@ -17,6 +17,7 @@
 1. [Objectifs](#1-objectifs)
 2. [Notions importantes](#2-notions-importantes)
 3. [Préparer le NVMe et créer `nvme-storage`](#3-partie-1--préparer-le-nvme-et-créer-nvme-storage)
+   - [Partie 2 — Déplacer la VM 104 vers `nvme-storage`](#3bis-partie-2--déplacer-la-vm-104-vers-nvme-storage)
 4. [Problèmes rencontrés](#4-problèmes-rencontrés)
 5. [Questions de réflexion](#5-questions-de-réflexion)
 6. [Conclusion](#6-conclusion)
@@ -137,6 +138,91 @@ pvesm status
 
 *Figure 6 — `pvs`, `vgs`, `lvs` puis `pvesm status` : `nvme-storage` est actif.*
 
+## 3bis. Partie 2 — Déplacer la VM 104 vers `nvme-storage`
+
+Le stockage `nvme-storage` est prêt (partie 1). Le disque de ma VM 104 est encore sur `local-lvm`, c'est-à-dire sur le disque `sda` de 273,4 Go, qui contient aussi le système Proxmox et les autres VM. Je le déplace sur le NVMe, plus rapide et presque vide.
+
+### 3bis.1 Identifier la VM et son disque
+
+```bash
+qm list
+qm config 104
+```
+
+`qm list` montre la VM **104 (salma)**, `running`, 2048 Mo de RAM, disque de démarrage de 32 Go. `qm config 104` indique `scsi0: local-lvm:vm-104-disk-0,iothread=1,size=32G` : le disque est encore sur `local-lvm`.
+
+![VM 104 avant le déplacement](images/07-vm104-avant.png)
+
+*Figure 7 — `qm config 104` : le disque est sur `local-lvm`.*
+
+### 3bis.2 Déplacer le disque
+
+```bash
+qm move_disk 104 scsi0 nvme-storage --delete 1
+```
+
+| Élément | Rôle |
+|---|---|
+| `104` | Numéro de la VM |
+| `scsi0` | Disque à déplacer |
+| `nvme-storage` | Stockage de destination (LVM-Thin sur le NVMe) |
+| `--delete 1` | Supprime l'ancienne copie sur `local-lvm` une fois la copie terminée |
+
+La copie se fait bloc par bloc et peut se faire VM allumée : Proxmox recopie les écritures en cours puis bascule le disque.
+
+![Début du déplacement](images/08-move-disk.png)
+
+*Figure 8 — Proxmox crée `nvme-storage:vm-104-disk-0` dans `nvme-vg`, puis lance le miroir `drive-scsi0`.*
+
+![Fin du déplacement](images/08b-move-disk-fin.png)
+
+*Figure 8b — 32,0 Gio copiés en 1 min 23 s, `mirror-job finished`, puis `removing source volume 'local-lvm:vm-104-disk-0'` : l'ancienne copie est supprimée.*
+
+La copie s'est faite **VM allumée** : Proxmox utilise un miroir de bloc (`drive mirror`), qui recopie les écritures pendant le transfert puis bascule le disque.
+
+### 3bis.3 Vérifier le résultat
+
+```bash
+qm config 104
+pvesm list nvme-storage
+pvesm list local-lvm
+pvesm status
+```
+
+```text
+scsi0: nvme-storage:vm-104-disk-0,iothread=1,size=32G
+Volid                        Format  Type     Size         VMID
+nvme-storage:vm-104-disk-0   raw     images   34359738368  104
+0                                   <- aucun disque vm-104 sur local-lvm
+status: running
+Name          Type     Status  Total (KiB)  Used (KiB)  Available (KiB)  %
+local         dir      active     80028220     5080548         70836724   6.35%
+local-lvm     lvmthin  active    175005696    38343747        136661948  21.91%
+nvme-storage  lvmthin  active    999956480    64397197        935559282   6.44%
+```
+
+| Vérification | Attendu | Résultat |
+|---|---|---|
+| `qm config 104` | `scsi0: nvme-storage:vm-104-disk-0` | ✅ |
+| `pvesm list nvme-storage` | `vm-104-disk-0` listé (32 Gio) | ✅ |
+| `pvesm list local-lvm` | Plus de disque `vm-104` | ✅ (0) |
+| `qm status 104` | La VM tourne toujours | ✅ `running` |
+| `pvesm status` | `local-lvm` libéré | ✅ 28,55 % → 21,91 % |
+
+![VM 104 après le déplacement](images/09-vm104-apres.png)
+
+*Figure 9 — Le disque de la VM 104 est sur `nvme-storage`, et `local-lvm` est libéré.*
+
+### 3bis.4 Avant / après
+
+```text
+Avant                         Après
+local-lvm (sda)               nvme-storage (nvme0n1)
+   └── vm-104-disk-0             └── vm-104-disk-0
+```
+
+Le disque `sda` garde le système Proxmox et les autres VM, tandis que ma VM profite du NVMe. L'option `--delete 1` a libéré la place sur `local-lvm`.
+
 ## 4. Problèmes rencontrés
 
 | Problème | Cause | Correction |
@@ -172,5 +258,5 @@ Il est beaucoup plus rapide (débit et latence), ce qui améliore les performanc
 
 ## 6. Conclusion
 
-Le disque NVMe de `server1` a été nettoyé (`wipefs`), partitionné en GPT, puis transformé en PV, VG `nvme-vg` et thin pool `data`. Le stockage `nvme-storage` (lvmthin) est actif dans Proxmox (`pvesm status`).
+Le disque NVMe de `server1` a été nettoyé (`wipefs`), partitionné en GPT, puis transformé en PV, VG `nvme-vg` et thin pool `data`. Le stockage `nvme-storage` (lvmthin) est actif dans Proxmox (`pvesm status`). Dans la partie 2, le disque de 32 Go de ma VM 104 a été déplacé à chaud sur `nvme-storage` avec `qm move_disk ... --delete 1`. La VM est restée en marche, et `local-lvm` a été libéré : son occupation est passée de 28,55 % à 21,91 %.
 
