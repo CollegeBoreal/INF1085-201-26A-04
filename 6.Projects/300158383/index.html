@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire INF1085 - Salma Baali</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; color: #1d2733; }
+  h1 { color: #0b5d8a; margin-bottom: 4px; }
+  .sous { color: #5a6b7b; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+  th, td { border: 1px solid #cfd8e0; padding: 8px 10px; text-align: left; }
+  th { background: #eef4f8; }
+  .ok { color: #1b7f3b; font-weight: 600; }
+  footer { margin-top: 28px; color: #5a6b7b; font-size: .9em; }
+</style>
+</head>
+<body>
+<h1>Laboratoire INF1085</h1>
+<p class="sous">Salma Baali (300158383) - Administration Linux - College Boreal - servi par Nginx sur la VM 104</p>
+
+<table>
+  <tr><th>#</th><th>Activite</th><th>Ce que j'ai mis en place</th><th>Etat</th></tr>
+  <tr><td>1</td><td>Diagnostics</td><td>Inventaire materiel du serveur HP DL360 G7</td><td class="ok">Fait</td></tr>
+  <tr><td>2</td><td>Proxmox</td><td>Installation de Proxmox VE sur server1 (10.7.236.240)</td><td class="ok">Fait</td></tr>
+  <tr><td>3</td><td>VMs</td><td>Creation de la VM 104 et acces SSH par cle</td><td class="ok">Fait</td></tr>
+  <tr><td>4</td><td>Root</td><td>Compte administrateur individuel B300158383@pam</td><td class="ok">Fait</td></tr>
+  <tr><td>5</td><td>Storage</td><td>Stockage nvme-storage (LVM-Thin) et disque de la VM 104 deplace</td><td class="ok">Fait</td></tr>
+  <tr><td>6</td><td>Projet</td><td>Ce site web, publie par Nginx</td><td class="ok">En ligne</td></tr>
+</table>
+
+<footer>Page statique deployee dans /var/www/html - verification : systemctl is-active nginx</footer>
+</body>
+</html>
