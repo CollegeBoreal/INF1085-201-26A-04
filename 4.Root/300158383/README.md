@@ -82,17 +82,34 @@ Dans le navigateur : `https://10.7.236.240:8006`, utilisateur `B300158383`, roya
 
 ### 7. Connexion SSH par clé
 
-Sur mon poste :
+La paire de clés `ed25519` est générée sur mon poste Windows, puis la clé publique est ajoutée au compte `B300158383` de `server1`, avec les bonnes permissions :
 
-```bash
-ssh-keygen -t ed25519 -C "B300158383"
-ssh-copy-id B300158383@10.7.236.240
-ssh B300158383@10.7.236.240
+```powershell
+ssh-keygen -t ed25519 -f $env:USERPROFILE\.ssh\id_ed25519
+Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
 ```
 
-À la dernière commande, aucun mot de passe n'est demandé : l'authentification se fait par la clé publique copiée dans `~/.ssh/authorized_keys` du serveur.
+```bash
+# sur server1, en root
+install -d -m 700 -o B300158383 -g B300158383 /home/B300158383/.ssh
+echo 'ssh-ed25519 AAAA… B300158383@boreal' >> /home/B300158383/.ssh/authorized_keys
+chown B300158383:B300158383 /home/B300158383/.ssh/authorized_keys
+chmod 600 /home/B300158383/.ssh/authorized_keys
+ssh-keygen -lf /home/B300158383/.ssh/authorized_keys
+```
 
-> Étape à faire depuis mon poste : `ssh-copy-id`, puis connexion sans mot de passe.
+```text
+-rw------- 1 B300158383 B300158383 99 Dec  1 04:02 authorized_keys
+256 SHA256:eyX1dNRmizCoBU1ws7jsxBDPpJovqh0WCLndh7jdmLg B300158383@boreal (ED25519)
+```
+
+Test depuis mon poste : aucun mot de passe n'est demandé.
+
+```text
+PS C:\Users\Lenovo> ssh B300158383@10.7.236.240 "whoami; hostname"
+B300158383
+server1
+```
 
 ## 8. Vérifications
 
@@ -114,7 +131,7 @@ uid=1005(B300158383) gid=1005(B300158383) groups=1005(B300158383),100(users)
 | `pveum user list` | `B300158383@pam` est listé | ✅ |
 | `pveum acl list` | `Administrator` sur `/` | ✅ |
 | Interface Web | Connexion réussie avec mon compte | ⏳ après `passwd` |
-| `ssh B300158383@10.7.236.240` | Aucun mot de passe demandé | ⏳ après `ssh-copy-id` |
+| `ssh B300158383@10.7.236.240` | Aucun mot de passe demandé | ✅ `B300158383` / `server1` |
 
 ## 9. Problèmes rencontrés
 
@@ -124,4 +141,4 @@ uid=1005(B300158383) gid=1005(B300158383) groups=1005(B300158383),100(users)
 
 ## 10. Conclusion
 
-J'ai maintenant un compte personnel `B300158383@pam` avec le rôle `Administrator`, une connexion Web à mon nom et un accès SSH par clé. Mes actions sur `server1` sont traçables, et le compte `root` reste réservé aux urgences.
+J'ai maintenant un compte personnel `B300158383@pam` avec le rôle `Administrator` et un accès SSH par clé ed25519 qui fonctionne sans mot de passe. Mes actions sur `server1` sont traçables, et le compte `root` reste réservé aux urgences. La connexion à l'interface Web sera possible dès que le mot de passe du compte sera défini avec `passwd`.
