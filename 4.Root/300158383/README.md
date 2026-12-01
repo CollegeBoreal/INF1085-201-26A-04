@@ -76,9 +76,23 @@ Capture 3 · `pveum acl list` : path `/`, rôle `Administrator`, type `user`, `B
 
 ### 6. Connexion à l'interface Web
 
-Dans le navigateur : `https://10.7.236.240:8006`, utilisateur `B300158383`, royaume **Linux PAM standard authentication**.
+Le mot de passe du compte Linux est défini sur `server1` :
 
-> Étape à faire après `passwd B300158383` : connexion à l'interface Web avec `B300158383@pam`.
+```bash
+passwd B300158383
+passwd -S B300158383
+```
+
+```text
+passwd: password updated successfully
+B300158383 P 2026-12-01 0 99999 7 -1
+```
+
+Dans le navigateur : `https://10.7.236.240:8006`, utilisateur `B300158383`, royaume **Linux PAM standard authentication**. Une fois connectée, l'interface affiche **B300158383@pam** en haut à droite, et le rôle `Administrator` donne accès au nœud `server1`, aux VM et aux stockages.
+
+![Capture 4](images/04-connexion-web.png)
+
+Capture 4 · Interface Web de Proxmox VE 9.2.2 ouverte avec le compte `B300158383@pam` : nœud `server1`, VM et stockages visibles.
 
 ### 7. Connexion SSH par clé
 
@@ -130,7 +144,7 @@ uid=1005(B300158383) gid=1005(B300158383) groups=1005(B300158383),100(users)
 | `id B300158383` | Le compte Linux existe | ✅ |
 | `pveum user list` | `B300158383@pam` est listé | ✅ |
 | `pveum acl list` | `Administrator` sur `/` | ✅ |
-| Interface Web | Connexion réussie avec mon compte | ⏳ après `passwd` |
+| Interface Web | Connexion réussie avec mon compte | ✅ `B300158383@pam` |
 | `ssh B300158383@10.7.236.240` | Aucun mot de passe demandé | ✅ `B300158383` / `server1` |
 
 ## 9. Problèmes rencontrés
@@ -141,4 +155,4 @@ uid=1005(B300158383) gid=1005(B300158383) groups=1005(B300158383),100(users)
 
 ## 10. Conclusion
 
-J'ai maintenant un compte personnel `B300158383@pam` avec le rôle `Administrator` et un accès SSH par clé ed25519 qui fonctionne sans mot de passe. Mes actions sur `server1` sont traçables, et le compte `root` reste réservé aux urgences. La connexion à l'interface Web sera possible dès que le mot de passe du compte sera défini avec `passwd`.
+J'ai maintenant un compte personnel `B300158383@pam` avec le rôle `Administrator`, une connexion Web à mon nom et un accès SSH par clé ed25519 qui fonctionne sans mot de passe. Mes actions sur `server1` sont traçables, et le compte `root` reste réservé aux urgences.
