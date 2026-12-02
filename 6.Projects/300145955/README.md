@@ -1,7 +1,7 @@
 # Projet Linux – Mon propre serveur Git avec Gitea et PostgreSQL
 
 **Cours :** INF1085-201 – Administration Linux
-**Étudiante :** Ariane Maeva Diffo – 300145955
+**Étudiante :** Ariane Maeva Diffo Tsafack – 300145955
 **Machine virtuelle :** VM 107 – b300145955-vm (Ubuntu Server 26.04.1 LTS), sur server237 (Proxmox VE)
 **Adresse de la VM :** 10.7.236.204
 **Adresse de Gitea :** http://10.7.236.204:3000
