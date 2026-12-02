@@ -1,4 +1,7 @@
 # INF1085 — Déploiement de Nextcloud sur Proxmox VE
+## Accès à Nextcloud
+
+[Accéder à mon serveur Nextcloud](http://10.7.236.212:8080)
 
 **Numéro étudiant :** 300151588  
 **Date :** 2 décembre 2026  
