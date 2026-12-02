@@ -7,7 +7,7 @@
 | Groupe | 3 |
 | Machine virtuelle | VM 300153972 - Ubuntu 24.04 sur `server239` |
 | Adresse du projet | **https://10.7.236.221** |
-| Date | 2 décembre 2026 |
+| Date | 2 décembre 2026 | 
 
 ## Objectif
 
