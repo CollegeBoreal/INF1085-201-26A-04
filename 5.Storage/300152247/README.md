@@ -97,6 +97,9 @@ Pour vérifier que le service hébergé répond toujours, ouvrir [AnissPedia](ht
 
 ## ✅ 4. RÉSULTATS À VALIDER
 
+<img width="726" height="827" alt="image" src="https://github.com/user-attachments/assets/9121b27d-4bfd-4b5a-9e3a-1f86a14a74ae" />
+
+
 - [ ] La VM `101 (AnissCh)` et son disque ont été identifiés.
 - [ ] `nvme-storage` est actif dans Proxmox.
 - [ ] La tâche de migration s’est terminée avec le statut **OK**.
