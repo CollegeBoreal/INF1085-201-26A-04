@@ -20,4 +20,18 @@ Le rapport de référence décrit le retrait et la réinstallation des processeu
 
 Cette photo illustre la position et la fixation du processeur.
 
-[Source de la photo](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics/300153401)
+[Source de la photo](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics/300153401) ### Photos de référence du diagnostic
+
+![Intérieur du serveur](../300153605/images/01_serveur.jpeg)
+
+![Broches du socket du processeur](../300153605/images/02_broches_socket.jpeg)
+
+![Manipulation du processeur](../300153605/images/03_manipulation_processeur.jpeg)
+
+![Écran du BIOS au démarrage](../300153605/images/04_demarrage_bios.jpeg)
+
+![Diagnostic de la mémoire](../300153605/images/05_diagnostic_memoire.jpeg)
+
+![Erreur de démarrage PXE](../300153605/images/06_erreur_pxe.jpeg)
+
+![Informations du processeur sous Linux](../300153605/images/07_processeur_linux.jpeg)
