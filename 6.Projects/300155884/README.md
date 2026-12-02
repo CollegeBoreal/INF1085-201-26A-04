@@ -18,6 +18,7 @@ Les applications sont accessibles depuis le réseau scolaire autorisé, via l'ad
 
 | Application | Lien direct | Fonction |
 |---|---|---|
+| Uptime Kuma | [Consulter la supervision en temps réel (sans mot de passe)](https://10.7.236.225:3001/status/secure-it-monitoring) |
 | Portainer | [Accéder à Portainer](https://10.7.236.225:9443) | Administration des conteneurs Docker |
 | Nginx | [Accéder au site Secure IT Monitoring](https://10.7.236.225:8443) | Site web sécurisé en HTTPS |
 | Uptime Kuma | [Accéder à Uptime Kuma](https://10.7.236.225:3001) | Supervision et disponibilité des services |

@@ -45,8 +45,8 @@ pvesm status
 ```
 
 Le résultat confirme que les stockages `local`, `local-lvm` et `nvme-storage` sont **actifs**. `nvme-storage` est de type `lvmthin` et son utilisation était d'environ **0,82 %** lors de la capture.
+<img width="1020" height="347" alt="image" src="https://github.com/user-attachments/assets/d87492cf-5387-463e-b672-b4d6ecd42b9a" />
 
-![Liste des stockages Proxmox](images/01_pvesm_status.png)
 
 *Figure 1 — Sortie de `pvesm status` sur `server238`.*
 
@@ -60,7 +60,8 @@ qm list
 
 La VM personnelle **100 — Nassimidir** est en état `running`, avec **2048 Mo de RAM** et un disque de démarrage annoncé de **32 Go**. La liste montre également d’autres VM présentes sur le nœud partagé ; aucune d’elles ne doit être modifiée pour cet atelier.
 
-![Liste des machines virtuelles](images/02_qm_list.png)
+<img width="1020" height="401" alt="image" src="https://github.com/user-attachments/assets/026bf1f2-aa9e-48e3-bf92-850684dcd4ae" />
+
 
 *Figure 2 — Liste des VM sur `server238` avec la VM 100 en cours d’exécution.*
 
@@ -80,7 +81,7 @@ scsi0: local-lvm:vm-100-disk-0,iothread=1,size=32G
 
 Son disque doit être déplacé vers `nvme-storage` pour accomplir l’objectif du laboratoire. La VM était **en cours d’exécution** au moment de ce contrôle initial. La migration est détaillée ci-dessous.
 
-![Configuration de la VM avant déplacement](images/03_qm_config_avant.png)
+<img width="1020" height="397" alt="image" src="https://github.com/user-attachments/assets/b00bd59d-52de-4dd4-81d9-7d83efec0fb8" />
 
 *Figure 3 — `qm config 100` : disque `scsi0` situé sur `local-lvm` avant migration.*
 
@@ -99,8 +100,8 @@ Résultat affiché :
 ```
 
 Seul l’état actuel apparaît : aucun snapshot nommé n’est présent. Ce contrôle a été effectué avant le déplacement.
+<img width="1020" height="407" alt="image" src="https://github.com/user-attachments/assets/3cd06c19-dbf3-4e1f-90c6-f303652569bd" />
 
-![Vérification des snapshots VM 100](images/04_snapshots_vm100.png)
 
 *Figure 4 — Vérification de l’absence de snapshots nommés avant la migration du disque.*
 
@@ -118,8 +119,7 @@ La sortie de `qm status 100` indique :
 ```text
 status: stopped
 ```
-
-![Arrêt de la VM 100 confirmé](images/05_arret_vm100.png)
+<img width="1020" height="401" alt="image" src="https://github.com/user-attachments/assets/9db83d9a-f452-4af8-9f8a-7c4c8eff6ecc" />
 
 *Figure 5 — Arrêt propre de la VM 100 et confirmation de l’état `stopped`.*
 
@@ -133,7 +133,8 @@ pvesm list local --content backup
 
 La sortie affiche uniquement les en-têtes, sans entrée de sauvegarde : **aucune sauvegarde n’est listée sur le stockage `local`**. Cela ne permet pas d’exclure une sauvegarde sur un autre emplacement.
 
-![Vérification des sauvegardes du stockage local](images/06_verification_sauvegardes.png)
+<img width="1020" height="399" alt="image" src="https://github.com/user-attachments/assets/96ed5a23-082d-46d1-aede-141950557190" />
+
 
 *Figure 6 — Aucune sauvegarde présente dans la liste retournée pour `local`.*
 
@@ -148,8 +149,8 @@ df -h /var/lib/vz
 ```
 
 Résultat constaté : le système de fichiers `/dev/mapper/pve-root` présente **77 Go** au total, **9,5 Go** utilisés et **63 Go** disponibles (14 % d'utilisation). Cette vérification indique une capacité potentiellement suffisante pour sauvegarder le disque virtuel de 32 Go, sous réserve de l'espace nécessaire au système, des autres utilisateurs et de l'autorisation de l'administrateur.
+<img width="1020" height="405" alt="image" src="https://github.com/user-attachments/assets/38154b6b-4000-4d6b-af69-5c954837155a" />
 
-![Espace disponible pour une sauvegarde](images/07_espace_sauvegarde.png)
 
 *Figure 7 — Vérification de l'espace disponible sur `/var/lib/vz` avant migration.*
 
@@ -162,8 +163,8 @@ vzdump 100 --storage local --mode stop --compress zstd
 ```
 
 Le journal confirme **`Backup job finished successfully`**. Le disque source est de **32 Gio** ; l'archive compressée est d'environ **3,64 Gio**.
+<img width="1020" height="562" alt="image" src="https://github.com/user-attachments/assets/6f05876c-95dd-4fd1-b730-f4aed8a75dfe" />
 
-![Sauvegarde de la VM 100 terminée](images/08_sauvegarde_terminee.png)
 
 *Figure 8 — Sauvegarde `vzdump` terminée sans erreur.*
 
@@ -175,7 +176,8 @@ pvesm list local --content backup
 
 L'archive `vzdump-qemu-100-2026_11_18-12_12_25.vma.zst` apparaît pour la VM **100**.
 
-![Archive sauvegardée identifiée sur local](images/09_archive_sauvegarde_verifiee.png)
+<img width="1020" height="529" alt="image" src="https://github.com/user-attachments/assets/9256dbfc-2b66-49c1-a565-21f4858795ce" />
+
 
 *Figure 9 — Vérification de la présence du fichier de sauvegarde dans `local`.*
 
@@ -197,7 +199,7 @@ unused0: local-lvm:vm-100-disk-0
 
 Le disque NVMe est désormais utilisé pour `scsi0`. L'ancien disque reste référencé sous `unused0` : il a été conservé provisoirement, puis supprimé après les vérifications de bon fonctionnement (section 11).
 
-![Migration du disque virtuel vers nvme-storage](images/10_migration_nvme_reussie.png)
+<img width="1020" height="404" alt="image" src="https://github.com/user-attachments/assets/b0aa8f5f-6c57-4e82-a2c6-db98acf3d1ca" />
 
 *Figure 10 — Transfert à 100 % et nouvelle configuration de `scsi0` sur NVMe.*
 
@@ -211,8 +213,8 @@ qm status 100
 ```
 
 La commande `qm status 100` retourne **`status: running`**, confirmant que la VM s'est relancée après la migration.
+<img width="1020" height="401" alt="image" src="https://github.com/user-attachments/assets/30abad7d-a628-4be1-9709-3c91bfbad9d5" />
 
-![Redémarrage et statut de la VM 100](images/11_redemarrage_vm100.png)
 
 *Figure 11 — Démarrage et état `running` après le déplacement du disque.*
 
@@ -225,8 +227,8 @@ lsblk
 ```
 
 Le système invité identifie un disque `sda` de **32 Gio**, contenant notamment une partition racine et une partition de swap. Cela confirme que le système invité reconnaît son disque ; la commande `lsblk` ne permet pas, à elle seule, de déterminer le stockage physique Proxmox sous-jacent.
+<img width="840" height="570" alt="image" src="https://github.com/user-attachments/assets/2fa696cc-26cf-4373-b8fe-e9a679f2bf11" />
 
-![Disque visible depuis Debian](images/12_lsblk_debian.png)
 
 *Figure 12 — Structure du disque virtuel de 32 Gio depuis la VM Debian.*
 
@@ -240,7 +242,8 @@ pvesm list nvme-storage
 
 Le résultat liste le volume **`nvme-storage:vm-100-disk-0`**, de taille **34 359 738 368 octets (32 Gio)** pour la VM 100. Un autre volume apparaît pour la VM 103, qui n'est pas concernée par cet atelier.
 
-![Volumes enregistrés sur nvme-storage](images/13_liste_volumes_nvme.png)
+<img width="1020" height="400" alt="image" src="https://github.com/user-attachments/assets/cf3bd203-d611-4095-8bb7-e859c41a7d53" />
+
 
 *Figure 13 — Confirmation de la présence du disque de la VM 100 sur `nvme-storage`.*
 
@@ -257,7 +260,8 @@ Hard Disk (scsi0) : nvme-storage:vm-100-disk-0
 Unused Disk 0    : local-lvm:vm-100-disk-0
 ```
 
-![Ancien disque local-lvm encore présent](images/14_avant_suppression_unused0.png)
+<img width="1020" height="407" alt="image" src="https://github.com/user-attachments/assets/2eeeb9c3-d6b6-42e6-9821-e792d74f75c5" />
+
 
 *Figure 14 — Disque de démarrage sur NVMe et ancien disque `unused0` toujours référencé dans `local-lvm`.*
 
@@ -265,7 +269,8 @@ Unused Disk 0    : local-lvm:vm-100-disk-0
 
 Après contrôle du démarrage Debian et de la sauvegarde, j'ai sélectionné **Unused Disk 0** dans l'interface Proxmox et utilisé l'action de suppression. Le disque système `scsi0` sur NVMe n'a pas été touché.
 
-![Ancien disque inutilisé supprimé](images/15_apres_suppression_unused0.png)
+<img width="1020" height="409" alt="image" src="https://github.com/user-attachments/assets/4bd1afd2-7c87-459f-bc93-ff265e66d62c" />
+
 
 *Figure 15 — Après correction, la ligne `Unused Disk 0` a disparu ; le disque principal reste sur `nvme-storage`.*
 
@@ -284,7 +289,8 @@ scsi0: nvme-storage:vm-100-disk-0,iothread=1,size=32G
 
 La liste des volumes logiques montre `vm-100-disk-0` dans **`nvme-vg`**, mais **plus dans `pve`**. Les volumes des autres VM (101 à 106) restent sur `pve` ; la VM 103 possède également un disque sur NVMe.
 
-![Vérification du volume VM 100 dans les groupes LVM](images/16_verification_lvs_local_lvm_libere.png)
+<img width="1020" height="401" alt="image" src="https://github.com/user-attachments/assets/2d6f0507-e875-4de8-89d7-d208b32988cf" />
+
 
 *Figure 16 — Preuve de la libération : aucun `vm-100-disk-0` n'est présent dans le VG `pve`, tandis que celui du VG `nvme-vg` est présent.*
 
@@ -308,7 +314,8 @@ Le système montre :
 - `nvme0n1p1` : partition NVMe de type **`LVM2_member`** ;
 - le thin pool NVMe hébergeant notamment les volumes de la **VM 100** et de la **VM 103**.
 
-![Structure physique et logique NVMe](images/17_structure_disques_hote_nvme.png)
+<img width="1020" height="406" alt="image" src="https://github.com/user-attachments/assets/53ecad6e-affc-4ca5-881d-ab55ad78b5ab" />
+
 
 *Figure 17 — `lsblk` : disque NVMe, partition LVM et volumes des machines virtuelles.*
 
@@ -325,7 +332,8 @@ vgs
 | PV système | `pve` | `/dev/sda3` (environ 272,40 Gio) |
 | Espace VG non alloué sur NVMe | `nvme-vg` | `VFree = 0` (réservé dans le thin pool) |
 
-![Volumes physiques et groupes](images/18_verification_pvs_vgs.png)
+<img width="1020" height="400" alt="image" src="https://github.com/user-attachments/assets/ee870e3e-5a24-4ecb-8fee-6ce4d26167ee" />
+
 
 *Figure 18 — `pvs` et `vgs` identifient les volumes physiques et les groupes `nvme-vg` et `pve`.*
 
@@ -344,7 +352,8 @@ lvs -a -o lv_name,vg_name,lv_size,pool_lv,data_percent,metadata_percent
 | Volume VM 100 | `vm-100-disk-0`, 32 Gio |
 | Volume VM 103 | `vm-103-disk-0`, 32 Gio |
 
-![Volumes du thin pool LVM](images/19_verification_lvm_thin_detaillee.png)
+<img width="1020" height="403" alt="image" src="https://github.com/user-attachments/assets/34fdee47-946c-485c-8b1a-81b0384e10fc" />
+
 
 *Figure 19 — `lvs -a` confirme le thin pool `data` et les disques des VM 100 et 103.*
 
