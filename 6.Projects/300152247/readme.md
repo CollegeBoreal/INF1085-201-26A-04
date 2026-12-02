@@ -1,4 +1,5 @@
 ANISSPEDIA
+
 Installation et configuration d’un wiki sur Proxmox
 Réalisé par Aniss
 Environnement · Debian 13, MediaWiki 1.43.12, Apache, PHP et SQLite
