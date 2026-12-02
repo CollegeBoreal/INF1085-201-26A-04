@@ -376,4 +376,4 @@ J'ai ensuite déplacé avec succès le disque de 20 Gio de ma machine virtuelle 
 
 Les objectifs du laboratoire de migration ont été atteints.
 
-*Les captures sont issues de mes manipulations. Certaines ont été recadrées ou masquées pour éviter d'afficher les informations des autres étudiants.*
+
