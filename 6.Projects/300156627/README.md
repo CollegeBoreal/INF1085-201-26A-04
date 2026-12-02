@@ -1,4 +1,5 @@
-###### Rapport de déploiement — Application web maxi - guinéen
+# Rapport de déploiement — Application web maxi - guinéen
+
 ###### Étudiante : Rougaiyatou Diallo — Matricule : 300156627
 
 ###### Programme : Techniques des systèmes informatiques (Collège Boréal)
