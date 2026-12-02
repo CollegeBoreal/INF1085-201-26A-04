@@ -8,13 +8,13 @@
 
 Ce laboratoire avait deux objectifs. D'abord, ajouter un disque SSD NVMe au nœud Proxmox comme nouveau stockage. Ensuite, déplacer le disque de ma machine virtuelle vers ce stockage NVMe, plus rapide que le stockage local habituel, pour améliorer les performances.
 
-La machine virtuelle utilisée est la VM 103, qui contient mon installation Debian 13.
+La machine virtuelle utilisée est la VM 104, qui contient mon installation Debian 13.
 
 ## 2. Environnement
 
 - Nœud Proxmox : server238
 - Adresse Proxmox : https://10.7.236.235:8006
-- Machine virtuelle : 103 (Lounaciamirouche)
+- Machine virtuelle : 104 (WalidDahmane)
 - Système de la VM : Debian 13, 1 cœur, 2048 Mo de mémoire
 - Disque à déplacer : scsi0, 32 Go
 - Stockage de départ : local-lvm
@@ -153,13 +153,13 @@ Les 6 VM du nœud sont en cours d'exécution : 100 (Nassimidir), 101 (AnissCh), 
 J'ai vérifié la configuration de ma VM avec :
 
 ```
-qm config 103
+qm config 104
 ```
 
 Le disque était bien sur le stockage local :
 
 ```
-scsi0: local-lvm:vm-103-disk-0
+scsi0: local-lvm:vm-104-disk-0
 ```
 
 ![Figure 9 : Configuration initiale de la VM 103, disque sur local-lvm](images/figure9.png)
@@ -169,7 +169,7 @@ scsi0: local-lvm:vm-103-disk-0
 Le disque ne peut pas être déplacé pendant que la VM tourne, donc je l'ai arrêtée avec :
 
 ```
-qm stop 103
+qm stop 104
 ```
 
 La commande n'a rien affiché, ce qui est normal : la VM était bien arrêtée.
@@ -179,7 +179,7 @@ La commande n'a rien affiché, ce qui est normal : la VM était bien arrêtée.
 J'ai ensuite lancé le déplacement vers le stockage NVMe :
 
 ```
-qm move-disk 103 scsi0 nvme-storage
+qm move-disk 104 scsi0 nvme-storage
 ```
 
 La copie des 32 Go a pris environ une minute et s'est terminée à 100 %. L'ancien disque a été gardé dans la configuration comme `unused0`.
@@ -193,16 +193,16 @@ J'ai vérifié le déplacement de deux façons.
 D'abord avec la configuration de la VM :
 
 ```
-qm config 103
+qm config 104
 ```
 
 Le disque est maintenant sur le stockage NVMe :
 
 ```
-scsi0: nvme-storage:vm-103-disk-0
+scsi0: nvme-storage:vm-104-disk-0
 ```
 
-L'ancien disque apparaît comme `unused0: local-lvm:vm-103-disk-0`.
+L'ancien disque apparaît comme `unused0: local-lvm:vm-104-disk-0`.
 
 ![Figure 11 : Configuration après le déplacement, disque sur nvme-storage](images/figure11.png)
 
@@ -212,7 +212,7 @@ Ensuite avec la liste du stockage :
 pvesm list nvme-storage
 ```
 
-Mon disque `vm-103-disk-0` (34359738368 octets, soit 32 Go) apparaît bien dans la liste.
+Mon disque `vm-104-disk-0` (34359738368 octets, soit 32 Go) apparaît bien dans la liste.
 
 ![Figure 12 : Le disque vm-103-disk-0 visible sur nvme-storage](images/figure12.png)
 
@@ -221,7 +221,7 @@ Mon disque `vm-103-disk-0` (34359738368 octets, soit 32 Go) apparaît bien dans 
 J'ai redémarré la VM avec :
 
 ```
-qm start 103
+qm start 104
 ```
 
 Puis j'ai vérifié avec `qm list` qu'elle est bien `running`. Son PID a changé (2163820 avant, 2192895 après), ce qui confirme qu'elle vient bien de redémarrer.
@@ -243,7 +243,7 @@ Je l'ai laissé en place pour l'instant : il ne gêne pas le fonctionnement de l
 
 ## 17. Conclusion
 
-Le laboratoire est réussi. J'ai ajouté le disque NVMe à Proxmox (stockage `nvme-storage`, 953.6 Go, LVM-Thin), puis j'ai déplacé le disque de la VM 103 (32 Go, 100 %) vers ce stockage. Les vérifications sont bonnes et la VM a redémarré normalement.
+Le laboratoire est réussi. J'ai ajouté le disque NVMe à Proxmox (stockage `nvme-storage`, 953.6 Go, LVM-Thin), puis j'ai déplacé le disque de la VM 104 (32 Go, 100 %) vers ce stockage. Les vérifications sont bonnes et la VM a redémarré normalement.
 
 J'ai appris à identifier les disques avec `lsblk`, à créer une partition avec `fdisk`, à créer un PV, un VG et un LV avec LVM, à comprendre le fonctionnement de LVM-Thin, et à déplacer le disque d'une VM vers un stockage NVMe.
 
