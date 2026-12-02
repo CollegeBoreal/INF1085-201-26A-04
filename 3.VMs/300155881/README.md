@@ -1,248 +1,214 @@
-COLLÈGE BORÉAL
+ 3. VMs – Création et configuration de ma machine virtuelle
 
- INF1085 – Administration Linux
+Étudiante : Fairouz Sadoun  
+Numéro étudiant : 300155881  
+Cours : INF1085 – Administration Linux  
+Date : 2 décembre 2026
 
-Rapport de laboratoire : création et configuration d’une VM Ubuntu Server sur Proxmox VE
+ 1. Création de ma machine virtuelle dans Proxmox
 
-Nom de l’étudiante :** Fairouz Sadoun   
-Numéro étudiant :** 300155881  
-Section : 04  
+J'ai créé ma machine virtuelle dans Proxmox sur le serveur `server239`. J'ai utilisé les paramètres suivants :
 
-> État du laboratoire :** préparation en cours. Depuis mon domicile, la connexion à l’interface Proxmox a échoué avec un délai d’attente dépassé. La création de ma VM personnelle, les tests et les captures restent à réaliser sur le serveur du collège ou via un accès distant autorisé.
-
-1. Introduction
-
-L’objectif de ce laboratoire est de créer ma propre machine virtuelle Ubuntu Server sur le serveur Proxmox de mon groupe. Je dois installer le système, configurer le réseau, vérifier la connectivité et préparer l’accès à distance avec SSH, notamment en ajoutant la clé publique du professeur.
-
-2. Environnement de travail
-Voici la configuration que je prévois d’utiliser, sous réserve des ressources et des adresses disponibles sur le serveur :
-
-| Élément | Configuration prévue |
+| Paramètre | Configuration |
 |---|---|
-| Serveur Proxmox | server239 (à confirmer avec le groupe) |
-| Adresse du serveur | 10.7.236.239 |
-| Identifiant de ma VM | 300155881 |
-| Nom de ma VM | ubuntu-300155881 |
-| Système d’exploitation | Ubuntu Server 24.04 LTS |
-| Processeur | 1 socket, 2 cœurs |
-| Type de CPU | x86-64-v2 |
-| Mémoire vive | 2048 Mo |
-| Disque virtuel | 20 Go |
-| Carte réseau | VirtIO |
+| ID de la VM | 300155881 |
+| Nom de la VM | ubuntu-300155881 |
+| Système | Ubuntu Server 24.04 LTS |
+| Mémoire vive | 2 Gio |
+| Processeur | 2 cœurs |
+| Disque virtuel | 20 Gio |
 | Pont réseau | vmbr0 |
-| Interface Ubuntu | À vérifier |
-| Adresse IPv4 de ma VM | À obtenir auprès du groupe ou du professeur |
-| Sous-réseau | 10.7.236.0/23 |
-| Passerelle | 10.7.237.1 |
-| DNS | 8.8.8.8 |
-| Utilisateur | ubuntu |
 
- 3. Création de la machine virtuelle
+ Configuration des ressources
 
-Pour créer ma VM, je vais accéder à l’interface Web de Proxmox à l’adresse :
+J'ai sélectionné l'image ISO Ubuntu Server 24.04.5 LTS, le contrôleur VirtIO SCSI single, un disque SCSI de 20 Gio sur local-lvm, deux cœurs et 2048 Mio de mémoire. J'ai utilisé le pont vmbr0 avec le modèle VirtIO.
 
-`https://10.7.236.239:8006/`
+![Choix de l'image ISO](images/2-choix-ubuntu.png)
 
-Je vais sélectionner mon nœud, cliquer sur **Create VM**, puis renseigner mon identifiant et le nom de ma machine. Je vais choisir l’image ISO Ubuntu Server 24.04 LTS disponible sur le serveur, configurer le disque, la mémoire, le processeur et le réseau selon le tableau précédent, puis vérifier le résumé avant de confirmer.
+![Configuration du système](images/3-system.png)
 
-**Capture à ajouter :** écran récapitulatif de ma VM.
-<!-- ![Résumé de ma VM](images/01-resume-vm.png) -->
+![Disque virtuel](images/04-disque.png)
 
-## 4. Compatibilité du processeur
+![Configuration du processeur](images/5-cpu.png)
 
-Les serveurs du laboratoire utilisent des processeurs anciens. Un problème de compatibilité avec l’instruction AES a été signalé dans les travaux de mes collègues lorsque le type de CPU virtuel était x86-64-v2-AES.
+![Configuration de la mémoire](images/06-Memory.png)
 
-Je prévois d’utiliser le type x86-64-v2 pour éviter ce problème. Si la VM ne démarre pas, je vérifierai le message d’erreur et les paramètres du processeur dans l’onglet Hardware.
+![Configuration du réseau](images/07-network.png)
 
-**Capture à ajouter :** paramètres du processeur de ma VM.
-<!-- ![Configuration CPU](images/02-cpu.png) -->
+J'ai vérifié le récapitulatif avant de terminer la création de ma VM avec mon identifiant étudiant.
 
-## 5. Installation d’Ubuntu Server
+![Résumé de la création de ma VM](images/08-resume-vm.png)
 
-Après la création de la VM, je vais démarrer celle-ci et ouvrir sa console pour accéder à l’installateur Ubuntu Server.
+ 2. Installation d'Ubuntu Server
 
-### 5.1 Configuration réseau
+J'ai installé Ubuntu Server à partir de l'image ISO. J'ai configuré le clavier, le réseau et le stockage, puis j'ai créé mon compte personnel `fairouzsadoun`. Pendant l'installation, j'ai sélectionné OpenSSH Server pour permettre la connexion à distance.
 
-Je vais choisir la configuration IPv4 manuelle dans l’installateur et utiliser les paramètres du réseau du laboratoire :
+ Réseau et stockage pendant l'installation
 
-- Sous-réseau : 10.7.236.0/23
-- Adresse IP : adresse libre et attribuée à ma VM, à confirmer
-- Passerelle : 10.7.237.1
-- DNS : 8.8.8.8
+Pendant l'installation, j'ai obtenu une adresse IP temporaire par DHCP (10.7.236.155/23). J'ai vérifié le miroir canadien Ubuntu, puis choisi le stockage guidé avec LVM. La partition racine utilise 10 Gio et la partition /boot environ 1,771 Gio.
 
-Je ne vais pas réutiliser l’adresse IP d’un autre étudiant.
+![Réseau DHCP](images/11-reseau-dhcp.png)
 
-**Capture à ajouter :** configuration réseau de ma VM.
-<!-- ![Configuration réseau](images/03-reseau.png) -->
+![Test du miroir Ubuntu](images/12-test-miroir.png)
 
-### 5.2 Stockage et compte utilisateur
+![Stockage guidé](images/13-stockage.png)
 
-Je vais sélectionner le disque virtuel de ma VM, vérifier les partitions proposées par l’installateur et créer mon compte utilisateur.
+![Partitionnement du disque](images/14-partitionnement.png)
 
-- Nom du serveur : ubuntu-300155881
-- Nom d’utilisateur : ubuntu
-- Mot de passe : défini personnellement et non publié
+ Création du compte et installation SSH
 
-Je vais également sélectionner l’installation d’OpenSSH Server si cette option est proposée.
+![Création de mon utilisateur](images/15-creation-utilisateur.png)
 
-**Captures à ajouter :** stockage et création du compte (sans mot de passe visible).
-<!-- ![Stockage](images/04-stockage.png) -->
-<!-- ![Compte utilisateur](images/05-utilisateur.png) -->
+![Installation du serveur SSH](images/16-configuration-ssh.png)
 
-### 5.3 Fin de l’installation
+![Installation d'Ubuntu](images/17-installation-ubuntu.png)
 
-Une fois l’installation terminée, je vais redémarrer la VM, retirer le support ISO virtuel si nécessaire et me connecter à Ubuntu depuis la console.
+![Installation des mises à jour pendant la procédure](images/18-mise-a-jour.png)
 
-**Capture à ajouter :** fin de l’installation et connexion à ma VM.
-<!-- ![Installation terminée](images/06-installation.png) -->
+Après l'installation, j'ai redémarré ma machine et retiré l'image ISO du lecteur virtuel.
 
-## 6. Vérification des informations système
+![Installation terminée](images/03-installation-terminee.jpg)
 
-Après la première connexion, je vais utiliser les commandes suivantes :
+ 3. Vérification du réseau et du service SSH
+
+Au départ, ma machine recevait son adresse IP automatiquement par DHCP. J'ai vérifié l'interface réseau, la route par défaut et la connectivité avec les commandes suivantes :
 
 ```bash
-hostnamectl
 ip -br a
-lsb_release -a
-ip r
-```
-
-Ces commandes permettent de vérifier le nom du serveur, la version d’Ubuntu, les interfaces réseau et la route par défaut.
-
-**Résultats :** à relever après exécution sur ma VM.
-
-<!-- ![Vérification du système](images/07-systeme.png) -->
-
-## 7. Tests de connectivité réseau
-
-Je vais tester la communication avec la passerelle :
-
-```bash
-ping -c 4 10.7.237.1
-```
-
-Je vais ensuite vérifier l’accès à Internet et la résolution DNS :
-
-```bash
+ip route
 ping -c 4 8.8.8.8
 ping -c 4 google.com
 ```
 
-Résultats :à relever après les tests (réponses et pertes de paquets).
-
-<!-- ![Tests réseau](images/08-ping.png) -->
-
- 8. Installation et activation de SSH
-
-Si OpenSSH Server n’est pas déjà installé, je vais l’installer :
+J'ai obtenu des réponses aux deux tests ping, sans perte de paquets. J'ai ensuite démarré le service SSH et vérifié son état.
 
 ```bash
-sudo apt update
-sudo apt install openssh-server
+sudo systemctl start ssh
+sudo systemctl status ssh
 ```
 
-Je vais ensuite activer le service et vérifier son état :
+Le serveur SSH était actif et écoutait sur le port 22.
 
-```bash
-sudo systemctl enable --now ssh
-systemctl status ssh
-```
+Après l'installation, j'ai obtenu l'adresse DHCP 10.7.236.162/23 et la passerelle 10.7.237.1.
 
-Le résultat attendu est `active (running)`.
+![Adresse IP initiale et passerelle](images/23-verification-paserelle.png)
 
-<!-- ![État du service SSH](images/09-ssh.png) -->
+![Tests de connectivité et DNS](images/25-verification-dns.png)
 
-9. Connexion SSH depuis Windows
+![Service SSH actif](images/26-service-ssh-actif.png)
 
-Depuis PowerShell, lorsque ma VM sera joignable, je vais exécuter :
+4. Connexion SSH depuis Windows
 
-```powershell
-$ipVM = Read-Host "Adresse IP de ma VM"
-ssh "ubuntu@$ipVM"
-```
+J'ai utilisé PowerShell pour me connecter à ma machine virtuelle avec mon compte personnel. J'ai également généré une paire de clés ED25519 sur Windows, puis ajouté ma clé publique au fichier `~/.ssh/authorized_keys` sur Ubuntu. J'ai testé la connexion avec ma clé personnelle.
 
-Lors de la première connexion, je vais vérifier l’empreinte du serveur avant d’accepter sa clé d’hôte.
+![Première connexion SSH à Proxmox depuis PowerShell](images/27--connexion-ssh-proxmox.png)
 
-Résultat : à confirmer après connexion.
-
-<!-- ![Connexion SSH](images/10-connexion-ssh.png) -->
-
- 10. Génération et utilisation de ma clé SSH
-
-Je peux préparer une paire de clés sur mon ordinateur Windows dès maintenant, sans connexion au collège :
+J'ai généré ma clé personnelle avec la commande suivante :
 
 ```powershell
 ssh-keygen -t ed25519 -C "ubuntu-300155881" -f "$env:USERPROFILE\.ssh\inf1085_300155881"
 ```
 
-Je vais choisir une phrase secrète et conserver ma clé privée sur mon ordinateur. Si le fichier existe déjà, je ne vais pas l’écraser.
+![Génération de ma clé personnelle sous Windows](<images/generationcle(1).png>)
 
-Une fois ma VM accessible, je vais transférer uniquement la clé publique vers mon compte :
+![Connexion SSH avec ma clé personnelle](images/05-connexion-cle.jpg)
 
-```powershell
-$ipVM = Read-Host "Adresse IP de ma VM"
-Get-Content "$env:USERPROFILE\.ssh\inf1085_300155881.pub" | ssh "ubuntu@$ipVM" "umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys; chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys"
+J'ai ajouté la clé publique RSA du professeur et supprimé le doublon. J'ai vérifié les deux empreintes dans mon fichier de clés autorisées.
+
+![Vérification des clés sur mon compte personnel](images/30-verification-cles-ssh.png)
+
+5. Configuration de l'adresse IP fixe
+
+J'ai configuré l'adresse IP fixe attribuée à mon numéro étudiant à l'aide de Netplan.
+
+| Paramètre réseau | Valeur |
+|---|---|
+| Interface | ens18 |
+| Adresse IP | 10.7.236.224/23 |
+| Masque | 255.255.254.0 |
+| Passerelle | 10.7.237.1 |
+| DNS | 10.7.237.3, 10.7.237.62, 10.7.236.7, 8.8.8.8 |
+
+Voici la configuration que j'ai utilisée :
+
+```yaml
+network:
+  version: 2
+  ethernets:
+    ens18:
+      dhcp4: false
+      addresses:
+        - 10.7.236.224/23
+      routes:
+        - to: default
+          via: 10.7.237.1
+      nameservers:
+        addresses: [10.7.237.3, 10.7.237.62, 10.7.236.7, 8.8.8.8]
 ```
 
-Je vais tester l’authentification avec ma clé :
+![Configuration Netplan](images/06-netplan.jpg)
 
-```powershell
-ssh -i "$env:USERPROFILE\.ssh\inf1085_300155881" -o PreferredAuthentications=publickey -o PasswordAuthentication=no "ubuntu@$ipVM"
-```
-
-Résultat :à confirmer après le test.
-
-<!-- ![Authentification par clé](images/11-cle-personnelle.png) -->
-
- 11. Ajout de la clé publique du professeur
-
-Pour permettre au professeur d’accéder à ma machine, je vais me connecter avec mon utilisateur Ubuntu et préparer le fichier des clés autorisées :
+J'ai vérifié la configuration et accepté les nouveaux paramètres.
 
 ```bash
-mkdir -p ~/.ssh
-chmod 700 ~/.ssh
-touch ~/.ssh/authorized_keys
-chmod 600 ~/.ssh/authorized_keys
-nano ~/.ssh/authorized_keys
+sudo chmod 600 /etc/netplan/*.yaml
+sudo netplan generate
+sudo netplan try
+ip -br a
+ping -c 4 8.8.8.8
+ping -c 4 google.com
 ```
 
-Je vais ajouter la clé publique suivante, fournie par le professeur dans les consignes, sur une seule nouvelle ligne, en conservant ma clé personnelle :
+J'ai obtenu l'adresse `10.7.236.224/23` sur l'interface `ens18`. Les deux tests ping ont donné quatre réponses et 0 % de perte de paquets.
 
-```text
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQD2pLhMqFGKffSdYvNCMAyM7598oBY+m/3q5AMXmb7IE6vq42+yGzqEUzZu9WrFckFD4Hq52rIU5DeOvi83DCF3uroXjNTEtCKdi+tY7cV18bHmsDsBHMqTnpuvroofgFWA0Pi++b2kGW2I5eyy1Qjv5rOp7y11Xe6XeZFEz7qQO1/xNiBMJEruG9Xldgooe4hkaOF39qnbqD4ui3LxYaTUTEulstw4wN70dSB8Zu9YQP7A7KU2zIEwJ1aw8whfO1CAM/AVvoDyqMtV8VXoaZSHOBgluMtinQfyyt473S2ZZeJlnmhK0F1gdOhO4SVZNRMj96m30ryYkYBFWvvLRP5N b300098957@ramena
-```
+![Application réussie de l'adresse IP fixe](images/32-ip-statique.png)
 
-Je vais vérifier les empreintes et les permissions sans publier les clés complètes dans une capture :
+![Tests réseau après le changement d'adresse IP](images/07-tests-reseau.jpg)
+
+ 6. Configuration de l'accès SSH du professeur
+
+Pour respecter l'identifiant demandé, j'ai créé le compte `ubuntu` sans mot de passe utilisable pour la connexion. J'ai conservé mon compte personnel et installé les deux clés publiques autorisées dans le compte `ubuntu` : ma clé ED25519 et la clé RSA du professeur.
 
 ```bash
-ssh-keygen -lf ~/.ssh/authorized_keys
-ls -ld ~/.ssh
-ls -l ~/.ssh/authorized_keys
+sudo adduser --disabled-password ubuntu
+sudo install -d -m 700 -o ubuntu -g ubuntu /home/ubuntu/.ssh
+sudo install -m 600 -o ubuntu -g ubuntu ~/.ssh/authorized_keys /home/ubuntu/.ssh/authorized_keys
+sudo ssh-keygen -lf /home/ubuntu/.ssh/authorized_keys
 ```
 
-Je vais également vérifier que ma connexion SSH personnelle fonctionne toujours. Seul le professeur pourra confirmer l’accès avec sa propre clé privée.
+J'ai vérifié que les deux clés sont présentes dans le fichier `authorized_keys`, dont la clé RSA du professeur identifiée par `b300098957@ramena`. Je n'ai pas utilisé la clé privée du professeur.
 
-<!-- ![Vérification des clés SSH](images/12-cles-autorisees.png) -->
+![Vérification des deux clés autorisées](images/08-cles-autorisees.jpg)
 
- 12. Difficulté rencontrée
+## 7. Vérification finale
 
-Depuis mon domicile, j’ai essayé d’accéder à Proxmox à l’adresse 10.7.236.239:8006. Le navigateur a affiché ERR_CONNECTION_TIMED_OUT.
+Depuis PowerShell, j'ai testé la connexion SSH avec mon compte `ubuntu`, ma clé personnelle et la nouvelle adresse IP.
 
-Cette tentative ne m’a pas permis de joindre le serveur. Je dois reprendre le laboratoire depuis le réseau du collège ou utiliser un accès distant autorisé, s’il existe.
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\inf1085_300155881" -o PreferredAuthentications=publickey -o PasswordAuthentication=no ubuntu@10.7.236.224
+```
 
-13. Vérification finale
+Une fois connectée, j'ai exécuté :
 
-- [ ] Créer ma propre VM 300155881 sur le serveur de mon groupe.
-- [ ] Installer Ubuntu Server.
-- [ ] Configurer une adresse IP autorisée.
-- [ ] Vérifier la connectivité.
-- [ ] Vérifier le fonctionnement de SSH.
-- [ ] Tester ma clé personnelle.
-- [ ] Ajouter la clé publique du professeur.
-- [ ] Ajouter les captures et les résultats personnels au rapport.
+```bash
+whoami
+hostname
+ip -br a
+```
 
- 14. Conclusion provisoire
+J'ai obtenu les résultats suivants :
 
-J’ai préparé les étapes nécessaires pour réaliser mon laboratoire, en m’appuyant sur les consignes du professeur et les méthodes utilisées par mes collègues. La connexion au serveur depuis mon domicile n’ayant pas abouti, la création effective de ma VM et les vérifications restent à réaliser. Je compléterai ce rapport avec mes résultats et mes propres captures lorsque j’aurai accès au serveur.
+| Vérification | Résultat |
+|---|---|
+| Utilisateur | ubuntu |
+| Nom de la machine | ubuntu-300155881 |
+| Adresse IP | 10.7.236.224/23 |
+| Interface | ens18 – UP |
 
+![Connexion SSH finale et vérification de mon identité](images/09-verification-finale.jpg)
 
+ Conclusion
+
+J'ai réussi à créer et à configurer ma machine virtuelle Ubuntu dans Proxmox. J'ai mis en place une adresse IP fixe, vérifié l'accès à Internet et la résolution DNS, puis configuré les clés SSH. J'ai confirmé que je peux me connecter à distance avec le compte `ubuntu` et ma clé personnelle. La clé publique du professeur est également installée pour permettre son accès.
+
+Adresse de connexion :** `ubuntu@10.7.236.224`
