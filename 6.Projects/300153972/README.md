@@ -143,6 +143,10 @@ Ensuite, j'ai testé ce qu'on fait avec Google Drive :
 
 ![Vérification sur ma VM](images/02-verification-terminal.png)
 
+Ensuite, je me suis connecté en alice dans Chrome. Comme sur Google Drive, elle voit ses dossiers et ses fichiers dans la page Files :
+
+![Page Files d'alice dans Nextcloud](images/03-fichiers-alice.png)
+
 ## 7. Sauvegarde
 
 J'ai fait une sauvegarde complète de la VM avec `vzdump` sur `server239`, en mode snapshot, donc la VM est restée allumée :
