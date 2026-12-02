@@ -8,7 +8,6 @@
 | Machine virtuelle | VM 300153972 - Ubuntu 24.04 sur `server239` |
 | Adresse du projet | **https://10.7.236.221** |
 | Date | 2 décembre 2026 | 
-
 ## Objectif
 
 Dans notre groupe, chaque membre recrée un service connu avec une base de données. Les autres ont fait Wikipedia (MediaWiki) et GitHub (Gitea). Moi, j'ai recréé **Google Drive** avec **Nextcloud** et **MariaDB**.
