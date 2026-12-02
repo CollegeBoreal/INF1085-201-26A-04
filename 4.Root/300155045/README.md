@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/35754256/README.md)
 # Root — Compte administrateur personnel sur Proxmox VE
 
 | Champ | Valeur |
@@ -132,4 +133,3 @@ La commande affiche une clé RSA de 2048 bits avec le commentaire `b300098957@ra
 ## Bonnes pratiques retenues
 
 J’utilise mon compte personnel pour les tâches d’administration courantes. Je garde ma clé privée sur mon PC et je réserve le compte `root@pam` aux opérations qui l’exigent.
-
