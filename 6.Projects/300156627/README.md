@@ -14,9 +14,9 @@ Ports d'écoute : 61730 (frontend web statique) et 8080 (API REST Python api_ser
 
 Date : 25 novembre 2026
 
-# 1. Synthèse du déploiement et accès
+# 🚀. Synthèse du déploiement et accès
 
-# L'application web maxi - guinéen (compilée avec Flutter Web) et son API Python (api_server.py) sont déployées sur la machine virtuelle Debian (10.7.236.227).
+L'application web maxi - guinéen (compilée avec Flutter Web) et son API Python (api_server.py) sont déployées sur la machine virtuelle Debian (10.7.236.227).
 
 URL d'accès de l'application : [http://10.7.236.227:61730/](http://10.7.236.227:61730/)
 
