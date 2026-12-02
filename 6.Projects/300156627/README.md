@@ -71,10 +71,11 @@ Exécution de l'API Python via api_server.py sur le port 8080 (journalisé dans 
 
 Depuis PowerShell (PS C:\Users\Admin>), création de l'arborescence sur la VM et transfert des artefacts :
 
-PowerShell
+```PowerShell
 ssh rougaiyatoudiallo@10.7.236.227 "mkdir -p ~/maxi_deploy/web"
 scp -r C:\Users\Admin\maxi_guineen\build\web\* rougaiyatoudiallo@10.7.236.227:~/maxi_deploy/web/
 scp C:\Users\Admin\maxi_guineen\bin\server.dart rougaiyatoudiallo@10.7.236.227:~/maxi_deploy/server.dart
+```
 
 Insérer ici la capture d'écran de PowerShell montrant la copie des fichiers build\web\* vers ~/maxi_deploy/web/.
 Légende : Transfert des fichiers compilés Flutter Web vers la VM Debian (10.7.236.227).
