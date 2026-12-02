@@ -31,3 +31,24 @@ Le rapport source documente l’installation de Proxmox VE 9.2 et 16 processeurs
 ![Processeurs logiques détectés](images/18-nproc.jpg)
 
 [README source](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/2.Proxmox/300153932)
+### Captures de référence de l’installation Proxmox
+
+**1. Menu de démarrage du serveur**
+
+![Menu de démarrage](../300153605/images/bootmenu.jpeg)
+
+**2. Lancement de l’installateur Proxmox VE**
+
+![Menu de l’installateur](../300153605/images/proxmoxboot.jpeg)
+
+**3. Ajout du paramètre `nomodeset` dans GRUB**
+
+![Configuration de GRUB](../300153605/images/grubnomodeset.jpeg)
+
+**4. Sélection du disque d’installation**
+
+![Sélection du disque](../300153605/images/defaultdiskselection.jpeg)
+
+**5. Fin de l’installation**
+
+![Installation réussie](../300153605/images/installsuccess.jpeg)
