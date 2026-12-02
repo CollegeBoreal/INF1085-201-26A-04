@@ -87,6 +87,7 @@ ip route
 
 📸 **Capture 01 — Connexion SSH et configuration réseau**
 
+<img width="442" height="406" alt="Capture d’écran 2026-12-02 111642" src="https://github.com/user-attachments/assets/da251b6a-f240-4653-b6c6-a3e67a4f3585" />
 
 
 ---
