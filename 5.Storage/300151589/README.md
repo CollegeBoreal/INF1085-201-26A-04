@@ -1,7 +1,7 @@
-# 300151834
+# 300151589
 # INF1085 – Administration Linux
 
-## Rapport de laboratoire – 5.Storage : Ajouter un disque NVMe à Proxmox et déplacer le disque de la VM 103
+## Rapport de laboratoire – 5.Storage : Ajouter un disque NVMe à Proxmox et déplacer le disque de la VM 104
 
 
 ## 1. Présentation
