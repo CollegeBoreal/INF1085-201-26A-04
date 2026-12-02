@@ -22,7 +22,8 @@
 🔗 **Lien du projet :** http://10.7.236.229
 
 ---
-**student.db**
+**nom de la base de donnee**
+  **  ** **student.db**************
 
 Enregistrée directement sur ta machine virtuelle Debian, dans le fichier :
 /var/lib/student-manager/student.db
