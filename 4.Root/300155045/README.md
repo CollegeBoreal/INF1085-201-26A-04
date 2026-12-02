@@ -20,7 +20,8 @@ Créer mon propre compte administrateur sur Proxmox et valider ma connexion SSH 
 
 La création du compte Linux et l’attribution du rôle Proxmox se font depuis une session d’administration du nœud `server239`.
 
-![Vérification du compte Linux B300155045 avec id](images/compte-linux.png)
+<img width="957" height="1183" alt="ajout-cle-professeur" src="https://github.com/user-attachments/assets/e7b53f15-1cb9-41e8-bc3a-cc4102ebe641" />
+
 
 *Figure 1 — Vérification du compte Linux B300155045 avec id.*
 
@@ -36,7 +37,8 @@ pveum user list
 
 Le compte `B300155045` sert à la connexion Linux. Le domaine `pam` permet à Proxmox d’utiliser ce compte pour l’authentification Web. J’ai corrigé une erreur de saisie en retirant l’entrée Proxmox `B30015045@pam`.
 
-![Correction de l’identifiant et vérification du compte B300155045@pam](images/compte-proxmox.png)
+<img width="1782" height="1095" alt="compte-linux" src="https://github.com/user-attachments/assets/41321b33-106c-40a2-88d8-3f3c4ec34f90" />
+
 
 *Figure 2 — Correction de l’identifiant et vérification du compte B300155045@pam.*
 
@@ -53,7 +55,8 @@ La liste des ACL confirme que `B300155045@pam` possède le rôle **Administrator
 
 J’ai ouvert l’interface Web de `server239` et je me suis connecté avec l’identifiant `B300155045` dans le domaine **Linux PAM standard authentication**. L’interface affiche `B300155045@pam` en haut à droite.
 
-![Interface Proxmox ouverte avec le compte B300155045@pam](images/interface-proxmox.png)
+<img width="1907" height="1164" alt="compte-proxmox" src="https://github.com/user-attachments/assets/3ba9feae-2dec-4803-9c02-131cb93ea0c9" />
+
 
 *Figure 3 — Interface Proxmox ouverte avec le compte B300155045@pam.*
 
@@ -67,7 +70,8 @@ ssh B300155045@10.7.236.239
 
 L’invite `B300155045@server239:~$` confirme que je suis connecté au nœud avec mon compte Linux.
 
-![Connexion SSH au serveur avec le compte personnel](images/ssh-compte-personnel.png)
+<img width="945" height="1132" alt="generation-ed25519" src="https://github.com/user-attachments/assets/ff154648-4154-441c-b569-be1c329a41bb" />
+
 
 *Figure 4 — Connexion SSH au serveur avec le compte personnel.*
 
@@ -83,11 +87,11 @@ ssh -v -i "$env:USERPROFILE\.ssh\id_ed25519_boreal" B300155045@10.7.236.239
 
 La sortie détaillée de SSH a confirmé l’authentification par clé publique (`publickey`).
 
-![Création de la paire ED25519 et première tentative de copie](images/generation-ed25519.png)
+<img width="1907" height="1132" alt="interface-proxmox" src="https://github.com/user-attachments/assets/658b1904-b028-40e3-9bd7-bbd036b6558d" />
 
 *Figure 5 — Création de la paire ED25519 et première tentative de copie.*
 
-![Authentification SSH au serveur confirmée par clé publique](images/ssh-cle-publique.png)
+<img width="952" height="1134" alt="ssh-cle-publique" src="https://github.com/user-attachments/assets/a920e0f8-9208-4e68-8cc3-45bf5d2e571b" />
 
 *Figure 6 — Authentification SSH au serveur confirmée par clé publique.*
 
@@ -107,15 +111,15 @@ ssh-keygen -lf ~/.ssh/authorized_keys
 
 La commande affiche une clé RSA de 2048 bits avec le commentaire `b300098957@ramena`. Le test de connexion avec la clé du professeur reste à confirmer.
 
-![Connexion SSH à la VM Ubuntu à l’adresse 10.7.236.223](images/ssh-vm.png)
+<img width="948" height="1133" alt="ssh-compte-personnel" src="https://github.com/user-attachments/assets/4a1f9711-5937-453b-8551-be75b69771a2" />
 
 *Figure 7 — Connexion SSH à la VM Ubuntu à l’adresse 10.7.236.223.*
 
-![Ajout de la clé publique du professeur dans nano](images/ajout-cle-professeur.png)
+<img width="948" height="1151" alt="ssh-vm" src="https://github.com/user-attachments/assets/a03a4acf-9288-4e00-9349-9f5323f5d2f8" />
 
 *Figure 8 — Ajout de la clé publique du professeur dans nano.*
 
-![Empreinte de la clé du professeur dans authorized_keys](images/verification-cle-professeur.png)
+<img width="947" height="1112" alt="verification-cle-professeur" src="https://github.com/user-attachments/assets/3bb2c9bb-684d-4c8f-9748-88153a583416" />
 
 *Figure 9 — Empreinte de la clé du professeur dans authorized_keys.*
 
