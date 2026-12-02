@@ -19,7 +19,7 @@
 
 |:hash:| Boréal :id: | 📑 | 🖼️ | 💯 | 💬 |
 |------|-------------|----|---|----|----|
-| 1 | [300139389](../300139389/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/583231?s=460&v=4' width=20 height=20></image>](https://github.com/octocat) | :x: | :x: | :x: | 0️⃣ Rien à corriger |
+| 1 | [300139389](../300139389/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/364026796?s=460&v=4' width=20 height=20></image>](https://github.com/hassensouki7-code) | :x: | :x: | :x: | 0️⃣ Rien à corriger |
 | 2 | [300142542](../300142542/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/157492270?s=460&v=4' width=20 height=20></image>](https://github.com/anouarairn) | :1st_place_medal: | :heavy_check_mark: | 🥉 | 1️⃣ Courage - On continue la documentation |
 | 3 | [300142636](../300142636/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/185518351?s=460&v=4' width=20 height=20></image>](https://github.com/murtada-Nmd) | :1st_place_medal: | :x: | :x: | 0️⃣ Rien à corriger |
 | 4 | [300145955](../300145955/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501283?s=460&v=4' width=20 height=20></image>](https://github.com/arianemaeva03-star) | :1st_place_medal: | :heavy_check_mark: | 🥉 | 1️⃣ Courage - On continue la documentation |
@@ -29,7 +29,7 @@
 | 8 | [300150496](../300150496/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500876?s=460&v=4' width=20 height=20></image>](https://github.com/mohamedaymenmedjras-dev) | :1st_place_medal: | :heavy_check_mark: | 🥇 | 1️⃣ Manque le formattage des disques |
 | 9 | [300151483](../300151483/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570852?s=460&v=4' width=20 height=20></image>](https://github.com/arnauld-ttad) | :1st_place_medal: | :heavy_check_mark: | :x: | 0️⃣ Rien à corriger |
 | 10 | [300151504](../300151504/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939073?s=460&v=4' width=20 height=20></image>](https://github.com/Nassimidir) | :1st_place_medal: | :heavy_check_mark: | 🥇 | 1️⃣ Manque le formattage des disques |
-| 11 | [300151548](../300151548/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/583231?s=460&v=4' width=20 height=20></image>](https://github.com/octocat) | :x: | :x: | :x: | 0️⃣ Rien à corriger |
+| 11 | [300151548](../300151548/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/261866801?s=460&v=4' width=20 height=20></image>](https://github.com/yanis6666) | :x: | :x: | :x: | 0️⃣ Rien à corriger |
 | 12 | [300151588](../300151588/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/58528251?s=460&v=4' width=20 height=20></image>](https://github.com/belhAmine) | :1st_place_medal: | :heavy_check_mark: | 🥉 | 1️⃣ Courage - On continue la documentation |
 | 13 | [300151589](../300151589/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501417?s=460&v=4' width=20 height=20></image>](https://github.com/walidwolf31) | :1st_place_medal: | :heavy_check_mark: | 🥉 | 1️⃣ Courage - On continue la documentation |
 | 14 | [300151753](../300151753/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266413355?s=460&v=4' width=20 height=20></image>](https://github.com/kheloufinourdine48-rgb) | :1st_place_medal: | :heavy_check_mark: | :x: | 0️⃣ Rien à corriger |
