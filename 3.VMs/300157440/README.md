@@ -1,11 +1,11 @@
 # Installation et configuration d’une VM Debian 13 sur Proxmox VE
 
-**Cours :** INF1085 — 3.VMs  
-**Matricule :** 300157440
+**Matricule :** 300157440  
+**Date de mise à jour :** 2 décembre 2026
 
 ## 1. Objectif
 
-Créer une machine virtuelle Debian avec une interface graphique et permettre son administration à distance par SSH.
+Configurer une machine virtuelle Debian avec une interface graphique, une adresse IP statique et un accès distant SSH depuis Windows PowerShell.
 
 ## 2. Configuration constatée
 
@@ -14,87 +14,78 @@ Créer une machine virtuelle Debian avec une interface graphique et permettre so
 | Nom de la VM | debian-300157440 |
 | ID | 106 |
 | Hyperviseur | Proxmox VE 9.2.2 |
-| Système | Debian GNU/Linux 13 (trixie) |
-| Processeurs | 2 |
-| RAM détectée | 3,8 Gio |
-| Disque | 32 Gio |
+| Système | Debian GNU/Linux 13 |
 | Utilisateur | b300157440 |
 | Interface réseau | ens18 |
-| IPv4 | 10.7.237.144/23 |
+| IPv4 | 10.7.236.230/23 |
+| Masque | 255.255.254.0 |
 | Passerelle | 10.7.237.1 |
-| Attribution | DHCP |
+| Attribution | Statique (manual) |
 
 ## 3. Démarrage et interface graphique
 
-La machine virtuelle démarre sous Debian 13 et affiche son environnement graphique.
+La VM Debian est démarrée sur le serveur server1 et son interface graphique est accessible depuis la console Proxmox.
 
-![Démarrage](images/01-demarrage-debian.jpeg)
+![Interface graphique Debian](images/01-interface-graphique.png)
 
-![Interface graphique](images/02-interface-debian.jpeg)
+## 4. Configuration de l’adresse IP statique
 
-## 4. Installation et vérification de SSH
-
-Depuis Debian, en tant que root :
+Depuis la session SSH, j’ai remplacé l’adresse DHCP par l’adresse statique attribuée par le professeur.
 
 ```bash
-apt install openssh-server -y
-systemctl status ssh
+sudo -i
+nmcli con mod "Wired connection 1" ipv4.addresses 10.7.236.230/23 ipv4.gateway 10.7.237.1 ipv4.method manual
+nmcli con up "Wired connection 1"
 ```
 
-Le service est actif et écoute sur le port 22.
+La connexion SSH a été interrompue lors du changement d’adresse, comme prévu.
 
-![Service SSH](images/03-service-ssh.png)
+![Configuration IP](images/02-configuration-ip.png)
 
 ## 5. Connexion distante depuis Windows
 
-```cmd
-ssh b300157440@10.7.237.144
+```powershell
+ssh b300157440@10.7.236.230
 ```
 
-La connexion SSH a réussi.
-
-![Connexion SSH](images/04-connexion-ssh.png)
-
-La commande `su -` a échoué. J’ai utilisé `sudo -i` avec le mot de passe de mon utilisateur pour accéder au compte root.
-
-![Accès root](images/05-acces-root.png)
-
-## 6. Installation de la clé publique du professeur
-
-En tant que root, j’ai créé le dossier SSH et ajouté la clé publique fournie par le professeur dans `/root/.ssh/authorized_keys`.
+La connexion SSH avec la nouvelle adresse a réussi. La clé d’hôte correspond à celle déjà connue pour cette VM.
 
 ```bash
-mkdir -p /root/.ssh
-chmod 700 /root/.ssh
-chmod 600 /root/.ssh/authorized_keys
-sshd -T | grep -E 'permitrootlogin|pubkeyauthentication'
-ssh-keygen -lf /root/.ssh/authorized_keys
-```
-
-La clé RSA de 2048 bits est reconnue. La configuration autorise l’authentification root par clé publique. Le professeur doit encore confirmer sa connexion avec sa clé privée :
-
-```bash
-ssh root@10.7.237.144
-```
-
-![Clé du professeur](images/06-cle-prof.png)
-
-## 7. Vérifications finales
-
-```bash
-hostname
-nproc
-free -h
-lsblk
 ip a
 ip route
-systemctl is-active ssh
 ```
 
-![Vérifications](images/07-verifications.png)
+![Connexion SSH et nouvelle adresse](images/03-connexion-ssh.png)
 
-L’adresse IP est actuellement attribuée par DHCP. Une adresse statique n’a pas été confirmée.
+## 6. Vérification du réseau
+
+```bash
+ping -c 4 10.7.237.1
+nmcli -g ipv4.method connection show "Wired connection 1"
+```
+
+Le ping a reçu 4 réponses sur 4, avec 0 % de perte. Le mode `manual` confirme la configuration statique.
+
+![Vérification réseau](images/04-verification-reseau.png)
+
+## 7. Installation de la clé publique du professeur
+
+Depuis le compte `b300157440`, j’ai créé le fichier des clés autorisées et ajouté la clé publique fournie par le professeur.
+
+```bash
+mkdir -p ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+nano ~/.ssh/authorized_keys
+ls -l ~/.ssh/authorized_keys
+ssh-keygen -lf ~/.ssh/authorized_keys
+```
+
+Le fichier appartient à mon utilisateur et possède les permissions 600. La vérification affiche une clé RSA de 2048 bits identifiée par `b300098957@ramena`.
+
+![Vérification de la clé publique](images/05-cle-professeur.png)
 
 ## 8. Conclusion
 
-La VM Debian 13 fonctionne avec son interface graphique. La connexion SSH depuis Windows et l’accès administratif ont été vérifiés. La clé publique du professeur est installée ; son accès distant reste à confirmer.
+La VM Debian fonctionne avec son interface graphique et son adresse IP statique `10.7.236.230/23`. La connexion SSH depuis Windows PowerShell et la connectivité vers la passerelle ont été vérifiées. La clé publique du professeur est installée dans le compte `b300157440`. Son accès par clé reste à confirmer par un test du professeur.

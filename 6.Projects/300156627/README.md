@@ -1,8 +1,8 @@
 # 🎫 Rapport de déploiement — Application web maxi - guinéen
 
-###### Étudiante : Rougaiyatou Diallo — Matricule : 300156627
+## 🧑‍🎓 Étudiante : Rougaiyatou Diallo — Matricule : 300156627
 
-###### Programme : Techniques des systèmes informatiques (Collège Boréal)
+### 📺 Programme : Techniques des systèmes informatiques (Collège Boréal)
 
 ###### Hôte / VM cible : rougaiyatoudiallo@10.7.236.227
 
@@ -144,10 +144,12 @@ l'utilisation de l'URL complète [http://10.7.236.227:61730/](http://10.7.236.22
 
 Afin que les serveurs ne soient pas arrêtés à la fermeture du terminal (pts/0), la commande disown -a a été exécutée, suivie du contrôle des processus, de l'API et de la base SQLite :
 
+```bash
 disown -a
 ps aux | grep -E "61730|api_server.py"
 cat web.log
 python3 -c "import sqlite3; conn = sqlite3.connect('/home/rougaiyatoudiallo/maxi_deploy/maxi_guineen.db'); print('Tables:', conn.execute(\"SELECT name FROM sqlite_master WHERE type='table'\").fetchall()); print('Payments:', conn.execute('SELECT reference, item_name, amount, method, customer_name, status, created_at FROM payments').fetchall())"
+```
 
 #### Stabilité de la connexion SSH (port 22) : 
 
