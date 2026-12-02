@@ -1,158 +1,88 @@
-1. Présentation du serveur
-Le serveur utilisé pendant le laboratoire est un HP ProLiant DL360 G6. C'est un serveur de format rack 1U (une seule unité de hauteur dans une baie). Il a été sorti de la baie, puis ouvert pour être examiné et dépanné.
+1. Contexte et problématique
+Le serveur rencontrait un problème de démarrage (absence de POST / le serveur ne démarrait pas). Conformément à la procédure d'isolation de panne recommandée, l'objectif était de tester individuellement le second processeur (CPU2) dans le premier emplacement (Socket 1 / Proc 1), afin d'écarter un dysfonctionnement du Socket 2 ou d'un composant défectueux. WhatsApp Image 2026-09-24 at 09 26 23
 
-Intérieur du serveur HP ProLiant DL360 G6
+2. Configuration matérielle de test (configuration minimale POST)
+Conformément aux prérequis de la configuration minimale POST :
 
-Caractéristiques relevées pendant le laboratoire
-Élément	Valeur observée
-Modèle	HP ProLiant DL360 G6
-BIOS	HP P64 (versions 2009 et 2010 observées)
-Processeurs testés	Intel Xeon E5540 @ 2,53 GHz et Intel Xeon E5620 @ 2,40 GHz (4 cœurs, Hyperthreading activé)
-Emplacements processeur	2 (Proc 1 et Proc 2) – un seul processeur installé
-Mémoire vive	18 emplacements (9 par processeur), configurations de 8 Go et 64 Go testées
-Contrôleur de disques	HP Smart Array P410i, avec module de cache de 512 Mo
-Disques	3 disques SAS de 146 Go
-Alimentations	2 blocs d'alimentation (PS1 et PS2)
-Gestion à distance	iLO 2 (Integrated Lights-Out)
-Réseau	Cartes réseau intégrées Broadcom NetXtreme II
-2. Les composants du serveur
-2.1 Le processeur (CPU)
-Le processeur est le cerveau du serveur : il exécute toutes les instructions et tous les calculs. Le DL360 G6 possède deux emplacements (sockets) pour processeurs. Pendant le laboratoire, un seul processeur Intel Xeon était installé.
+Processeur (Proc 1) : un processeur Intel Xeon E5620 (2,40 GHz) / E5540 (2,53 GHz) installé dans le Socket 1.
 
-Processeur Intel Xeon retiré, à côté des 3 disques
+Mémoire (DIMM) : une barrette de mémoire installée dans le premier slot blanc du CPU1 (PROC 1 DIMM 3 / Slot A1).
 
-NB : quand un seul processeur est installé, il doit obligatoirement être dans l'emplacement n°1 (Proc 1). Sinon, le serveur refuse de démarrer (voir la section 3.4).
+Stockage et cartes : tests d'amorçage réalisés sans cartes d'extension PCIe supplémentaires.
 
-2.2 Le dissipateur thermique et les ventilateurs
-Le dissipateur thermique est le bloc en aluminium posé sur le processeur. Il absorbe la chaleur produite par le processeur. Les ventilateurs, alignés dans une rangée à l'avant du serveur, font circuler l'air pour refroidir l'ensemble des composants. Sans eux, le serveur surchauffe et peut s'arrêter tout seul pour se protéger.
+Alimentation : unités d'alimentation connectées en configuration simple (message d'avertissement standard 1615-Power Supply Failure or Power Supply Unplugged in Bay 2, causé par la seule présence de la baie 1). WhatsApp Image 2026-09-24 at 09 26 23 (1) WhatsApp Image 2026-09-24 at 09 26 23 (1)
 
-Rangée de ventilateurs
+3. Résultats des tests et captures d'écran
+A. Écran de démarrage BIOS et détection du processeur WhatsApp Image 2026-09-24 at 09 26 23 (3)
 
-2.3 La mémoire vive (RAM)
-Les barrettes de RAM sont installées dans les longs emplacements situés de chaque côté du processeur. La RAM stocke temporairement les données et les programmes en cours d'utilisation. Elle s'efface à chaque arrêt du serveur.
+Lors du démarrage, le serveur passe l'étape POST (Power-On Self-Test) :
 
-BIOS Memory Diagnostic
+Processeur détecté : 1 Processor(s) detected, 4 total cores enabled, Hyperthreading is enabled
 
-Le diagnostic mémoire du BIOS montre une barrette de 8 Go détectée dans l'emplacement PROC 1 DIMM 3, avec le statut OK.
+Modèle : Intel(R) Xeon(R) CPU E5620 @ 2.40GHz (ou E5540 @ 2.53GHz)
 
-2.4 Les disques durs
-Le serveur utilise 3 disques durs SAS de 146 Go, montés dans des tiroirs amovibles (on peut les retirer par l'avant du serveur). Ils servent à stocker les données de façon permanente : le système d'exploitation, les fichiers et les applications.
+Statut de démarrage : progression de l'étalonnage thermique (Power and Thermal Calibration in Progress...) et chargement du BIOS sans erreur critique de socket.
 
-Les 3 disques SAS de 146 Go
+B. Diagnostic de la mémoire BIOS (BIOS Memory Diagnostic)
 
-Exemple d'un disque en gros plan : Dell Savvio 15K.2, 146 Go, interface SAS 6 Gb/s, vitesse de rotation de 15 000 tours/minute. Ce sont des disques de classe « entreprise », plus rapides et plus fiables que les disques d'ordinateurs personnels.
+Accès à l'utilitaire de diagnostic mémoire pour valider la configuration des bancs RAM :
 
-Disque Dell Savvio 15K.2
+PROC 1 DIMM 3 : 8192 MB détectés. WhatsApp Image 2026-09-24 at 09 26 23 (4)
 
-2.5 Le module de mémoire cache du contrôleur RAID
-Ce module de 512 Mo se branche sur le contrôleur de disques HP Smart Array P410i. Il sert de mémoire tampon : il garde temporairement les données avant qu'elles soient écrites sur les disques, ce qui accélère les lectures et les écritures.
+Tous les autres emplacements (PROC 1 et PROC 2) indiquent « Not Installed ».
 
-Module de cache 512 Mo
+Mémoire totale configurée / disponible : 8192 MB OK.
 
-Problème rencontré : voir la section 3.1.
+C. Configuration système BIOS (utilitaire RBSU)
+Dans le ROM-Based Setup Utility (version 3.00) :
 
-2.6 Les blocs d'alimentation (PSU)
-Le serveur possède deux blocs d'alimentation, PS1 et PS2. Ils transforment le courant électrique de la prise en courant utilisable par les composants. Ils sont redondants : si l'un tombe en panne, l'autre continue d'alimenter le serveur sans interruption.
+Proc 1 : Intel 2.53GHz, 8MB L3 Cache.
 
-Blocs d'alimentation PS1 et PS2
+Proc 2 : Not Installed. WhatsApp Image 2026-09-24 at 09 26 23 (6)
 
-2.7 La pile CMOS
-C'est une pile bouton (type CR2032) placée sur la carte mère. Elle garde en mémoire les réglages du BIOS ainsi que la date et l'heure, même quand le serveur est débranché.
+Mémoire totale : détection confirmée jusqu'à 65 536 MB (64 GB) selon la configuration finale des barrettes réinstallées.
 
-Pile CMOS sur la carte mère
+D. Utilitaire de diagnostic système (Diagnostic Utility v2.15)
 
-2.8 L'interrupteur de maintenance (System Maintenance Switch – SW1)
-C'est une rangée de petits interrupteurs sur la carte mère. Chacun a un rôle précis. L'interrupteur n°6 permet de réinitialiser la configuration du serveur (effacer les réglages enregistrés et revenir aux paramètres d'usine).
+Le menu principal du diagnostic HP est accessible pour exécuter les tests ciblés :
 
-Interrupteur de maintenance SW1
+Memory Test
 
-2.9 Les ports réseau et USB
-Les deux petits blocs métalliques encerclés en vert sont les ports réseau RJ-45. C'est là qu'on branche les câbles Ethernet pour connecter le serveur au réseau. Le boîtier en métal protège la connexion des interférences. Juste à côté, on trouve un port USB, qui sert par exemple à brancher une clé USB d'installation.
+CPU Test
 
-Ports réseau RJ-45 et port USB
+Boot Disk Test
 
-3. Démarche de dépannage
-Au début du laboratoire, le serveur n'arrivait pas à terminer le POST (Power-On Self-Test). Le POST est le test automatique que le serveur fait au démarrage pour vérifier ses composants. Nous avons appliqué une méthode d'isolation de panne : tester ou changer un seul élément à la fois pour trouver la cause.
+4. Conclusion du diagnostic
+Validation du processeur et du Socket 1 : le processeur testé dans le Socket 1 démarre correctement et valide le POST. Cause identifiée : le test confirme que le processeur utilisé est fonctionnel. Si le serveur ne démarrait pas lorsque le second socket était occupé, le problème est localisé au niveau du Socket 2 (broches pliées/endommagées) ou de son canal mémoire dédié.
 
-3.1 Étape 1 – Retrait du module de mémoire cache
-Problème : avec le module de cache de 512 Mo installé sur le contrôleur RAID, le serveur ne parvenait pas jusqu'à l'écran du POST.
+HP ProLiant DL360 G6 – Diagnostic et résolution de panne
 
-Action : nous avons retiré le module de cache.
+Description
 
-Résultat : le serveur a pu avancer dans son démarrage.
+Ce projet documente le dépannage d'un serveur HP ProLiant DL360 G6 qui ne démarrait pas. L'objectif était de procéder par élimination en testant la configuration minimale POST et en vérifiant l'état du processeur et du socket.
 
-Conseil : sur ces serveurs, il vaut mieux retirer le module de cache dès le début du diagnostic. Un module de cache défectueux ou dont la batterie est usée peut bloquer complètement le démarrage.
+Étape de test : isolation CPU et configuration minimale POST
 
-3.2 Étape 2 – Remplacement de la pile CMOS
-Problème : le serveur n'atteignait toujours pas le POST de façon fiable.
+Processeur : 1x Intel Xeon (Socket 1)
 
-Action : nous avons remplacé la pile CMOS de la carte mère.
+Mémoire : 1x 8 GB DIMM (Proc 1 Slot 3 / White Slot A1)
 
-Pourquoi : une pile usée peut corrompre les réglages du BIOS et empêcher le démarrage.
+Alimentation : Bay 1 alimentée
 
-Pile CMOS retirée
+Résultats obtenus
 
-3.3 Étape 3 – Réinitialisation de la configuration avec l'interrupteur SW1
-Action : nous avons utilisé l'interrupteur n°6 du SW1 pour remettre le serveur à zéro :
+Power-On Self-Test (POST) : réussi (1 Processor(s) detected).
 
-Éteindre le serveur et débrancher les câbles d'alimentation.
-Basculer l'interrupteur n°6 en position ON.
-Rebrancher et allumer le serveur. Il efface sa configuration.
-Éteindre le serveur.
-Remettre l'interrupteur n°6 dans sa position de départ (OFF). C'est important : sinon, le serveur se réinitialise à chaque démarrage.
-Rallumer le serveur normalement.
-3.4 Étape 4 – Vérification de la mémoire, puis découverte du problème de slot
-Première hypothèse : nous avons d'abord pensé que la mémoire RAM était en cause.
+Diagnostic mémoire BIOS : barrette de 8192 MB détectée sur PROC 1 DIMM 3.
 
-Ce qu'on a observé ensuite : le serveur s'arrêtait avec ce message :
+Statut RBSU : Proc 1 reconnu, Proc 2 indiqué comme non installé.
 
-Processor in incorrect slot – System Halted
+Conclusion : le CPU et le Socket 1 sont pleinement fonctionnels. Le défaut de démarrage initial est attribué au Socket 2 ou à ses broches.
 
-Processor in incorrect slot – System Halted!
+Captures d'écran du diagnostic
 
-Ce message veut dire que le processeur n'était pas dans le bon emplacement. Quand un seul processeur est installé, il doit être dans l'emplacement n°1. Nous avons aussi remarqué que le BIOS de ce serveur était très ancien (version P64 du 24/07/2009).
+Écran POST : détection du CPU Xeon et vitesse QPI.
 
-Action : nous avons déplacé le processeur dans l'emplacement n°1.
+Memory Diagnostic : validation du slot DIMM 3.
 
-Résultat : le serveur a démarré correctement. Le BIOS fonctionnait bien : le vrai problème venait de l'emplacement du processeur.
-
-Tres important : il faut toujours vérifier dans quel emplacement le processeur est installé. Une simple erreur de slot suffit à bloquer complètement le serveur.
-
-4. Validation du POST
-Une fois les corrections faites, le serveur passe le POST avec succès.
-
-Power and Thermal Calibration in Progress
-
-Au démarrage, le serveur fait d'abord une calibration de l'alimentation et de la température, puis affiche ses informations :
-
-Écran de démarrage avec le Xeon E5540 et l'erreur 1615
-
-Écran de démarrage avec le Xeon E5620
-
-1 processeur détecté, 4 cœurs activés, Hyperthreading activé
-Processeur : Intel Xeon (E5540 @ 2,53 GHz ou E5620 @ 2,40 GHz selon le test)
-Température ambiante : 18 à 19 °C
-Message 1615 – Power Supply Failure or Power Supply Unplugged in Bay 2 : l'alimentation n°2 n'était pas branchée. Le serveur fonctionne quand même grâce à l'alimentation n°1. C'est un avertissement, pas une erreur bloquante.
-Outils de vérification utilisés
-ROM-Based Setup Utility (touche F9) : le menu de configuration du BIOS. Il confirme le modèle (DL360 G6), la mémoire configurée et le processeur installé (Proc 1 installé, Proc 2 non installé).
-
-ROM-Based Setup Utility
-
-Diagnostic Utility : permet de lancer un test de la mémoire (Memory Test), du processeur (CPU Test) et du disque de démarrage (Boot Disk Test).
-
-Diagnostic Utility
-
-BIOS CPU Diagnostic : le processeur dans l'emplacement Proc 1 a le statut OK.
-
-BIOS CPU Diagnostic
-
-5. Conclusion
-Ce laboratoire nous a permis de connaître les principaux composants d'un serveur HP ProLiant DL360 G6 et d'appliquer une méthode de dépannage étape par étape. Les problèmes rencontrés venaient de plusieurs sources : le module de cache du contrôleur RAID, la configuration du BIOS et surtout l'emplacement du processeur.
-
-Leçons apprises
-Toujours tester un seul changement à la fois pour isoler la panne.
-Retirer le module de cache du contrôleur RAID dès le début du diagnostic.
-Un seul processeur doit toujours être dans l'emplacement n°1.
-Après une réinitialisation avec l'interrupteur SW1 n°6, toujours le remettre en position OFF.
-Lire attentivement les messages affichés au POST : ils indiquent souvent directement la cause du problème.
-Ne pas publier de photo montrant des mots de passe (l'étiquette iLO a été masquée sur la photo du serveur).
+RBSU Utility : configuration générale et mémoire système.
