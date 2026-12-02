@@ -14,7 +14,7 @@
 | Numéro étudiant | 300157334 |
 | Cours | INF1085-201 – Administration Linux |
 | Établissement | Collège Boréal |
-| Groupe | 3 |
+| Groupe | 4 |
 | Date | 2 décembre 2026 |
 | Adresse IP | 10.7.236.229 |
 | Serveur Web | Nginx |
