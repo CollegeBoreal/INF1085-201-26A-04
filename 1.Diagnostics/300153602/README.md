@@ -20,7 +20,7 @@ Le rapport de référence décrit le retrait et la réinstallation des processeu
 
 Cette photo illustre la position et la fixation du processeur.
 
-[Source de la photo](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics/300153401) #
+[Source de la photo](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics/300153401) 
 
 ## Photos de référence du diagnostic
 
