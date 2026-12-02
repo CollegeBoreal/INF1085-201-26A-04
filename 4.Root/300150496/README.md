@@ -1,129 +1,140 @@
-## 🔐 root - Comptes administrateurs Proxmox
-### Auteur : B300150496
-### Environnement : Serveur Proxmox VE (server237 - 10.7.236.237)
+# 🔐 root – Comptes administrateurs Proxmox
+
+### Auteur : Aymen
+### Numéro étudiant : 300150496
+### Environnement : Serveur Proxmox VE (server237 – 10.7.236.237)
 ### Sujet : Création d'un compte administrateur individuel et sécurisation par clé SSH.
 
-## 🎯 1. Objectifs du Travail
-L'objectif de ce laboratoire est de remplacer l'utilisation du compte root@pam (qui est une mauvaise pratique) par un compte administrateur individuel. Cela permet d'assurer la traçabilité des actions, d'éviter le partage de mots de passe, et de sécuriser l'accès au serveur via une authentification par clé SSH.
-<img width="1476" height="830" alt="image" src="https://github.com/user-attachments/assets/ab353d1f-473b-475f-905d-f177b0d96f13" />
+## 🎯 1. Objectifs du travail
 
+L'objectif de ce laboratoire est de remplacer l'utilisation quotidienne du compte root@pam par un compte administrateur individuel. Cette méthode permet d'assurer la traçabilité des actions, d'éviter le partage des mots de passe et de sécuriser l'accès au serveur grâce à une authentification par clé SSH.
 
-## 🛠️ 2. Procédure et Preuves
+*Insérer la capture de l'environnement Proxmox.*
+
+## 🛠️ 2. Procédure et preuves
 
 ### 2.1. Création de l'utilisateur Linux
-La première étape consiste à créer un utilisateur au niveau du système d'exploitation Linux (Debian) du serveur Proxmox, puisque l'authentification utilisera le realm @pam (Pluggable Authentication Modules).
 
-##### Commandes exécutées :
-```bash
-adduser B300142542
-id B300142542
+La première étape consiste à créer un utilisateur au niveau du système d'exploitation Linux (Debian) du serveur Proxmox. L'authentification utilise le realm @pam (Pluggable Authentication Modules).
+
+**Commandes à exécuter :**
+
 ```
-Lors de la création, les informations de l'utilisateur ont été renseignées, puis vérifiées avec id qui confirme son UID, GID et son appartenance au groupe users
+adduser B300150496
+id B300150496
+```
 
-##### Preuve : 
-<img width="817" height="455" alt="Screenshot 2026-11-12 104733" src="https://github.com/user-attachments/assets/da975166-8656-434e-9ff4-0dc8e238ad16" />
+Lors de la création, les informations de l'utilisateur doivent être renseignées. La commande `id` permet ensuite de vérifier son UID, son GID et son appartenance aux groupes.
+
+**Preuve :**
+
+*Insérer la capture de la création de l'utilisateur B300150496.*
 
 ### 2.2. Ajout de l'utilisateur dans Proxmox et attribution des droits
-Une fois l'utilisateur Linux créé, il faut l'enregistrer dans la base de données de Proxmox et lui donner les droits d'administration.
 
-##### Commandes exécutées :
-```bash
-# Ajout de l'utilisateur dans Proxmox
-pveum user add B300142542@pam
+Une fois l'utilisateur Linux créé, il faut l'enregistrer dans la base de données de Proxmox et lui attribuer les droits d'administration.
 
-# Attribution du rôle Administrator sur la racine (/)
-pveum aclmod / -user B300142542@pam -role Administrator
+**Commandes à exécuter :**
 
-# Vérification
+```
+pveum user add B300150496@pam
+
+pveum aclmod / -user B300150496@pam -role Administrator
+
 pveum user list
+
 pveum acl list
 ```
-##### Preuve :
-L'utilisateur apparaît dans la liste et possède bien le rôle Administrator avec la propagation (propagate: 1) sur le chemin /.
 
-<img width="824" height="392" alt="image" src="https://github.com/user-attachments/assets/8d405fc8-425d-4395-a655-21f9cd936c3c" />
+Ces commandes permettent d'ajouter l'utilisateur, de lui attribuer le rôle Administrator sur le chemin racine (/) et de vérifier ses permissions.
+
+**Preuve :**
+
+*Insérer la capture montrant le compte B300150496@pam et le rôle Administrator.*
 
 ### 2.3. Connexion à l'interface Web
 
-Le nouveau compte a été testé sur l'interface graphique de Proxmox.
+Le nouveau compte administrateur doit être testé sur l'interface graphique de Proxmox.
 
-###Paramètres de connexion :
+**Paramètres de connexion :**
 
-#### User name : B300142542 (ou b300142542)
+- Adresse : https://10.7.236.237:8006
+- User name : B300150496
+- Realm : Linux PAM standard authentication
+- Password : mot de passe défini lors de la création du compte.
 
-#### Realm : Linux PAM standard authentication
+Cette étape permet de vérifier que le compte individuel fonctionne correctement sans utiliser le compte root.
 
-##### Preuve :
+**Preuves :**
 
-Connexion réussie à l'interface Web en utilisant le compte individuel plutôt que root.
-<img width="1352" height="812" alt="Screenshot 2026-10-14 115634" src="https://github.com/user-attachments/assets/4040c602-d27a-4707-937e-6c353764df64" />
-<img width="1358" height="815" alt="Screenshot 2026-10-14 115642" src="https://github.com/user-attachments/assets/85a060f0-cf93-41dd-88ea-3d1b2e059231" />
-<img width="1315" height="691" alt="Screenshot 2026-10-14 122228" src="https://github.com/user-attachments/assets/5c124142-bc97-4756-b9dd-aea2fdc94ce5" />
+*Insérer la capture de la page de connexion.*
+
+*Insérer la capture de l'interface Proxmox après connexion.*
+
+*Insérer la capture des permissions du compte B300150496@pam.*
 
 ### 2.4. Authentification par clé SSH
 
-Pour sécuriser l'accès en ligne de commande, une paire de clés SSH (ed25519) a été générée sur le poste client (Windows). La clé publique a ensuite été copiée sur le serveur Proxmox.
+Pour sécuriser l'accès en ligne de commande, une paire de clés SSH de type Ed25519 doit être générée sur le poste client Windows. La clé publique doit ensuite être copiée sur le serveur Proxmox.
 
-#### Commandes exécutées (sur Windows PowerShell) :
-```bash
-# Génération de la clé
+**Commandes à exécuter dans Windows PowerShell :**
+
+Génération de la clé SSH :
+
+```
 ssh-keygen -t ed25519
-
-# Copie de la clé vers le serveur (via la commande Windows)
-type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh B300142542@10.7.236.237 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 
-##### Preuve (Génération) :
-Génération de la paire de clés sur le poste client.
+Copie de la clé publique vers le serveur :
 
-<img width="1382" height="506" alt="Screenshot 2026-10-14 123232" src="https://github.com/user-attachments/assets/775825ff-c438-4e7b-a4f5-5457904fb12e" />
+```
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh B300150496@10.7.236.237 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
 
-##### Preuve (Test de connexion) :
-La commande ssh B300142542@10.7.236.237 permet de se connecter sans qu'aucun mot de passe ne soit demandé.
+**Preuve de génération :**
 
-<img width="1374" height="502" alt="Screenshot 2026-10-14 123256" src="https://github.com/user-attachments/assets/2016f1ad-e3f7-4e80-8b2b-a9f454f48a08" />
+*Insérer la capture de la génération de la paire de clés SSH.*
 
+**Test de connexion SSH :**
 
-## 3. Recommandations de Sécurité (Bilan)
-Suite à ce laboratoire, voici les bonnes pratiques appliquées :
+```
+ssh B300150496@10.7.236.237
+```
 
-#### ✅ Créer un compte par administrateur (fini le partage de root).
+Cette commande permet de vérifier que l'utilisateur peut accéder au serveur grâce à sa clé SSH, sans saisir le mot de passe du compte Linux.
 
-#### ✅ Utiliser des clés SSH pour l'accès à distance (plus sécurisé qu'un mot de passe).
+**Preuve :**
 
-#### ✅ Utiliser les ACL Proxmox pour attribuer précisément les droits.
+*Insérer la capture de la connexion SSH avec le compte B300150496.*
 
-#### ⚠️ Le compte root@pam est désormais réservé aux urgences (maintenance, dépannage système, réinitialisation de mot de passe).
+## 🔒 3. Recommandations de sécurité
 
-## 🎓 Résultat attendu
-#### ✅ Chaque administrateur possède son propre compte (B300142542@pam).
-#### ✅ Les actions sont traçables dans l'interface (onglet Tasks).
-#### ✅ Les accès SSH sont sécurisés par clé publique.
-#### ✅ Le compte root est réservé aux urgences.
+Les bonnes pratiques de sécurité recommandées dans ce laboratoire sont les suivantes :
 
+- Créer un compte individuel pour chaque administrateur.
+- Éviter le partage du compte root.
+- Utiliser les clés SSH pour sécuriser les connexions à distance.
+- Utiliser les ACL Proxmox pour gérer les permissions.
+- Protéger la clé privée SSH.
+- Réserver le compte root aux opérations de maintenance et aux situations d'urgence.
 
+## 🎓 4. Résultats attendus
 
+- ✅ Création du compte individuel B300150496@pam.
+- ✅ Attribution du rôle Administrator.
+- ✅ Connexion à l'interface Web de Proxmox.
+- ✅ Authentification SSH par clé publique.
+- ✅ Traçabilité des actions administratives dans l'onglet Tasks.
+- ✅ Réduction de l'utilisation du compte root.
 
+## 5. Conclusion
 
+Ce laboratoire permet de comprendre l'importance de la gestion des comptes administrateurs et de la sécurisation des accès à un serveur Proxmox VE.
 
+La création du compte individuel B300150496@pam permet d'améliorer la gestion des permissions et la traçabilité des opérations administratives. L'utilisation d'une clé SSH renforce également la sécurité des connexions à distance.
 
+Ces pratiques contribuent à une administration plus sécurisée et professionnelle de l'infrastructure informatique.
 
+**Réalisé par : Aymen**
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+**Numéro étudiant : 300150496**
