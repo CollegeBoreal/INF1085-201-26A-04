@@ -1,41 +1,75 @@
-# Travail 3 — Machine virtuelle Ubuntu Server
+# Travail 3 — Machine virtuelle Kali Linux
 
 **Étudiant** — Yanis Saaoui (300151548)  
 **Groupe** — 2
 
-## Objectif
+## Machine virtuelle
 
-Créer une machine virtuelle Ubuntu Server dans Proxmox, lui attribuer
-les ressources nécessaires et vérifier son démarrage ainsi que sa
-connexion réseau.
+| Élément | Valeur observée |
+| --- | --- |
+| Nom dans Proxmox | Yanis |
+| VMID | 108 |
+| Nœud Proxmox | server238 |
+| Système | Kali Linux |
+| Nom d’hôte | kali-yanis |
+| Utilisateur | yanis |
 
-## Démarche du labo
+## Configuration initiale dans Proxmox
 
-1. Créer une VM sur le serveur Proxmox du groupe et choisir un VMID libre.
-2. Sélectionner l’image ISO d’Ubuntu Server.
-3. Configurer le processeur, la mémoire, le disque virtuel et
-   l’interface réseau dans Proxmox.
-4. Démarrer la VM, installer Ubuntu Server, puis retirer l’ISO pour
-   redémarrer sur le disque virtuel.
+![Sélection de l’ISO Kali Linux 2026.2 amd64 dans le stockage local.](images/01-iso.png)
 
-## Capture du labo en groupe
+*Sélection de l’ISO Kali Linux 2026.2 amd64 dans le stockage local.*
 
-Cette capture illustre la configuration matérielle d’une VM du groupe
-dans Proxmox.
+![Disque virtuel SCSI de 32 GiB sur `local-lvm` avec le contrôleur VirtIO SCSI single.](images/02-disque.png)
 
-![Configuration matérielle de la VM dans Proxmox](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/3.VMs/300153602/images/vm-materiel.jpg?raw=true)
+*Disque virtuel SCSI de 32 GiB sur `local-lvm` avec le contrôleur VirtIO SCSI single.*
 
-## Vérifications dans Ubuntu
+![Configuration du processeur avec un socket et un cœur.](images/03-processeur.png)
 
-```bash
-hostnamectl
-ip -br addr
-lsblk
-```
+*Configuration du processeur avec un socket et un cœur.*
 
-`hostnamectl` affiche le nom de la machine, `ip -br addr` affiche les
-interfaces et leurs adresses, et `lsblk` affiche les disques et les
-partitions détectés.
+![Allocation de 2 048 MiB de mémoire.](images/04-memoire.png)
 
-La capture documente la configuration matérielle. Le démarrage d’Ubuntu,
-le VMID et l’adresse IP de ma VM restent à confirmer.
+*Allocation de 2 048 MiB de mémoire.*
+
+![Carte réseau VirtIO reliée au pont `vmbr0`, sans VLAN configuré et avec l’option de pare-feu cochée.](images/05-reseau.png)
+
+*Carte réseau VirtIO reliée au pont `vmbr0`, sans VLAN configuré et avec l’option de pare-feu cochée.*
+
+![Récapitulatif de l’assistant Proxmox sur `server238`. Cet écran affiche le VMID 107. La console du bureau Kali et la vérification réseau montrent la VM 108.](images/06-recapitulatif.png)
+
+*Récapitulatif de l’assistant Proxmox sur `server238`. Cet écran affiche le VMID 107. La console du bureau Kali et la vérification réseau montrent la VM 108.*
+
+## Installation et démarrage de Kali
+
+![Le partitionnement guidé propose une partition racine ext4 de 32,6 Go et une partition swap de 1,8 Go.](images/07-partitionnement.png)
+
+*Le partitionnement guidé propose une partition racine ext4 de 32,6 Go et une partition swap de 1,8 Go.*
+
+![Après l’écriture des partitions et l’installation du système de base, l’installateur affiche la sélection des logiciels avec Xfce coché.](images/08-logiciels.png)
+
+*Après l’écriture des partitions et l’installation du système de base, l’installateur affiche la sélection des logiciels avec Xfce coché.*
+
+![L’installateur confirme la fin de l’installation et invite à redémarrer.](images/09-fin-installation.png)
+
+*L’installateur confirme la fin de l’installation et invite à redémarrer.*
+
+![Le bureau Kali est accessible dans la console noVNC de la VM 108.](images/10-bureau-kali.png)
+
+*Le bureau Kali est accessible dans la console noVNC de la VM 108.*
+
+## Vérifications
+
+La VM a démarré et la session graphique Kali est accessible depuis la console noVNC. La commande `ip addr` indique que l’interface `eth0` est active avec l’adresse IPv4 dynamique `10.7.236.192/23` au moment de la vérification.
+
+Le 3 décembre 2026, la première vérification a affiché `inactive`. Après l’exécution de `sudo systemctl enable --now ssh`, la commande `systemctl is-active ssh` a affiché `active`.
+
+![Vérification initiale de l’adresse réseau et de SSH](images/vm-108-verifications.jpg)
+
+![Service SSH actif après activation](images/ssh-actif.png)
+
+### Connexion SSH depuis Windows
+
+Dans l’invite de commandes Windows, la commande `ssh yanis@10.7.236.192` a atteint la VM. L’empreinte ED25519 affichée dans Windows correspondait à celle relevée dans Kali via la console Proxmox. La première tentative s’est fermée après l’enregistrement de la clé d’hôte. À la deuxième tentative, l’authentification a réussi et l’invite distante `yanis@kali-yanis` est apparue dans CMD.
+
+![Connexion SSH réussie depuis l’invite de commandes Windows](images/ssh-windows.png)
