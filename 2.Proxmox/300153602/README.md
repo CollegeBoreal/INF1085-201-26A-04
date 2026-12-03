@@ -1,68 +1,84 @@
-# Installation de Proxmox VE 9
+# Installation de Proxmox VE 9.2 sur server237
 
-Le laboratoire porte sur l’installation de Proxmox VE sur un serveur HP ProLiant DL360 G7. Il faut préparer une clé USB à partir de l’image ISO, démarrer sur la clé depuis le menu F11 et sélectionner le disque attribué. Le nom d’hôte, le réseau et le compte administrateur sont configurés selon les paramètres du groupe. Si l’installateur affiche un écran noir, on peut tester le paramètre `nomodeset` dans GRUB.
+**Réalisé par** · Meriem Abdedou  
+**Établissement** · Collège Boréal, Toronto  
+**Programme** · Techniques des systèmes informatiques, 2ᵉ année  
+**Cours** · Administration système
 
-## Vérifications après le redémarrage
+Ce guide documente l’installation de Proxmox VE 9.2 à partir de l’ISO (révision 1), la configuration du réseau de gestion et les tests de connectivité effectués depuis la console du serveur.
+
+## Emplacement des photos
+
+Placez ce fichier `README.md` dans le dossier du projet, puis placez les neuf photos dans le sous-dossier `images/` au même niveau. Les liens utilisent des chemins relatifs comme `images/figure1.jpeg`. Conservez les noms de `figure1.jpeg` à `figure9.jpeg`, y compris l’extension `.jpeg`.
+
+## 1. Démarrer l’installateur
+
+Dans le menu de démarrage de Proxmox VE 9.2, sélectionnez **Install Proxmox VE (Graphical)**.
+
+![Figure 1 — Menu de démarrage de Proxmox VE 9.2](images/figure1.jpeg)
+
+La capture suivante montre l’édition de l’entrée dans GRUB. Depuis le menu, appuyez sur **E** pour ouvrir l’éditeur. Le paramètre `nomodeset` est ajouté à la fin de la ligne qui commence par `linux`. Appuyez sur **Ctrl+X** ou **F10** pour démarrer avec ce paramètre.
+
+![Figure 2 — Ajout de nomodeset à la ligne du noyau dans GRUB](images/figure2.jpeg)
+
+## 2. Choisir le disque d’installation
+
+Dans **Target Harddisk**, sélectionnez le volume logique `/dev/sda` de **273,40 Gio**, puis cliquez sur **Next**. Le disque NVMe `/dev/nvme0n1` apparaît aussi dans la liste. Le récapitulatif confirme l’utilisation d’`ext4` sur `/dev/sda`.
+
+Vérifiez le disque avant de lancer l’installation, car l’installateur efface les partitions et les données de la cible choisie.
+
+![Figure 5 — Sélection du volume logique /dev/sda](images/figure5.jpeg)
+
+## 3. Configurer les paramètres régionaux et le compte administrateur
+
+Choisissez **Canada**, le fuseau horaire **America/Toronto** et le clavier **en-us**, comme indiqué dans le récapitulatif. Saisissez et confirmez ensuite le mot de passe du compte `root`, puis renseignez l’adresse courriel destinée aux notifications.
+
+![Figure 3 — Configuration du mot de passe root et du courriel](images/figure3.jpeg)
+
+## 4. Configurer le réseau de gestion
+
+Dans **Management Network Configuration**, entrez les valeurs du laboratoire.
+
+| Paramètre | Valeur |
+| --- | --- |
+| Interface de gestion | `nic0` |
+| Nom d’hôte complet (FQDN) | `server237.labinfo.local` |
+| Adresse IPv4 et préfixe | `10.7.236.237/23` |
+| Passerelle par défaut | `10.7.237.1` |
+| Serveur DNS | `8.8.8.8` |
+
+![Figure 4 — Configuration du réseau de gestion](images/figure4.jpeg)
+
+## 5. Vérifier le récapitulatif et lancer l’installation
+
+Dans **Summary**, vérifiez le disque, le système de fichiers et les paramètres réseau. La case **Automatically reboot after successful installation** est cochée. Cliquez sur **Install** pour lancer le partitionnement et l’installation.
+
+![Figure 7 — Récapitulatif des paramètres avant installation](images/figure7.jpeg)
+
+La capture suivante montre l’extraction des paquets à **51 %**. Attendez la fin de l’installation et le redémarrage du serveur.
+
+![Figure 6 — Installation en cours à 51 %](images/figure6.jpeg)
+
+## 6. Relever l’adresse de l’interface web
+
+Après le redémarrage, la console de `server237` affiche l’adresse `https://10.7.236.237:8006/`. Ouvrez cette adresse dans un navigateur depuis un poste qui a accès au réseau du laboratoire.
+
+![Figure 8 — Console de server237 et adresse de l’interface web](images/figure8.jpeg)
+
+## 7. Vérifier la connectivité depuis le serveur
 
 ```bash
-pveversion
-cat /proc/cmdline
-lscpu
-nproc
-lsblk
-ip -br address
+ping 10.7.237.1
+ping -c 4 8.8.8.8
 ```
 
-## Questions de réflexion
+Le premier test a été arrêté avec **Ctrl+C** après 12 réponses. Le second s’est arrêté automatiquement après quatre requêtes.
 
-1. `nomodeset` désactive la configuration du mode graphique par le noyau au démarrage. Cela peut aider si l’installateur affiche un écran noir.
-2. Un ancien BIOS peut avoir des tables ACPI incompatibles. `acpi=off` peut aider à identifier le problème, mais peut aussi affecter la gestion de l’énergie et la détection du matériel.
-3. ACPI décrit la configuration du matériel et la gestion de l’énergie. APIC gère la distribution des interruptions aux processeurs.
-4. `nolapic` désactive le contrôleur local d’interruptions. Selon la plateforme, cela peut empêcher l’utilisation de plusieurs processeurs logiques.
-5. `cat /proc/cmdline` affiche les paramètres utilisés par le noyau lors du démarrage.
+| Destination | Paquets envoyés | Paquets reçus | Pertes |
+| --- | ---: | ---: | ---: |
+| Passerelle `10.7.237.1` | 12 | 12 | 0 % |
+| Adresse externe `8.8.8.8` | 4 | 4 | 0 % |
 
-## Bilan de référence après le redémarrage
+Ces résultats confirment que les deux adresses IP répondent depuis le serveur. La résolution des noms DNS et la connexion à l’interface web restent à vérifier séparément.
 
-Le rapport de référence indique que Proxmox VE 9.2 a été installé, que `nproc` a affiché 16 processeurs logiques et que `nomodeset` était actif au démarrage.
-
-![Installation réussie](images/16-installation-reussie.jpg)
-
-![Processeurs logiques détectés](images/18-nproc.jpg)
-
-[Consulter le rapport de référence](../300153932)
-
-## Captures de référence de l’installation Proxmox
-
-### Préparation et démarrage
-
-![Serveur HP ProLiant DL360 G7](../300153605/images/01-serveur-hp-dl360-g7.jpg)
-
-![Téléchargement de l’image ISO](../300153605/images/isodownload.jpeg)
-
-![Initialisation du serveur](../300153605/images/powercalibration.jpeg)
-
-![Menu de démarrage du serveur](../300153605/images/bootmenu.jpeg)
-
-### Configuration de l’installateur
-
-![Menu de l’installateur Proxmox](../300153605/images/proxmoxboot.jpeg)
-
-![Paramètre nomodeset dans GRUB](../300153605/images/grubnomodeset.jpeg)
-
-![Chargement de l’installateur](../300153605/images/proxmoxstartup.jpeg)
-
-![Conditions d’utilisation](../300153605/images/eula.jpeg)
-
-![Sélection du disque d’installation](../300153605/images/defaultdiskselection.jpeg)
-
-### Installation et vérification
-
-![Résumé de la configuration](../300153605/images/installationsummary.jpeg)
-
-![Installation en cours](../300153605/images/installprogress.jpeg)
-
-![Erreur rencontrée pendant une tentative](../300153605/images/installationfailed.jpeg)
-
-![Installation réussie](../300153605/images/installsuccess.jpeg)
-
-![Test de connectivité](../300153605/images/1.jpeg)
+![Figure 9 — Résultats des tests ping depuis server237](images/figure9.jpeg)
