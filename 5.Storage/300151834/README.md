@@ -1,8 +1,10 @@
-# 300151834
 # INF1085 – Administration Linux
 
 ## Rapport de laboratoire – 5.Storage : Ajouter un disque NVMe à Proxmox et déplacer le disque de la VM 103
 
+**Numéro d'étudiant :** 300151834
+**Date :** 11 novembre 2026
+**Mise à jour :** 3 décembre 2026 (suppression de l'ancien disque, section 15)
 
 ## 1. Présentation
 
@@ -228,11 +230,23 @@ Puis j'ai vérifié avec `qm list` qu'elle est bien `running`. Son PID a changé
 
 ![Figure 13 : VM 103 redémarrée et en cours d'exécution](images/figure13.png)
 
-## 15. Ancien disque
+## 15. Suppression de l'ancien disque (3 décembre 2026)
 
-Après le déplacement, l'ancien disque est resté dans la configuration comme `unused0`, sur `local-lvm`.
+Après le déplacement, l'ancien disque était resté dans la configuration comme `unused0`, sur `local-lvm`. Lors de l'évaluation du laboratoire, le professeur a indiqué « Local LVM Storage NON libéré » : l'espace de 32 Go était toujours occupé.
 
-Je l'ai laissé en place pour l'instant : il ne gêne pas le fonctionnement de la VM, et il peut être supprimé plus tard si je veux récupérer les 32 Go.
+Je l'ai donc supprimé le 3 décembre 2026 avec :
+
+```
+qm set 103 --delete unused0
+```
+
+Résultat : « update VM 103: -delete unused0 » puis « Logical volume "vm-103-disk-0" successfully removed. »
+
+![Figure 14 : Suppression de l'ancien disque avec qm set 103 --delete unused0](images/figure14.png)
+
+J'ai vérifié ensuite avec `qm config 103` : il n'y a plus de ligne `unused0`, et le disque `scsi0` est toujours sur `nvme-storage` (32 Go). Avec `pvesm status`, le stockage `local-lvm` est passé de 30,8 % à 25,99 % utilisé : les 32 Go sont bien libérés.
+
+![Figure 15 : Vérification après la suppression — plus de unused0, local-lvm à 25,99 %](images/figure15.png)
 
 ## 16. Difficultés rencontrées
 
@@ -243,9 +257,8 @@ Je l'ai laissé en place pour l'instant : il ne gêne pas le fonctionnement de l
 
 ## 17. Conclusion
 
-Le laboratoire est réussi. J'ai ajouté le disque NVMe à Proxmox (stockage `nvme-storage`, 953.6 Go, LVM-Thin), puis j'ai déplacé le disque de la VM 103 (32 Go, 100 %) vers ce stockage. Les vérifications sont bonnes et la VM a redémarré normalement.
+Le laboratoire est réussi. J'ai ajouté le disque NVMe à Proxmox (stockage `nvme-storage`, 953.6 Go, LVM-Thin), puis j'ai déplacé le disque de la VM 103 (32 Go, 100 %) vers ce stockage. Les vérifications sont bonnes et la VM a redémarré normalement. Le 3 décembre 2026, j'ai aussi supprimé l'ancien disque `unused0` : l'espace sur `local-lvm` est libéré (30,8 % à 25,99 %).
 
 J'ai appris à identifier les disques avec `lsblk`, à créer une partition avec `fdisk`, à créer un PV, un VG et un LV avec LVM, à comprendre le fonctionnement de LVM-Thin, et à déplacer le disque d'une VM vers un stockage NVMe.
 
 ---
-
