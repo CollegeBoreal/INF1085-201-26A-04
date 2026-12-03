@@ -97,21 +97,39 @@ Les services systemd assurent le démarrage automatique du simulateur et l'expor
 
 ### Administration des conteneurs — Portainer
 
+![Portainer](images/01_dashboard_portainer.png)
+
 ### Site web principal — Nginx
+
+![Nginx](images/02_site_web_nginx.png)
 
 ### Tableau de supervision — Uptime Kuma
 
+![Uptime Kuma](images/03_supervision_uptime_kuma.png)
+
 ### Interface de simulation
+
+![Simulateur](images/04_interface_simulateur.png)
 
 ### Détection d'une panne
 
+![Panne DOWN](images/05_detection_panne_down.png)
+
 ### Notification d'alerte
+
+![Alerte DOWN](images/06_notification_alerte_down.png)
 
 ### Notification de rétablissement
 
+![Resolution UP](images/07_notification_resolution_up.png)
+
 ### Historique des incidents — SQLite
 
+![Historique SQLite](images/08_historique_sqlite.png)
+
 ### Validation après redémarrage
+
+![Validation finale](images/09_validation_redemarrage.png)
 
 ## 9. Limites et perspectives
 
