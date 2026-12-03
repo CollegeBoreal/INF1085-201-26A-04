@@ -7,8 +7,23 @@
 
 - **Site Moodle : [http://10.7.236.228](http://10.7.236.228)**
 - **Connexion : [http://10.7.236.228/login/index.php](http://10.7.236.228/login/index.php)**
+Site Moodle : http://10.7.236.228
+
+Administrateur
+Utilisateur : admin
+Mot de passe : Ben@!2022
+
+Professeur
+Utilisateur : prof
+Mot de passe : Ben@!2000
+
+Étudiant
+Utilisateur : etudiant
+Mot de passe : Boreal@!2026
+
 - Cours : **Introduction à Linux**, nom abrégé **LINUX101**.
 - Devoir : **Devoir 1 - Les commandes de base de Linux**.
+  
 
 Cette adresse est une IP privée. Le professeur doit être connecté à un réseau pouvant joindre la VM : réseau du collège ou VPN autorisé donnant accès à ce sous-réseau. Ce lien ne rend pas le site accessible depuis Internet. La VM et l’hôte Proxmox doivent rester allumés. L’adresse doit rester identique pour que le lien fonctionne.
 
