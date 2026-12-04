@@ -1,29 +1,36 @@
-# INF1085 — Installation de Proxmox VE 9.2
+# INF1085 — Installation de Proxmox VE 9.2 sur un HP ProLiant DL360 G7
 
 **Étudiant** — Noureddine Kheloufi  
 **Numéro étudiant** — 300151753  
-**Groupe** — 2  
 **Session** — Automne 2026
 
 ## 1. Objectif et matériel
 
-L’objectif du laboratoire était d’installer Proxmox VE sur un serveur physique pour y héberger des machines virtuelles. Nous avons utilisé le serveur HP ProLiant DL360 G7 nommé `server237` et une clé USB contenant l’image ISO de Proxmox VE 9.2.
+L’objectif du laboratoire était d’installer Proxmox VE sur un serveur physique afin de le préparer à héberger des machines virtuelles. Notre serveur est le HP ProLiant DL360 G7 de la deuxième ligne du tableau d’attribution.
 
-![Serveur HP ProLiant DL360 G7 avec la clé USB branchée](images/2.jpeg)
+| Élément | Valeur |
+| --- | --- |
+| Position | `2-33` |
+| Numéro de série | `CZJ2030LYF` |
+| Clé USB d’installation | `S35` |
+| Disque NVMe | Présent |
+| Adresse IP attribuée | `10.7.236.238` |
 
-*Figure 1 — Serveur du groupe et clé USB d’installation.*
+![HP ProLiant DL360 G7 avec la clé USB branchée](images/2.jpeg)
+
+*Figure 1 — Serveur et clé USB d’installation.*
 
 Au démarrage, le serveur a effectué une calibration thermique et électrique.
 
-![Écran de calibration au démarrage du serveur](images/1.jpeg)
+![Calibration au démarrage du serveur](images/1.jpeg)
 
 *Figure 2 — Calibration au démarrage du serveur.*
 
-Le BIOS P68 affichait deux processeurs Intel Xeon E5540 à 2,53 GHz, huit cœurs physiques actifs et l’Hyper-Threading activé. Il signalait également un avertissement concernant l’alimentation de la baie 1.
+Le BIOS affiche les processeurs détectés et les informations matérielles du serveur.
 
-![Écran du BIOS avec les processeurs détectés](images/3.jpeg)
+![Informations matérielles affichées par le BIOS](images/3.jpeg)
 
-*Figure 3 — Processeurs détectés et avertissement d’alimentation.*
+*Figure 3 — Écran du BIOS.*
 
 ## 2. Démarrage de l’installateur
 
@@ -35,15 +42,15 @@ Dans le menu de démarrage du serveur, nous avons choisi **3 — One Time Boot t
 
 Dans le menu de Proxmox VE 9.2, nous avons sélectionné **Install Proxmox VE (Graphical)**.
 
-![Menu de l’installateur Proxmox VE 9.2](images/5.jpeg)
+![Menu d’installation de Proxmox VE 9.2](images/5.jpeg)
 
 *Figure 5 — Sélection du mode d’installation graphique.*
 
-Nous avons modifié la ligne de démarrage dans GRUB pour ajouter `nomodeset`, puis appuyé sur `Ctrl+X` pour lancer l’installateur. Le paramètre `nomodeset` empêche la modification du mode d’affichage par les pilotes graphiques du noyau pendant le démarrage.
+Dans GRUB, la touche `e` permet de modifier temporairement les paramètres de démarrage. La capture de l’essai montre `nomodeset` et `acpi=off` sur la ligne du noyau. La combinaison `Ctrl+X` lance le démarrage avec les paramètres affichés.
 
-![Paramètre nomodeset dans GRUB](../300151834/images/figure2.jpeg)
+![Édition des paramètres de démarrage dans GRUB](images/8.png)
 
-*Figure 6 — Ajout du paramètre `nomodeset` dans GRUB. Capture du rapport d’Amirouche Lounaci.*
+*Figure 6 — Modification temporaire des paramètres du noyau dans GRUB.*
 
 ## 3. Licence, disque et compte administrateur
 
@@ -53,68 +60,50 @@ Nous avons accepté le contrat de licence de Proxmox VE.
 
 *Figure 7 — Contrat de licence de l’installateur.*
 
-Nous avons sélectionné le volume logique `/dev/sda`, d’une capacité de **273,40 Gio**, comme disque d’installation. Le système de fichiers retenu était `ext4`.
+La capture de l’installateur montre le volume logique `/dev/sda` de **273,40 Gio** sélectionné comme disque cible.
 
 ![Sélection du volume logique de 273,40 Gio](images/7.jpeg)
 
 *Figure 8 — Sélection du disque d’installation `/dev/sda`.*
 
-Dans l’installateur, nous avons défini le mot de passe du compte administrateur `root` et saisi une adresse courriel pour les notifications.
+L’installateur demande ensuite de définir le mot de passe du compte administrateur `root` et de saisir une adresse courriel pour les notifications.
 
 ## 4. Configuration du réseau de gestion
 
-| Paramètre | Valeur utilisée |
+| Paramètre | Valeur |
 | --- | --- |
-| Interface de gestion | `nic0` (pilote `bnx2`) |
-| Adresse MAC de l’interface | `3c:d9:2b:ec:fb:a4` |
-| Nom d’hôte complet | `server237.labinfo.local` |
-| Adresse IPv4 | `10.7.236.237/23` |
+| Interface de gestion affichée dans l’installateur | `nic0` (pilote `bnx2`) |
+| Nom d’hôte proposé | `server238.labinfo.local` |
+| Adresse IPv4 du serveur | `10.7.236.238/23` |
 | Masque de sous-réseau | `255.255.254.0` |
+| Réseau | `10.7.236.0/23` |
 | Passerelle par défaut | `10.7.237.1` |
 | Serveur DNS | `8.8.8.8` |
-| Option « Pin network interface names » | Cochée |
 
-Le préfixe `/23` place le serveur et sa passerelle dans le même sous-réseau, `10.7.236.0/23`.
+Dans l’installateur, l’adresse à saisir est `10.7.236.238` et le préfixe est `23`. Ce préfixe place le serveur et sa passerelle dans le même sous-réseau.
 
-![Configuration réseau de server237 dans l’installateur Proxmox](../300151834/images/figure4.jpeg)
+## 5. Installation et vérifications
 
-*Figure 9 — Configuration du réseau de gestion de `server237`. Capture du rapport d’Amirouche Lounaci.*
+Après avoir vérifié les paramètres dans l’écran récapitulatif, on peut lancer l’installation. Après le redémarrage, l’adresse de gestion attendue est [https://10.7.236.238:8006/](https://10.7.236.238:8006/).
 
-## 5. Installation et validation
-
-L’écran récapitulatif indiquait **Canada** comme pays, **`America/Toronto`** comme fuseau horaire et **`en-us`** comme disposition du clavier. Le redémarrage automatique était activé.
-
-![Résumé des paramètres avant l’installation](../300151834/images/figure7.jpeg)
-
-*Figure 10 — Résumé des choix d’installation. Capture du rapport d’Amirouche Lounaci.*
-
-Pendant l’installation, Proxmox a détecté un ancien groupe de volumes `pve` sur le disque NVMe et l’a renommé `pve-OLD-810787F6`. Après le redémarrage, la console a affiché l’adresse de gestion. [Interface Web de Proxmox](https://10.7.236.237:8006/)
-
-![Console Proxmox VE après le redémarrage](../300151834/images/figure8.jpeg)
-
-*Figure 11 — Adresse de l’interface Web affichée à la console. Capture du rapport d’Amirouche Lounaci.*
-
-Les tests de connectivité rapportés par le groupe ont donné les résultats suivants.
-
-| Destination du `ping` | Paquets transmis | Paquets reçus | Perte |
-| --- | ---: | ---: | ---: |
-| Passerelle `10.7.237.1` | 12 | 12 | 0 % |
-| Adresse externe `8.8.8.8` | 4 | 4 | 0 % |
-
-Les deux destinations répondaient au moment du laboratoire. Ces tests vérifient la connectivité IP. La résolution DNS se vérifie avec une requête portant sur un nom de domaine.
-
-![Tests ping vers la passerelle et vers 8.8.8.8](../300151834/images/figure9.jpeg)
-
-*Figure 12 — Tests de connectivité vers la passerelle et `8.8.8.8`, avec 0 % de perte. Capture du rapport d’Amirouche Lounaci.*
+| Commande | Vérification |
+| --- | --- |
+| `pveversion` | Version installée de Proxmox VE |
+| `ip -br addr` | Adresse active `10.7.236.238/23` |
+| `ip route` | Route par défaut via `10.7.237.1` |
+| `ping -c 4 10.7.237.1` | Connectivité vers la passerelle |
+| `ping -c 4 8.8.8.8` | Connectivité IP vers une adresse externe |
+| `getent hosts debian.org` | Résolution d’un nom de domaine |
+| `lsblk` | Disques et partitions détectés |
 
 ## 6. Questions de réflexion
 
-1. **À quoi sert `nomodeset` ?** Il empêche les pilotes graphiques du noyau de changer le mode d’affichage au démarrage. Il peut aider lorsque l’écran devient noir au lancement de l’installateur.
-2. **Pourquoi essayer `acpi=off` sur un ancien BIOS ?** Ce paramètre désactive ACPI. Un essai temporaire peut aider à déterminer si la gestion ACPI contribue à un blocage au démarrage.
+1. **À quoi sert `nomodeset` ?** Il empêche le noyau de changer le mode d’affichage pendant le démarrage. Il peut aider si l’écran reste noir au lancement de l’installateur.
+2. **Pourquoi essayer `acpi=off` sur un ancien serveur ?** Ce paramètre désactive ACPI. Un essai temporaire peut aider à déterminer si ACPI contribue à un blocage au démarrage.
 3. **Quelle est la différence entre ACPI et APIC ?** ACPI fournit au système des informations sur le matériel et participe à la gestion de l’énergie. APIC gère la distribution des interruptions aux processeurs.
 4. **Pourquoi `nolapic` peut-il réduire le nombre de processeurs visibles ?** Désactiver l’APIC local peut empêcher le noyau de démarrer des processeurs logiques supplémentaires.
 5. **Comment vérifier les paramètres de démarrage utilisés ?** La commande `cat /proc/cmdline` affiche les paramètres transmis au noyau en cours d’exécution.
 
 ## Conclusion
 
-Nous avons installé Proxmox VE 9.2 sur `server237`, configuré le réseau de gestion et vérifié que le serveur pouvait joindre sa passerelle ainsi que l’adresse externe `8.8.8.8`. L’interface Web permet d’administrer la plateforme et de créer des machines virtuelles.
+Ce laboratoire m’a permis de suivre les étapes d’installation de Proxmox VE sur le HP ProLiant DL360 G7 à la position `2-33`. L’adresse de gestion attribuée au serveur est `10.7.236.238/23`, avec `10.7.237.1` comme passerelle et `8.8.8.8` comme serveur DNS. Après le redémarrage, les vérifications permettent de confirmer la configuration réseau et l’accès à l’interface Web.
