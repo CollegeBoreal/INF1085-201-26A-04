@@ -10,30 +10,33 @@
 6. `pvesm status` affiche les stockages déclarés dans Proxmox.
 7. Un NVMe réduit généralement la latence et augmente le débit lorsque plusieurs VM accèdent au stockage.
 
-## Laboratoire de migration
+## Vérification du stockage sur server238
 
-```bash
-lsblk -f
-pvs
-vgs
-lvs
-pvesm status
-qm list
-```
+Le 3 décembre 2026, j’ai consulté le résumé de `nvme-storage` dans Proxmox.
 
-Vérifier que le stockage NVMe est actif et a l’espace requis, puis identifier le disque de sa propre VM avec `qm config VMID`. Remplacer `VMID` et `scsi0` par les valeurs relevées.
+| Élément | Valeur observée |
+| --- | --- |
+| Nœud | `server238` |
+| Stockage | `nvme-storage` |
+| Type | LVM-Thin |
+| État | Activé et actif |
+| Contenu autorisé | Images disque et conteneurs |
+| Utilisation | 52,53 Go sur 1,02 To (5,13 %) |
 
-```bash
-qm move_disk VMID scsi0 nvme-storage
-qm config VMID
-pvesm list nvme-storage
-```
+## Migration du disque de la VM 107
 
-La ligne du disque actif doit pointer vers le stockage NVMe après l’opération. Démarrer la VM ou vérifier qu’elle reste opérationnelle selon les conditions du labo. 
-## Captures et résultats de référence
+Dans **Hardware** sur `server238`, j’ai sélectionné le disque `scsi0` de la VM 107, puis **Disk Action → Move Storage**. La destination était `nvme-storage`. L’option **Delete source** est restée décochée.
 
-Le rapport source documente le disque scsi0 sur local-lvm avant la migration et sur nvme-storage après la migration. La capture montre la configuration du disque après le déplacement.
+| Vérification | Résultat observé |
+| --- | --- |
+| Disque actif avant migration | `scsi0: local-lvm:vm-107-disk-0` (32 Gio) |
+| Tâche Proxmox | `VM 107 - Move disk`, état `OK` |
+| Disque actif après migration | `scsi0: nvme-storage:vm-107-disk-0` (32 Gio) |
+| Volume source conservé | `Unused Disk 0: local-lvm:vm-107-disk-0` |
+| État de la VM après migration | `running`, temps de fonctionnement affiché de 3 h 29 min |
 
-![Disque de la VM sur le stockage NVMe](images/vm-materiel-nvme.jpg)
+![Disque actif sur nvme-storage et volume source conservé](5.Storage-VM107-NVMe.png)
 
-[README source](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/5.Storage/300153932)
+![VM 107 en cours d’exécution après la migration](5.Storage-VM107-running.png)
+
+[Consignes du TP](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/5.Storage)
