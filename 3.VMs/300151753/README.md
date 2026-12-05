@@ -11,7 +11,7 @@ Le but du laboratoire était d’installer Debian 13 sur une machine virtuelle P
 | Élément | Configuration |
 | --- | --- |
 | Serveur Proxmox | `server238` — `10.7.236.235` |
-| Machine virtuelle | `106 (NoureddineKheloufi)` |
+| Machine virtuelle | ` (NoureddineKheloufi)` |
 | Ressources | 1 CPU, 2 Gio de RAM et un disque virtuel de 32 Gio |
 | Système | Debian 13 (Trixie) avec GNOME |
 | Compte Debian | `noureddine` |
