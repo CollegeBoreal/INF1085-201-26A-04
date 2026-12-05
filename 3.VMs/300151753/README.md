@@ -1,9 +1,7 @@
-
 # Rapport de laboratoire — Debian 13 sur Proxmox
 
 **Étudiant** · Noureddine Kheloufi (300151753)  
 **Cours** · INF1085-201-26A-04 — Administration Linux  
-**Dates** · 3 et 4 décembre 2026
 
 ## 1. Objectif et configuration
 
@@ -37,7 +35,7 @@ Après le redémarrage, Debian 13 a affiché mon compte sur l’écran de connex
 
 ![Figure 5 — Premier démarrage du bureau Debian 13 avec GNOME](captures/05-debian.png)
 
-![Figure 6 — Écran de connexion Debian avec mon compte](captures/06-compte.png)
+![Figure 6 — Écran de connexion Debian avec mon compte](captures/06-connexion-debian.png)
 
 ## 3. Compte personnel Proxmox
 
