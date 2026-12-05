@@ -76,3 +76,9 @@ Résultats : permissions 700 et 600, clé RSA 2048 bits `b300098957@ramena`, ser
 
 - [Consignes et clé publique du professeur](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/3.VMs/README.md)
 - [Participation du groupe 2](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/3.VMs/.scripts/Participation-group2.md)
+
+## Correction et validation DNS
+
+Les DNS 10.7.237.3 et 8.8.8.8 ont ete configures dans /etc/resolv.conf. La resolution DNS, l'adresse IP statique et la connexion SSH ont ete validees apres redemarrage.
+
+![Validation DNS](images/06-verification-reseau-dns.png)
