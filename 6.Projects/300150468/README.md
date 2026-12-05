@@ -107,7 +107,7 @@ Ouverture de Mozilla Firefox directement sur le bureau graphique de la machine v
 Affichage effectif de la page **« Gestionnaire d'Inventaire & Incidents IT (4 Tables SQLite) »** dans le navigateur Firefox de la VM Kali sur `http://127.0.0.1:5000`, validant de bout en bout le fonctionnement de la base de données relationnelle et de l'application web en local.
 
 
-![Interface Web Flask affichée dans le navigateur de la VM Kali sur http://127.0.0.1:5000](./images/13.jpg)
+![Interface Web Flask affichée dans le navigateur de la VM Kali sur http://127.0.0.1:5000](./images/13.png)
 
 ## Commandes de vérification pour l'enseignant
 
