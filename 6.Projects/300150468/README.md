@@ -3,9 +3,9 @@
 ## Informations de l'étudiant et du projet
 
 * **Nom et prénom :** Mohand Said Saheb
-* **Identifiant (ID) :** 3150468
+* **Identifiant (ID) :** 300150468
 * **Formation :** DEC en Techniques des systèmes informatiques (Collège Boréal, Toronto) & Baccalauréat en génie électrique et électrotechnique
-* **Environnement d'exécution :** Machine virtuelle Kali Linux (`b300150468@kali`) accessible via SSH (depuis Windows PowerShell) et bureau / navigateur local (noVNC / Firefox)
+* **Environnement d'exécution :** Machine virtuelle Kali Linux (`b300150468@10.7.236.154`) accessible via SSH (depuis Windows PowerShell) et bureau / navigateur local (noVNC / Firefox)
 * **Répertoire du projet :** `~/projet_it`
 * **Date de réalisation :** 1er décembre 2026
 
