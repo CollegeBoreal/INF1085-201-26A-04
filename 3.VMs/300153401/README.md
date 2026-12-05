@@ -17,6 +17,32 @@ Matricule : 300153401 — Groupe 2
 
 La VM a été installée à partir de Debian 13 avec partitionnement guidé du disque, système de fichiers ext4, partition swap et chargeur GRUB. Le service SSH permet l'administration distante depuis PowerShell.
 
+### Configuration matérielle
+
+![Configuration VM](images/installation-01-materiel.png)
+
+### Installation de Debian 13
+
+![Installateur Debian](images/installation-02-installateur.png)
+
+### Partitionnement du disque
+
+![Partitionnement](images/installation-03-partitionnement.png)
+
+![Confirmation des partitions](images/installation-04-confirmation-partitions.png)
+
+### Installation de GRUB
+
+![GRUB](images/installation-05-grub.png)
+
+### Fin de l'installation
+
+![Installation terminée](images/installation-06-installation-terminee.png)
+
+### Premier démarrage
+
+![Premier démarrage](images/installation-07-premier-demarrage.png)
+
 ## Configuration réseau
 
 L'adresse DHCP initiale était `10.7.237.39/23`. La passerelle relevée avec `ip route` était `10.7.237.1`. Avant la modification, une sauvegarde a été effectuée :
@@ -82,3 +108,4 @@ Résultats : permissions 700 et 600, clé RSA 2048 bits `b300098957@ramena`, ser
 Les DNS 10.7.237.3 et 8.8.8.8 ont ete configures dans /etc/resolv.conf. La resolution DNS, l'adresse IP statique et la connexion SSH ont ete validees apres redemarrage.
 
 ![Validation DNS](images/06-verification-reseau-dns.png)
+
