@@ -1,53 +1,52 @@
+# Mon accès administrateur sur Proxmox — Rack 2
 
-# INF1085 – Administration Linux
+**Noureddine Kheloufi · 300151753 · INF1085 · Laboratoire 4.Root**
 
-## Rapport de laboratoire 4 « Root – Un compte par administrateur »
-
-**ID étudiant** `300151753`
-
-## 1. Présentation
-
-Dans ce laboratoire, j’ai configuré mon compte personnel pour administrer Proxmox VE. L’utilisation d’un compte par administrateur permet d’associer les actions à la personne qui les effectue. J’ai utilisé `root@pam` pour attribuer le rôle demandé et effectuer les vérifications dans le Shell du nœud.
-
-## 2. Environnement
+J’ai fait ce laboratoire sur `server238`, le serveur S35 à l’emplacement U33 du rack 2. Mon objectif était d’utiliser mon compte personnel pour administrer Proxmox VE et me connecter en SSH depuis mon PC avec une clé.
 
 | Élément | Configuration |
 |---|---|
-| Rack | Rack 2 |
-| Serveur | S35, emplacement U33 |
-| Nœud Proxmox | `server238` |
-| Adresse Web | `https://10.7.236.235:8006` |
+| Serveur | `server238` |
+| Adresse Proxmox | `https://10.7.236.235:8006` |
 | Version | Proxmox VE 9.2.2 |
-| Compte personnel | `B300151753@pam` |
+| Compte Linux | `B300151753` |
+| Compte Proxmox | `B300151753@pam` |
 | Poste client | Windows avec PowerShell |
 
-## 3. Vérifier les utilisateurs Proxmox
+## 1. Vérifier mon accès personnel
 
-Dans l’interface Web, j’ai ouvert le **Shell** de `server238` avec `root@pam` et affiché les comptes Proxmox.
+J’ai ouvert l’interface Web de Proxmox avec mon identifiant `B300151753` en choisissant le domaine **Linux PAM**. J’ai ensuite vérifié mon accès Linux depuis PowerShell.
+
+```powershell
+ssh B300151753@10.7.236.235
+```
+
+Une fois connecté au serveur, j’ai exécuté cette commande dans la session SSH.
+
+```bash
+id
+```
+
+Le résultat indique que mon compte Linux `B300151753` existait déjà avec l’UID `1007` et qu’il faisait partie du groupe `users`.
+
+![Vérification de mon compte Linux avec la commande id](images/compte-linux.png)
+
+## 2. Vérifier le compte Proxmox et attribuer le rôle
+
+Pour la configuration, j’ai ouvert le Shell de `server238` avec `root@pam`. J’ai vérifié la présence de mon compte et du rôle demandé.
 
 ```bash
 pveum user list
-```
-
-Mon compte `B300151753@pam` figurait déjà dans la liste. Sa valeur `enable` était à `1`, ce qui confirme qu’il était activé.
-
-![Figure 1 — Mon compte Proxmox est activé](images/utilisateur-proxmox.png)
-
-## 4. Vérifier les rôles
-
-J’ai affiché la liste des rôles disponibles dans Proxmox.
-
-```bash
 pveum role list
 ```
 
-Le rôle `Administrator` apparaît dans le tableau, avec ses privilèges dans la colonne `privs`.
+Mon compte `B300151753@pam` affichait `enable = 1`, ce qui confirme qu’il était activé. Le rôle `Administrator` figurait dans la liste des rôles.
 
-![Figure 2 — Le rôle Administrator dans la liste des rôles](images/roles.png)
+![Mon compte Proxmox avec enable à 1](images/utilisateur-proxmox.png)
 
-## 5. Attribuer et vérifier les droits de mon compte
+![Rôle Administrator dans la liste des rôles](images/roles.png)
 
-J’ai d’abord consulté les autorisations associées à mon compte. Le résultat affichait le rôle `PVEAdmin` sur `/vms/106`. J’ai ensuite attribué le rôle `Administrator` sur `/`, comme demandé dans le TP, puis relancé la vérification.
+La première vérification des autorisations a montré que mon compte avait le rôle `PVEAdmin` sur `/vms/106`. Pour le laboratoire, j’ai ajouté le rôle `Administrator` sur `/`, puis vérifié le résultat.
 
 ```bash
 pveum acl list | grep -F 'B300151753@pam'
@@ -55,77 +54,48 @@ pveum aclmod / -user B300151753@pam -role Administrator
 pveum acl list | grep -F 'B300151753@pam'
 ```
 
-La deuxième vérification affiche le rôle `Administrator` sur `/` pour `B300151753@pam`. La valeur `1` dans la colonne de propagation indique que l’autorisation s’applique aussi aux ressources sous ce chemin.
+La nouvelle ligne affiche `Administrator` sur `/` pour `B300151753@pam`. La valeur de propagation `1` indique que cette autorisation s’applique aux ressources sous ce chemin.
 
-![Figure 3 — Mes autorisations avant et après l’attribution du rôle](images/permissions.png)
+![Mes autorisations avant et après l’attribution du rôle](images/permissions.png)
 
-## 6. Vérifier mon compte Linux
+## 3. Tester les droits dans l’interface Web
 
-Je me suis connecté depuis PowerShell avec mon compte personnel. Dans la session SSH, j’ai exécuté `id`.
+Je suis revenu dans ma session Web personnelle et j’ai actualisé la page. J’ai pu ouvrir le **Shell** de `server238` et me connecter avec `B300151753`. L’invite `B300151753@server238:~$` a confirmé que la session Linux était ouverte.
 
-```text
-ssh B300151753@10.7.236.235
-id
-```
+![Ma session Web Proxmox avec mon compte personnel](images/connexion-web.png)
 
-Le résultat confirme que mon compte Linux `B300151753` existait déjà. Il a l’UID `1007`, le GID principal `1007` et appartient aussi au groupe `users`.
+## 4. Configurer la clé SSH depuis Windows
 
-![Figure 4 — Résultat de la commande id sur server238](images/compte-linux.png)
-
-## 7. Tester la connexion Web avec mon compte
-
-J’ai accédé à `https://10.7.236.235:8006` avec l’identifiant `B300151753` et le domaine **Linux PAM**. Une fois connecté, l’interface affichait `B300151753@pam` en haut à droite.
-
-Après l’attribution du rôle `Administrator`, j’ai actualisé la page et j’ai pu ouvrir le **Shell** de `server238` depuis mon compte personnel. J’ai ensuite ouvert une session Linux dans cette console avec `B300151753`.
-
-![Figure 5 — Connexion à Proxmox VE avec mon compte personnel](images/connexion-web.png)
-
-## 8. Créer la clé SSH
-
-J’ai créé une paire de clés Ed25519 dans PowerShell sur mon PC Windows.
+J’ai créé une paire de clés Ed25519 dans **Windows PowerShell** en gardant l’emplacement proposé.
 
 ```powershell
 ssh-keygen -t ed25519
 ```
 
-J’ai utilisé l’emplacement proposé dans le dossier `.ssh` de mon profil Windows. La commande a créé `id_ed25519` pour la clé privée et `id_ed25519.pub` pour la clé publique.
+La commande a créé la clé privée `id_ed25519` et la clé publique `id_ed25519.pub` dans le dossier `.ssh` de mon profil Windows.
 
-![Figure 6 — Création de ma paire de clés Ed25519](images/creation-cle-ssh.png)
+![Création de ma paire de clés Ed25519 dans PowerShell](images/creation-cle-ssh.png)
 
-## 9. Copier la clé publique sur le serveur
-
-Depuis PowerShell, j’ai envoyé le contenu de `id_ed25519.pub` vers le fichier `~/.ssh/authorized_keys` de mon compte sur `server238`.
+J’ai ensuite ajouté ma clé publique au fichier `~/.ssh/authorized_keys` de mon compte sur le serveur. J’ai saisi le mot de passe de mon compte Linux pour cette opération. Ma clé privée est restée sur mon PC.
 
 ```powershell
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh B300151753@10.7.236.235 'umask 077; mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys'
 ```
 
-J’ai utilisé le mot de passe du compte Linux pour cette installation. La commande a ajouté la clé publique au fichier `authorized_keys` et a fixé les permissions à `700` pour le dossier `.ssh` et `600` pour le fichier. Ma clé privée est restée sur mon PC.
+## 5. Tester la connexion SSH par clé
 
-## 10. Tester la connexion SSH avec la clé
-
-J’ai indiqué explicitement la clé privée à utiliser et limité le test à l’authentification par clé publique.
+Pour vérifier que la connexion utilisait bien ma clé, j’ai limité le test à l’authentification par clé publique et indiqué le fichier de clé à utiliser.
 
 ```powershell
 ssh -o PreferredAuthentications=publickey -o IdentitiesOnly=yes -i "$env:USERPROFILE\.ssh\id_ed25519" B300151753@10.7.236.235
 ```
 
-J’ai obtenu l’invite `B300151753@server238:~$` sans qu’un mot de passe du serveur me soit demandé. Le test confirme que l’authentification par clé fonctionne.
+J’ai obtenu l’invite `B300151753@server238:~$` sans saisir le mot de passe du serveur. Le test confirme que la connexion SSH par clé fonctionne depuis mon PC.
 
-![Figure 7 — Connexion SSH réussie avec la clé Ed25519](images/ssh-par-cle.png)
+![Connexion à server238 avec ma clé SSH](images/ssh-par-cle.png)
 
-## 11. Difficultés rencontrées
+## Conclusion
 
-- Lors du premier essai SSH, j’avais copié l’identifiant d’exemple `B300XXXXX`. La connexion a réussi lorsque je l’ai remplacé par mon identifiant complet `B300151753`.
-- Le bouton **Shell** de Proxmox était grisé dans ma session personnelle. Après l’attribution du rôle `Administrator` et l’actualisation de la page, j’ai pu ouvrir le Shell.
-- J’ai d’abord lancé `Get-ChildItem` dans le Shell Linux, qui a affiché `command not found`. J’ai relancé la commande dans Windows PowerShell pour vérifier les clés sur mon PC.
+Mon compte Linux existait déjà et mon compte Proxmox était activé. J’ai attribué et vérifié le rôle `Administrator` sur `/`, puis confirmé que je pouvais ouvrir le Shell de Proxmox avec mon compte personnel. J’ai aussi testé avec succès la connexion SSH avec ma clé Ed25519 depuis Windows.
 
-## 12. Résultat
-
-- Mon compte Linux `B300151753` existe sur `server238` et son UID est `1007`.
-- Mon compte Proxmox `B300151753@pam` est activé.
-- Le rôle `Administrator` est attribué sur `/` avec la propagation activée.
-- Je peux me connecter à Proxmox et ouvrir la console du nœud avec mon compte personnel.
-- La connexion SSH par clé Ed25519 fonctionne depuis mon PC.
-
-J’utilise mon compte personnel pour l’administration courante et je réserve le compte `root@pam` aux interventions qui nécessitent cet accès.
+Je peux utiliser mon compte pour les tâches d’administration du laboratoire. Cela permet d’associer mes interventions à mon identifiant et de réserver `root@pam` aux opérations qui nécessitent cet accès.
