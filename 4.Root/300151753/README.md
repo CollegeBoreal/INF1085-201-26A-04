@@ -1,6 +1,7 @@
 # Mon accès administrateur sur Proxmox — Rack 2
+ **INF1085 · Laboratoire 4.Root**
 
-**Noureddine Kheloufi · 300151753 · INF1085 · Laboratoire 4.Root**
+**Noureddine Kheloufi · 300151753 **
 
 J’ai fait ce laboratoire sur `server238`, le serveur S35 à l’emplacement U33 du rack 2. Mon objectif était d’utiliser mon compte personnel pour administrer Proxmox VE et me connecter en SSH depuis mon PC avec une clé.
 
