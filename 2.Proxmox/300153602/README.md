@@ -1,6 +1,8 @@
 # Installation de Proxmox VE 9.2 sur server237
 
-**Réalisé par** · Meriem Abdedou  
+L’installation décrite dans ce rapport a été réalisée en groupe sur `server237` (`10.7.236.237`). Les captures documentent cette séance de groupe. Ma VM Kali 107, utilisée pour les travaux suivants, est hébergée sur `server238`.
+
+**Rapport de** · Meriem Abdedou  
 **Établissement** · Collège Boréal, Toronto  
 **Programme** · Techniques des systèmes informatiques, 2ᵉ année  
 **Cours** · Administration système
