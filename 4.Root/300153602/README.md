@@ -1,38 +1,22 @@
-# Comptes administrateurs Proxmox
+# 4.Root — Compte administrateur individuel sur Proxmox
 
-Un compte individuel permet d’associer les actions à un administrateur. Le compte root reste disponible pour les interventions de maintenance et de récupération. Dans le laboratoire, le rôle doit correspondre aux tâches autorisées par le professeur.
+**Meriem Abdedou · 300153602 · Groupe 2**
 
-Sur le nœud attribué, créer le compte Linux individuel puis enregistrer le même compte dans le domaine PAM de Proxmox. Utiliser le compte demandé pour le laboratoire.
+Le TP a été réalisé sur le nœud `server238`. Le compte individuel `B300153602` a été créé sur Linux et enregistré dans le domaine Linux PAM de Proxmox.
 
-```bash
-adduser B300153602
-id B300153602
-pveum user add B300153602@pam
-pveum user list
-pveum role list
-pveum acl list
-```
+## Création et permissions
 
-## Vérifications du labo
+1. Dans le Shell du nœud, `useradd -m B300153602` a créé le compte. La commande `id B300153602` a confirmé son UID `1011`.
+2. Dans **Datacenter → Permissions → Users**, le compte `B300153602` a été ajouté au domaine **Linux PAM**. La liste des utilisateurs l’affichait comme actif.
+3. Dans **Datacenter → Permissions**, l’entrée `B300153602@pam` a été ajoutée avec le rôle `Administrator` sur `/`, avec propagation. La liste des ACL a confirmé l’entrée.
 
-- Confirmer que `id B300153602` affiche le compte Linux et que `pveum user list` affiche `B300153602@pam`.
-- Faire vérifier par l’administrateur du labo le rôle et le chemin attribués à ce compte dans **Centre de données → Permissions** ou avec `pveum acl list`.
-- Tester la connexion à l’interface Web de Proxmox sur le port `8006` en sélectionnant **Linux PAM**.
-- Tester SSH avec la clé publique Ed25519 associée au compte. Après connexion, exécuter `whoami` et vérifier que la sortie correspond à `B300153602`.
+## Vérifications de connexion
 
-| Vérification | Résultat observé |
+| Test | Résultat observé |
 | --- | --- |
-| Compte Linux et compte Proxmox | Compte Linux vérifié sur `server238` avec `id B300153602` (UID 1011). Compte `B300153602@pam` actif dans Proxmox. |
-| Rôle et chemin de l’ACL | Rôle `Administrator` vérifié dans les ACL sur `/`, avec propagation. |
-| Connexion Web | Réussie sur `server238` dans une fenêtre Chrome privée. Proxmox affiche la session `B300153602@pam`. |
-| Connexion SSH par clé et sortie de `whoami` | Réussie depuis le poste Windows sur `server238` avec la clé Ed25519. La commande `whoami` a renvoyé `B300153602`. |
+| Interface Web Proxmox | La connexion dans Chrome a réussi. Proxmox affichait `B300153602@pam`. |
+| SSH par clé Ed25519 | La connexion depuis PowerShell a réussi avec la clé dédiée au TP. La commande `whoami` a renvoyé `B300153602`. |
 
-![Test SSH par clé et sortie de whoami](4.Root-connexion-SSH.png)
+![Test SSH de Meriem depuis PowerShell, avec la sortie B300153602](4.Root-connexion-SSH.png)
 
-## Exemple de référence
-
-La capture suivante provient du rapport de référence et illustre une attribution du rôle `Administrator` sur `/`.
-
-![Exemple d’attribution de permissions](images/permissions.jpg)
-
-[Rapport de référence](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/4.Root/300153932)
+[Consignes du TP 4.Root](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/4.Root)
