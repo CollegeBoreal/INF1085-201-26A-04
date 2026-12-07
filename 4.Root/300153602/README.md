@@ -1,23 +1,22 @@
-# Comptes administrateurs Proxmox
+# 4.Root — Compte administrateur individuel sur Proxmox
 
-Un compte individuel permet d’associer les actions à un administrateur. Le compte root reste disponible pour les interventions de maintenance et de récupération. Dans le laboratoire, le rôle doit correspondre aux tâches autorisées par le professeur.
+**Meriem Abdedou · 300153602 · Groupe 2**
 
-Sur le nœud attribué, créer le compte Linux individuel puis enregistrer le même compte dans le domaine PAM de Proxmox. Remplacer `BIDENTIFIANT` par le compte demandé.
+Le TP a été réalisé sur le nœud `server238`. Le compte individuel `B300153602` a été créé sur Linux et enregistré dans le domaine Linux PAM de Proxmox.
 
-```bash
-adduser BIDENTIFIANT
-id BIDENTIFIANT
-pveum user add BIDENTIFIANT@pam
-pveum user list
-pveum role list
-pveum acl list
-```
+## Création et permissions
 
-Faire vérifier l’attribution du rôle demandé pour le périmètre du laboratoire. Tester la connexion web sur le domaine **Linux PAM**. Pour SSH, utiliser une clé publique ED25519 et vérifier que la session ouverte correspond au compte individuel avec `whoami`. 
-## Captures et résultats de référence
+1. Dans le Shell du nœud, `useradd -m B300153602` a créé le compte. La commande `id B300153602` a confirmé son UID `1011`.
+2. Dans **Datacenter → Permissions → Users**, le compte `B300153602` a été ajouté au domaine **Linux PAM**. La liste des utilisateurs l’affichait comme actif.
+3. Dans **Datacenter → Permissions**, l’entrée `B300153602@pam` a été ajoutée avec le rôle `Administrator` sur `/`, avec propagation. La liste des ACL a confirmé l’entrée.
 
-Le rapport source montre le rôle Administrator sur /. Le rapport vérifie l’attribution dans **Centre de données → Permissions**.
+## Vérifications de connexion
 
-![Permissions attribuées dans le rapport source](images/permissions.jpg)
+| Test | Résultat observé |
+| --- | --- |
+| Interface Web Proxmox | La connexion dans Chrome a réussi. Proxmox affichait `B300153602@pam`. |
+| SSH par clé Ed25519 | La connexion depuis PowerShell a réussi avec la clé dédiée au TP. La commande `whoami` a renvoyé `B300153602`. |
 
-[README source](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/4.Root/300153932)
+![Test SSH de Meriem depuis PowerShell, avec la sortie B300153602](4.Root-connexion-SSH.png)
+
+[Consignes du TP 4.Root](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/4.Root)
