@@ -10,6 +10,10 @@ Le TP a été réalisé sur le nœud `server238`. Le compte individuel `B3001536
 2. Dans **Datacenter → Permissions → Users**, le compte `B300153602` a été ajouté au domaine **Linux PAM**. La liste des utilisateurs l’affichait comme actif.
 3. Dans **Datacenter → Permissions**, l’entrée `B300153602@pam` a été ajoutée avec le rôle `Administrator` sur `/`, avec propagation. La liste des ACL a confirmé l’entrée.
 
+![Compte B300153602 actif dans Linux PAM](4.Root-compte-PAM.png)
+
+![Rôle Administrator sur / pour B300153602@pam, avec propagation](4.Root-permissions-ACL.png)
+
 ## Vérifications de connexion
 
 | Test | Résultat observé |
