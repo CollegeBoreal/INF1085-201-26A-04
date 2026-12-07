@@ -24,6 +24,16 @@ Le scénario du TP porte sur un serveur qui n’achève plus le POST après l’
 
 ## Observations et preuves
 
-Les résultats de ces essais et les photos de la séance restent à documenter. Le tableau ci-dessus présente des résultats possibles.
+Le tableau ci-dessus présente les résultats possibles de ma démarche. Pour conclure, il reste à noter si chaque processeur a passé le POST, ainsi que les messages ou les voyants observés.
+
+## Photos du matériel du groupe 2
+
+Ces trois photos illustrent le matériel utilisé pour le diagnostic. Elles figurent dans le [rapport de Yanis (300151548)](../300151548/README.md), qui renvoie au [dossier d’origine des images (300145955)](../300145955/README.md). Elles documentent le matériel de la séance. Le résultat de l’essai comparatif du POST reste à relever.
+
+![Intérieur du serveur HP ProLiant DL360 G6](../300145955/images/00-interieur-serveur.jpeg)
+
+![Processeur Intel Xeon et disques](../300145955/images/01-processeur-disques.jpeg)
+
+![Rangée de ventilateurs du serveur](../300145955/images/02-ventilateurs.jpeg)
 
 [Consignes du TP](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics)
