@@ -1,4 +1,4 @@
-# Precision au 06-12-2026 22:17
+# Precision au 06-12-2026 23:10
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -26,7 +26,7 @@
 | 8 | [300150496](../300150496/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500876?s=460&v=4' width=20 height=20></image>](https://github.com/mohamedaymenmedjras-dev) | [10.7.236.237](https://10.7.236.237:8006) | 0 | :x: |
 | 9 | [300151483](../300151483/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570852?s=460&v=4' width=20 height=20></image>](https://github.com/arnauld-ttad) | [10.7.236.237](https://10.7.236.237:8006) | 106 | :bullettrain_side: |
 | 10 | [300151504](../300151504/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939073?s=460&v=4' width=20 height=20></image>](https://github.com/Nassimidir) | [10.7.236.235](https://10.7.236.235:8006) | 100 | :bullettrain_side: |
-| 11 | [300151548](../300151548/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/261866801?s=460&v=4' width=20 height=20></image>](https://github.com/yanis6666) | [10.7.236.235](https://10.7.236.235:8006) | 0 | :x: |
+| 11 | [300151548](../300151548/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/261866801?s=460&v=4' width=20 height=20></image>](https://github.com/yanis6666) | [10.7.236.235](https://10.7.236.235:8006) | 108 | :bullettrain_side: |
 | 12 | [300151588](../300151588/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/58528251?s=460&v=4' width=20 height=20></image>](https://github.com/belhAmine) | [10.7.236.235](https://10.7.236.235:8006) | 105 | :x: |
 | 13 | [300151589](../300151589/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501417?s=460&v=4' width=20 height=20></image>](https://github.com/walidwolf31) | [10.7.236.235](https://10.7.236.235:8006) | 104 | :x: |
 | 14 | [300151753](../300151753/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266413355?s=460&v=4' width=20 height=20></image>](https://github.com/kheloufinourdine48-rgb) | [10.7.236.235](https://10.7.236.235:8006) | 106 | :bullettrain_side: |
@@ -50,4 +50,4 @@
 | 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | [10.7.236.240](https://10.7.236.240:8006) | 105 | :x: |
 | 33 | [300158185](../300158185/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939280?s=460&v=4' width=20 height=20></image>](https://github.com/Mohammed-mati) | [10.7.236.240](https://10.7.236.240:8006) | 102 | :bullettrain_side: |
 | 34 | [300158383](../300158383/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501135?s=460&v=4' width=20 height=20></image>](https://github.com/salmabaali) | [10.7.236.240](https://10.7.236.240:8006) | 104 | :bullettrain_side: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 24 📈 70.59% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 25 📈 73.53% |

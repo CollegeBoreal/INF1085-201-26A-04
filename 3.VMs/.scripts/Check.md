@@ -1,4 +1,4 @@
-# Precision au 06-12-2026 22:16
+# Precision au 06-12-2026 23:08
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -26,7 +26,7 @@
 | 8 | [300150496](../300150496/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500876?s=460&v=4' width=20 height=20></image>](https://github.com/mohamedaymenmedjras-dev) | ubuntu@10.7.236.208 | [10.7.236.237](https://10.7.236.237:8006) | 0 | :no_entry: |
 | 9 | [300151483](../300151483/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231570852?s=460&v=4' width=20 height=20></image>](https://github.com/arnauld-ttad) | b300151483@10.7.236.209 | [10.7.236.237](https://10.7.236.237:8006) | 106 | :white_check_mark: |
 | 10 | [300151504](../300151504/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939073?s=460&v=4' width=20 height=20></image>](https://github.com/Nassimidir) | nassimidir2000@10.7.236.210 | [10.7.236.235](https://10.7.236.235:8006) | 100 | :no_entry: |
-| 11 | [300151548](../300151548/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/261866801?s=460&v=4' width=20 height=20></image>](https://github.com/yanis6666) | ubuntu@10.7.236.211 | [10.7.236.235](https://10.7.236.235:8006) | 0 | :no_entry: |
+| 11 | [300151548](../300151548/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/261866801?s=460&v=4' width=20 height=20></image>](https://github.com/yanis6666) | yanis@10.7.236.211 | [10.7.236.235](https://10.7.236.235:8006) | 108 | :no_entry: |
 | 12 | [300151588](../300151588/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/58528251?s=460&v=4' width=20 height=20></image>](https://github.com/belhAmine) | walid-wolf@10.7.236.212 | [10.7.236.235](https://10.7.236.235:8006) | 105 | :no_entry: |
 | 13 | [300151589](../300151589/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501417?s=460&v=4' width=20 height=20></image>](https://github.com/walidwolf31) | ubuntu@10.7.236.213 | [10.7.236.235](https://10.7.236.235:8006) | 104 | :no_entry: |
 | 14 | [300151753](../300151753/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266413355?s=460&v=4' width=20 height=20></image>](https://github.com/kheloufinourdine48-rgb) | ubuntu@10.7.236.214 | [10.7.236.235](https://10.7.236.235:8006) | 106 | :no_entry: |
