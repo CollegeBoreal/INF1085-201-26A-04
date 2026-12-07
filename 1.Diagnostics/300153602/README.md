@@ -1,39 +1,29 @@
-# Diagnostic du démarrage d’un HP ProLiant DL360 G6
+# 1.Diagnostics — Démarrage d’un HP ProLiant DL360 G6
 
-Le problème à diagnostiquer est l’absence de POST après l’ajout du deuxième processeur. Les causes possibles sont un processeur défectueux, un socket endommagé ou une barrette mal placée sur le canal mémoire associé.
+**Meriem Abdedou · 300153602**
 
-1. Relever les voyants, les bips et le comportement des ventilateurs.
-2. Arrêter le serveur, débrancher l’alimentation et suivre les procédures antistatiques du laboratoire.
-3. Confirmer que la configuration connue avec CPU1 démarre. Tester ensuite CPU2 seul dans le socket 1 avec une barrette fonctionnelle dans l’emplacement recommandé.
-4. Si CPU2 démarre dans le socket 1, inspecter le socket 2, ses broches et la configuration de sa mémoire. Si CPU2 échoue alors que CPU1 fonctionne dans la même configuration, CPU2 devient la cause la plus probable.
-5. Si des broches sont cassées, comparer le coût du remplacement de la carte système avec celui d’une réparation spécialisée.
+## Problème à diagnostiquer
 
-## Bilan du diagnostic documenté
+Le scénario du TP porte sur un serveur qui n’achève plus le POST après l’ajout d’un deuxième processeur. Le POST est le contrôle matériel exécuté au démarrage, avant le chargement du système. Les éléments à vérifier sont le processeur ajouté, son socket et la mémoire associée.
 
-Le rapport de référence décrit le retrait et la réinstallation des processeurs pour contrôler leur position et leur fixation. Après remontage, le serveur a affiché l’écran HP ProLiant, lancé la calibration thermique et poursuivi son démarrage jusqu’à Proxmox VE.
+## Démarche de test
 
-[Rapport de référence](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics/300153401#-7-d%C3%A9marrage-du-serveur-et-test-post)
+1. Relever les voyants, les bips et le dernier message affiché. Ces indices permettent de distinguer un échec du POST d’un problème de démarrage du système.
+2. Éteindre et débrancher le serveur avant toute manipulation. Suivre les consignes antistatiques et la configuration de mémoire recommandée pour le serveur.
+3. Vérifier la configuration minimale avec le premier processeur et une barrette connue comme fonctionnelle. Utiliser ce test comme point de comparaison.
+4. Tester le deuxième processeur dans le même socket et avec la même configuration mémoire, si le laboratoire l’autorise. Modifier un seul élément à la fois.
+5. Si les deux processeurs passent le POST seuls, vérifier le second socket et le placement des barrettes avant de réessayer la configuration à deux processeurs.
 
-## Photo du laboratoire
+## Comment interpréter les résultats
 
-![Processeur installé](processeur-installe.png)
+| Résultat possible | Vérification suivante |
+| --- | --- |
+| Le premier processeur passe le POST et le second échoue dans la même configuration | Vérifier le second processeur et sa compatibilité. |
+| Les deux processeurs passent le POST seuls, mais le serveur échoue avec les deux | Vérifier le second socket, la fixation et la configuration mémoire. |
+| Le POST se termine, puis un autre message d’erreur apparaît | Documenter le message et poursuivre le diagnostic à l’étape du démarrage du système. |
 
-Cette photo illustre la position et la fixation du processeur.
+## Observations et preuves
 
-[Source de la photo](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics/300153401) 
+Les résultats de ces essais et les photos de la séance restent à documenter. Le tableau ci-dessus présente des résultats possibles.
 
-## Photos de référence du diagnostic
-
-![Intérieur du serveur](../300153605/images/01_serveur.jpeg)
-
-![Broches du socket du processeur](../300153605/images/02_broches_socket.jpeg)
-
-![Manipulation du processeur](../300153605/images/03_manipulation_processeur.jpeg)
-
-![Écran du BIOS au démarrage](../300153605/images/04_demarrage_bios.jpeg)
-
-![Diagnostic de la mémoire](../300153605/images/05_diagnostic_memoire.jpeg)
-
-![Erreur de démarrage PXE](../300153605/images/06_erreur_pxe.jpeg)
-
-![Informations du processeur sous Linux](../300153605/images/07_processeur_linux.jpeg)
+[Consignes du TP](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/1.Diagnostics)
