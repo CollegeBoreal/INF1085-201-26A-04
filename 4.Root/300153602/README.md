@@ -14,6 +14,27 @@ Le TP a été réalisé sur le nœud `server238`. Le compte individuel `B3001536
 
 ![Rôle Administrator sur / pour B300153602@pam, avec propagation](4.Root-permissions-ACL.png)
 
+
+## Vérifications dans le Shell de Proxmox
+
+Ces vérifications ont été exécutées sur le serveur Proxmox du groupe 2, à l’adresse `10.7.236.235`.
+
+1. `hostname` affiche `server238`.
+
+   ![Nom du nœud](4.Root-preuve-hote.png)
+
+2. `id B300153602` affiche le compte Linux et son UID `1011`.
+
+   ![Identité du compte Linux](4.Root-preuve-linux.png)
+
+3. `pveum user list` affiche `B300153602@pam` avec l’indicateur d’activation à `1`. La capture est recadrée sur la ligne de mon compte.
+
+   ![Compte PAM actif](4.Root-preuve-pam.png)
+
+4. `pveum acl list` confirme le rôle `Administrator` sur `/`, avec propagation à `1`. La capture conserve l’en-tête et la ligne de mon compte.
+
+   ![Rôle Administrator et propagation](4.Root-preuve-acl.png)
+
 ## Vérifications de connexion
 
 | Test | Résultat observé |
