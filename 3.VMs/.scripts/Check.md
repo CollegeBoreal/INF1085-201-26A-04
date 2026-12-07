@@ -1,4 +1,4 @@
-# Precision au 06-12-2026 21:51
+# Precision au 06-12-2026 22:16
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -39,7 +39,7 @@
 | 21 | [300153972](../300153972/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/173731510?s=460&v=4' width=20 height=20></image>](https://github.com/rimfive) | ubuntu@10.7.236.221 | [10.7.236.239](https://10.7.236.239:8006) | 300153972 | :white_check_mark: |
 | 22 | [300154479](../300154479/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/260781405?s=460&v=4' width=20 height=20></image>](https://github.com/dylanengabou-beep) | ubuntu@10.7.236.222 | [10.7.236.239](https://10.7.236.239:8006) | 300154479 | :white_check_mark: |
 | 23 | [300155045](../300155045/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232956639?s=460&v=4' width=20 height=20></image>](https://github.com/chouaibait) | ubuntu@10.7.236.223 | [10.7.236.239](https://10.7.236.239:8006) | 300155045 | :white_check_mark: |
-| 24 | [300155881](../300155881/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500665?s=460&v=4' width=20 height=20></image>](https://github.com/fairouz97) | ubuntu@10.7.236.224 | [10.7.236.239](https://10.7.236.239:8006) | 0 | :no_entry: |
+| 24 | [300155881](../300155881/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500665?s=460&v=4' width=20 height=20></image>](https://github.com/fairouz97) | ubuntu@10.7.236.224 | [10.7.236.239](https://10.7.236.239:8006) | 300155881 | :white_check_mark: |
 | 25 | [300155884](../300155884/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266604081?s=460&v=4' width=20 height=20></image>](https://github.com/patricia-nguemedzi) | ubuntu@10.7.236.225 | [10.7.236.239](https://10.7.236.239:8006) | 300155884 | :white_check_mark: |
 | 26 | [300156533](../300156533/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499534?s=460&v=4' width=20 height=20></image>](https://github.com/raoufrm-4) | abderraouf@10.7.236.226 | [10.7.236.239](https://10.7.236.239:8006) | 300156533 | :white_check_mark: |
 | 27 | [300156627](../300156627/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/118176543?s=460&v=4' width=20 height=20></image>](https://github.com/rougaiyatoudiallo) | rougaiyatoudiallo@10.7.236.227 | [10.7.236.239](https://10.7.236.239:8006) | 300156627 | :no_entry: |
@@ -50,4 +50,4 @@
 | 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | ubuntu@10.7.236.232 | [10.7.236.240](https://10.7.236.240:8006) | 105 | :no_entry: |
 | 33 | [300158185](../300158185/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939280?s=460&v=4' width=20 height=20></image>](https://github.com/Mohammed-mati) | mohammed18@10.7.236.233 | [10.7.236.240](https://10.7.236.240:8006) | 102 | :white_check_mark: |
 | 34 | [300158383](../300158383/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501135?s=460&v=4' width=20 height=20></image>](https://github.com/salmabaali) | salma@10.7.236.234 | [10.7.236.240](https://10.7.236.240:8006) | 104 | :no_entry: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 19 📈 55.88% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 20 📈 58.82% |

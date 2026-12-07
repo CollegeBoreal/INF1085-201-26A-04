@@ -1,4 +1,4 @@
-# Precision au 06-12-2026 21:36
+# Precision au 06-12-2026 22:17
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -39,7 +39,7 @@
 | 21 | [300153972](../300153972/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/173731510?s=460&v=4' width=20 height=20></image>](https://github.com/rimfive) | [10.7.236.239](https://10.7.236.239:8006) | 300153972 | :bullettrain_side: |
 | 22 | [300154479](../300154479/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/260781405?s=460&v=4' width=20 height=20></image>](https://github.com/dylanengabou-beep) | [10.7.236.239](https://10.7.236.239:8006) | 300154479 | :bullettrain_side: |
 | 23 | [300155045](../300155045/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232956639?s=460&v=4' width=20 height=20></image>](https://github.com/chouaibait) | [10.7.236.239](https://10.7.236.239:8006) | 300155045 | :bullettrain_side: |
-| 24 | [300155881](../300155881/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500665?s=460&v=4' width=20 height=20></image>](https://github.com/fairouz97) | [10.7.236.239](https://10.7.236.239:8006) | 0 | :x: |
+| 24 | [300155881](../300155881/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500665?s=460&v=4' width=20 height=20></image>](https://github.com/fairouz97) | [10.7.236.239](https://10.7.236.239:8006) | 300155881 | :bullettrain_side: |
 | 25 | [300155884](../300155884/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266604081?s=460&v=4' width=20 height=20></image>](https://github.com/patricia-nguemedzi) | [10.7.236.239](https://10.7.236.239:8006) | 300155884 | :bullettrain_side: |
 | 26 | [300156533](../300156533/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499534?s=460&v=4' width=20 height=20></image>](https://github.com/raoufrm-4) | [10.7.236.239](https://10.7.236.239:8006) | 300156533 | :bullettrain_side: |
 | 27 | [300156627](../300156627/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/118176543?s=460&v=4' width=20 height=20></image>](https://github.com/rougaiyatoudiallo) | [10.7.236.239](https://10.7.236.239:8006) | 300156627 | :bullettrain_side: |
@@ -50,4 +50,4 @@
 | 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | [10.7.236.240](https://10.7.236.240:8006) | 105 | :x: |
 | 33 | [300158185](../300158185/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939280?s=460&v=4' width=20 height=20></image>](https://github.com/Mohammed-mati) | [10.7.236.240](https://10.7.236.240:8006) | 102 | :bullettrain_side: |
 | 34 | [300158383](../300158383/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501135?s=460&v=4' width=20 height=20></image>](https://github.com/salmabaali) | [10.7.236.240](https://10.7.236.240:8006) | 104 | :bullettrain_side: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 23 📈 67.65% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 24 📈 70.59% |
