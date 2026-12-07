@@ -39,4 +39,12 @@ Dans **Hardware** sur `server238`, j’ai sélectionné le disque `scsi0` de la 
 
 ![VM 107 en cours d’exécution après la migration](5.Storage-VM107-running.png)
 
+### Journal de la migration
+
+Le journal Proxmox du 3 décembre 2026 identifie le disque source sur `local-lvm` et le volume cible sur `nvme-storage`. L’historique indique un début à 19 h 22 min 54 s, une fin à 19 h 24 min 55 s et l’état `OK`.
+
+![Journal de copie de scsi0 depuis local-lvm vers nvme-storage](5.Storage-VM107-journal-copie.png)
+
+![Historique Proxmox de la VM 107 avec la tâche Move disk au statut OK](5.Storage-VM107-tache-ok.png)
+
 [Consignes du TP](https://github.com/CollegeBoreal/INF1085-201-26A-04/tree/main/5.Storage)
