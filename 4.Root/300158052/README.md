@@ -308,5 +308,5 @@ Finalement, ce travail m'a aidé à mieux comprendre l'administration Linux et l
 
 ---
 
-**👨‍🎓 Rapport préparé par : Hamdaoui Laala**  
-**🆔 Numéro étudiant : 300157334**
+**👨‍🎓 Rapport préparé par : Bouchelkia Zineddine**  
+**🆔 Numéro étudiant : 300158052**
