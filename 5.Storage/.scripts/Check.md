@@ -1,4 +1,4 @@
-# Precision au 06-12-2026 23:10
+# Precision au 07-12-2026 22:27
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -33,7 +33,7 @@
 | 15 | [300151834](../300151834/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266591188?s=460&v=4' width=20 height=20></image>](https://github.com/amirlounaci-bit) | [10.7.236.235](https://10.7.236.235:8006) | 103 | :bullettrain_side: |
 | 16 | [300152247](../300152247/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/236670407?s=460&v=4' width=20 height=20></image>](https://github.com/aniss-djahid) | [10.7.236.235](https://10.7.236.235:8006) | 101 | :x: |
 | 17 | [300153401](../300153401/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266600832?s=460&v=4' width=20 height=20></image>](https://github.com/youneschaghica-hub) | [10.7.236.235](https://10.7.236.235:8006) | 102 | :x: |
-| 18 | [300153602](../300153602/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266413722?s=460&v=4' width=20 height=20></image>](https://github.com/meryemabdedou83-ux) | [10.7.236.235](https://10.7.236.235:8006) | 0 | :x: |
+| 18 | [300153602](../300153602/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266413722?s=460&v=4' width=20 height=20></image>](https://github.com/meryemabdedou83-ux) | [10.7.236.235](https://10.7.236.235:8006) | 107 | :bullettrain_side: |
 | 19 | [300153605](../300153605/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266167340?s=460&v=4' width=20 height=20></image>](https://github.com/siham-sys) | [10.7.236.239](https://10.7.236.239:8006) | 100 | :bullettrain_side: |
 | 20 | [300153932](../300153932/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499661?s=460&v=4' width=20 height=20></image>](https://github.com/yakss132-sys) | [10.7.236.239](https://10.7.236.239:8006) | 300153932 | :bullettrain_side: |
 | 21 | [300153972](../300153972/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/173731510?s=460&v=4' width=20 height=20></image>](https://github.com/rimfive) | [10.7.236.239](https://10.7.236.239:8006) | 300153972 | :bullettrain_side: |
@@ -47,7 +47,7 @@
 | 29 | [300157334](../300157334/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231569676?s=460&v=4' width=20 height=20></image>](https://github.com/laalahamdaoui16-alt) | [10.7.236.240](https://10.7.236.240:8006) | 100 | :bullettrain_side: |
 | 30 | [300157440](../300157440/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231572368?s=460&v=4' width=20 height=20></image>](https://github.com/Houssam-eddinerachdi) | [10.7.236.240](https://10.7.236.240:8006) | 106 | :bullettrain_side: |
 | 31 | [300157736](../300157736/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500022?s=460&v=4' width=20 height=20></image>](https://github.com/souhilaazzouz036-tech) | [10.7.236.240](https://10.7.236.240:8006) | 0 | :x: |
-| 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | [10.7.236.240](https://10.7.236.240:8006) | 105 | :x: |
+| 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | [10.7.236.240](https://10.7.236.240:8006) | 105 | :bullettrain_side: |
 | 33 | [300158185](../300158185/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939280?s=460&v=4' width=20 height=20></image>](https://github.com/Mohammed-mati) | [10.7.236.240](https://10.7.236.240:8006) | 102 | :bullettrain_side: |
 | 34 | [300158383](../300158383/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501135?s=460&v=4' width=20 height=20></image>](https://github.com/salmabaali) | [10.7.236.240](https://10.7.236.240:8006) | 104 | :bullettrain_side: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 25 📈 73.53% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 27 📈 79.41% |
