@@ -225,7 +225,7 @@ Elle permet notamment de :
 - Consulter les journaux matériels.
 - Identifier certaines anomalies.
 
-![Configuration iLO 2 – Capture du groupe](images/20260917_142240.jpg)
+![Configuration iLO 2 – Capture du groupe](images/1%20%281%29.jpg)
 
 *Figure 6 : Utilitaire de configuration HP iLO 2 documenté par notre groupe.*
 
@@ -259,7 +259,7 @@ Cette opération entraîne la suppression des données présentes sur le volume.
 
 L'utilitaire affiche un avertissement demandant de confirmer la suppression avec la touche F3.
 
-![Suppression de l'ancien volume – Capture du groupe](images/20260917_142343.jpg)
+![Suppression de l'ancien volume – Capture du groupe](images/1%20%282%29.jpg)
 
 *Figure 7 : Avertissement avant la suppression du volume logique.*
 
@@ -285,7 +285,7 @@ Le résultat documenté par le groupe indique :
 - Capacité affichée : 273,4.
 - État : OK.
 
-![Volume logique RAID 5 – Capture du groupe](images/20260917_142823.jpg)
+![Volume logique RAID 5 – Capture du groupe](images/1%20%283%29.jpg)
 
 *Figure 8 : Vérification du volume logique RAID 5.*
 
@@ -450,7 +450,7 @@ Après les différentes manipulations, le remontage du serveur doit respecter le
 
 Sur un autre serveur étudié par notre groupe, le BIOS a détecté deux processeurs et 60 Go de mémoire sur les 64 Go installés.
 
-![Diagnostic final du groupe](images/20260917_144105.jpg)
+![Diagnostic final du groupe](images/1%20%284%29.jpg)
 
 *Figure 11 : Informations du BIOS après remontage du serveur du groupe.*
 
@@ -472,7 +472,6 @@ Ce résultat montre l'importance de comparer la configuration attendue aux infor
 | Deuxième socket | À vérifier | Diagnostic à poursuivre |
 | Mémoire RAM | 8 Go | OK |
 | BIOS | Accessible | OK |
-| Alimentation 2 | Message d'avertissement | À vérifier |
 | Démarrage réseau | Erreur PXE | À vérifier |
 | Détection sous Linux | Processeur reconnu | OK |
 
@@ -516,19 +515,6 @@ Le travail réalisé en groupe m'a également permis de comprendre les tests ave
 
 Ce laboratoire constitue une étape importante pour la préparation du serveur avant l'installation de Proxmox et la création des machines virtuelles.
 
----
 
-## 19. Références
 
-- Cours INF1085 – Administration Linux.
-- Documentation et observations réalisées pendant le laboratoire.
-- Documentation technique HP ProLiant.
-- Documentation technique HP Smart Array P410i.
-- Rapports et captures réalisés par les membres du groupe.
-- [Dépôt GitHub du cours INF1085](https://github.com/CollegeBoreal/INF1085-201-26A-05)
 
----
-
-**Travail réalisé par : Siham Ighmouracene**
-
-**Matricule : 300153605**
