@@ -1,311 +1,178 @@
-# Installation et vérification de Proxmox VE 9 sur HP ProLiant DL360 G7
+# Rapport de mise en place et d'installation de Proxmox VE
 
-**Étudiant :** Walid Dahmane  
-**Numéro étudiant :** 300151589  
-**Cours :** INF1085 – Virtualisation  
-**Établissement :** Collège Boréal  
-**Serveur :** HP ProLiant DL360 G7 – server238
+**Cours :** INF1085
+**Serveur :** HP ProLiant DL360 G7 (server237)
+**Version :** Proxmox VE 9.2
 
----
+## 1. Présentation
 
-## 1. Introduction
+L'objectif de ce laboratoire était de préparer un serveur physique et d'y installer Proxmox VE afin de l'utiliser comme plateforme de virtualisation. Nous avons créé une clé USB contenant l'image ISO de Proxmox VE, démarré le serveur à partir de cette clé, puis suivi les étapes de l'installateur graphique : choix du disque, mot de passe administrateur, configuration du réseau et installation.
 
-Dans le cadre du cours INF1085, nous avons réalisé un laboratoire portant sur l'installation, la configuration et la vérification de Proxmox Virtual Environment (VE) 9 sur un serveur HP ProLiant DL360 G7.
+## 2. Matériel utilisé
 
-Proxmox VE est une plateforme de virtualisation basée sur Linux qui permet de créer, de configurer et de gérer plusieurs machines virtuelles à partir d'une interface Web.
+Le serveur est un HP ProLiant DL360 G7. Les informations affichées au démarrage (BIOS) sont les suivantes :
 
-Ce laboratoire avait pour objectifs de :
-
-- Installer Proxmox VE 9 sur un serveur physique.
-- Comprendre les problèmes de compatibilité entre les anciens serveurs et les noyaux Linux modernes.
-- Découvrir les paramètres de démarrage comme `nomodeset`.
-- Vérifier la détection des processeurs et de la mémoire.
-- Examiner les disques, les périphériques PCI et les modules Linux.
-- Vérifier le fonctionnement du réseau et des interruptions matérielles.
-
----
-
-## 2. Installation de Proxmox VE 9
-
-### 2.1 Préparation et démarrage de l'installation
-
-L'installation de Proxmox VE 9 nécessite une image ISO et un support USB amorçable.
-
-Les étapes générales sont les suivantes :
-
-1. Télécharger l'image ISO de Proxmox VE 9.
-2. Préparer une clé USB amorçable avec Rufus.
-3. Connecter la clé USB au serveur HP ProLiant DL360 G7.
-4. Démarrer le serveur et sélectionner le périphérique USB.
-5. Accéder au menu d'installation de Proxmox VE.
-
-![Première étape de l'installation](images/proxmox1.png)
-
-*Figure 1 : Première capture de l'installation de Proxmox VE 9.*
-
-### 2.2 Paramètres de démarrage
-
-Le serveur HP ProLiant DL360 G7 possède une architecture matérielle ancienne. Certains composants peuvent présenter des problèmes de compatibilité avec un noyau Linux moderne.
-
-Le paramètre suivant peut être utilisé lors du démarrage :
-
-```bash
-nomodeset
-```
-
-Ce paramètre désactive le Kernel Mode Setting (KMS) et peut permettre de contourner certains problèmes d'affichage, notamment les écrans noirs pendant l'installation.
-
-Le paramètre `acpi=off` peut également être utilisé dans certains cas de dépannage, mais il désactive ACPI et peut perturber la gestion des processeurs et du matériel.
-
-![Deuxième étape de l'installation](images/proxmox2.png)
-
-*Figure 2 : Deuxième capture de l'installation de Proxmox VE 9.*
-
-### 2.3 Configuration et finalisation
-
-L'installation comprend notamment :
-
-- Le choix du disque système.
-- La configuration du compte administrateur `root`.
-- La configuration des paramètres réseau.
-- La sélection du nom d'hôte.
-- La finalisation de l'installation et le redémarrage.
-
-![Troisième étape de l'installation](images/proxmox3.png)
-
-*Figure 3 : Troisième capture de l'installation de Proxmox VE 9.*
-
----
-
-## 3. Vérification de l'environnement Linux
-
-Après l'installation, nous avons accédé au Shell du serveur Proxmox pour effectuer les vérifications nécessaires.
-
-Les commandes utilisées comprennent :
-
-```bash
-ls -la
-cat /proc/cmdline
-```
-
-La commande `ls -la` affiche les fichiers, les dossiers et leurs permissions.
-
-La commande `cat /proc/cmdline` permet de vérifier les paramètres réellement transmis au noyau Linux pendant le démarrage.
-
-Cette vérification est particulièrement importante pour déterminer si des paramètres comme `nomodeset` ou `acpi=off` sont actifs.
-
-![Console Linux](images/console-linux.png)
-
-*Figure 4 : Vérification de l'environnement Linux et des paramètres de démarrage.*
-
----
-
-## 4. Vérification des processeurs
-
-La commande utilisée est :
-
-```bash
-lscpu
-```
-
-Elle affiche les caractéristiques du processeur, notamment son architecture, son modèle, sa fréquence, le nombre de cœurs et le nombre de processeurs logiques.
-
-### Résultats observés
-
-| Caractéristique | Résultat |
+| Élément | Valeur |
 |---|---|
-| Modèle | Intel Xeon E5620 |
-| Fréquence | 2,40 GHz |
-| Architecture | x86_64 |
-| Nombre de sockets | 2 |
-| Cœurs par socket | 4 |
-| Threads par cœur | 2 |
-| Total de cœurs physiques | 8 |
-| Total de processeurs logiques | 16 |
+| Modèle | HP ProLiant DL360 G7 |
+| BIOS | ProLiant System BIOS P68 (05/05/2011) |
+| Processeurs | 2 × Intel Xeon E5540 @ 2,53 GHz |
+| Cœurs | 8 cœurs au total, Hyperthreading activé |
+| Mémoire | 64 Go installés (Advanced ECC Support) |
+| Gestion à distance | iLO 3 |
 
-![Informations CPU](images/lscpu.png)
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 50" src="https://github.com/user-attachments/assets/4815ab83-73bd-4b81-9edf-fcfb78822b49" />
 
-*Figure 5 : Vérification des processeurs Intel Xeon à l'aide de la commande lscpu.*
+ le serveur HP ProLiant DL360 G7 avec la clé USB branchée à l'avant.*
 
-La commande `nproc` a également permis de confirmer que 16 processeurs logiques étaient disponibles.
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 51" src="https://github.com/user-attachments/assets/4460cfc8-a233-4641-ba7b-acaf47e96766" />
 
-Cette vérification est importante pour s'assurer que le serveur peut utiliser ses ressources de calcul pour exécuter plusieurs machines virtuelles.
+ écran de démarrage du BIOS HP ProLiant (calibration de l'alimentation et de la température).*
 
----
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 524" src="https://github.com/user-attachments/assets/87ae1915-e328-4354-9521-2aa92ea31d99" />
 
-## 5. Vérification de la mémoire RAM
+ informations du BIOS (processeurs, mémoire).*
 
-La commande utilisée est :
+## 3. Démarrage à partir de la clé USB
 
-```bash
-lsmem
-```
+La clé USB contenant l'image ISO de Proxmox VE a été branchée sur le port USB à l'avant du serveur. Au démarrage, nous avons ouvert le menu de démarrage du BIOS (Boot Override) et choisi l'option **One Time Boot to USB DriveKey**. Ce choix s'applique seulement pour ce démarrage et ne modifie pas l'ordre normal de démarrage du serveur.
 
-Cette commande affiche les blocs de mémoire détectés par le noyau Linux ainsi que leur état.
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 53" src="https://github.com/user-attachments/assets/d2b5cc8c-a65d-4562-b9bf-d64c23c03230" />
 
-Le serveur affiche environ 66 Go de mémoire en ligne et aucune mémoire hors ligne.
+menu « Default Boot Override Options » du BIOS.*
 
-![Mémoire RAM](images/memoire.png)
+## 4. Menu de démarrage de Proxmox (GRUB)
 
-*Figure 6 : Vérification de la mémoire RAM détectée par Linux.*
+Le serveur a démarré sur le menu de Proxmox VE 9.2. Nous avons sélectionné l'option **Install Proxmox VE (Graphical)** pour lancer l'installation graphique.
 
-La détection de la mémoire est essentielle pour la virtualisation, car chaque machine virtuelle nécessite une quantité de RAM pour fonctionner correctement.
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 54" src="https://github.com/user-attachments/assets/bf8c226c-ea1f-4852-bd28-4f53afc74e72" />
 
----
+menu d'accueil de Proxmox VE 9.2.*
 
-## 6. Vérification des disques
+Avant de lancer l'installation, nous avons modifié l'entrée avec la touche **e** pour ajouter le paramètre `nomodeset` à la ligne de démarrage du noyau. Ce paramètre désactive la gestion avancée de l'affichage et évite les problèmes d'affichage sur ce matériel ancien. Le démarrage s'est ensuite fait avec **Ctrl+X**.
 
-La commande utilisée est :
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 55" src="https://github.com/user-attachments/assets/0d45f4e6-7d6d-4464-93f5-7ef214d3b09f" />
 
-```bash
-lsblk
-```
 
-Cette commande permet d'afficher les disques physiques, les partitions et les volumes logiques.
+modification de l'entrée GRUB (ajout de `nomodeset`).*
 
-### Résultats observés
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 56" src="https://github.com/user-attachments/assets/3ad1168a-a5cc-436b-9c4a-6ee46422dcc0" />
 
-| Élément | Taille approximative |
-|---|---|
-| Disque principal `sda` | 273,4 Go |
-| Volume `pve-root` | 78,1 Go |
-| Swap | 8 Go |
-| Stockage `pve-data` | 166,9 Go |
+ message « Loading Proxmox VE Installer … ».*
 
-Le stockage du serveur permet d'héberger le système Proxmox ainsi que les disques virtuels des machines virtuelles.
+## 5. Chargement de l'installateur
 
-![Disques du serveur](images/disque.png)
+Pendant le chargement, le système a recherché le support contenant l'ISO : il a d'abord testé le lecteur `/dev/sr0`, puis a trouvé l'image Proxmox VE sur `/dev/sdb` (la clé USB). Il a ensuite détecté les cartes réseau et obtenu des offres DHCP (« DHCPOFFERS received »), ce qui confirme que le réseau est accessible.
 
-*Figure 7 : Affichage des disques et des partitions du serveur avec lsblk.*
 
----
 
-## 7. Vérification des périphériques PCI
+## 6. Contrat de licence (EULA)
 
-La commande utilisée est :
+L'installateur graphique affiche le contrat de licence de Proxmox VE. Nous avons cliqué sur **I agree** pour l'accepter.
 
-```bash
-lspci
-```
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 57" src="https://github.com/user-attachments/assets/440ecb65-0870-4dd5-9782-7d84d26d58b2" />
 
-Cette commande affiche les périphériques connectés au bus PCI du serveur.
+contrat de licence (EULA).*
 
-Elle permet notamment d'identifier les contrôleurs réseau, les contrôleurs de stockage et les composants de la plateforme Intel Xeon.
+## 7. Choix du disque d'installation
 
-![Périphériques PCI](images/pci.png)
+Par défaut, l'installateur propose le disque `/dev/nvme0n1` (953,87 GiB, SK hynix PC811 1024 Go). Nous avons ouvert la liste déroulante **Target Harddisk** et sélectionné `/dev/sda` (273,40 GiB, volume logique). L'installateur avertit que toutes les partitions et données du disque choisi seront perdues.
 
-*Figure 8 : Vérification des périphériques PCI reconnus par Linux.*
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 45 59" src="https://github.com/user-attachments/assets/7858d57f-d3b0-48b9-a69c-532da9ccfed1" />
 
-Cette vérification permet de confirmer que le noyau Linux détecte les composants matériels du serveur.
 
----
 
-## 8. Vérification des modules Linux
 
-La commande utilisée est :
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 46 00" src="https://github.com/user-attachments/assets/19f61c65-725e-483d-a4b9-5d0bfacb537b" />
 
-```bash
-lsmod
-```
+ sélection de `noom\deset` dans la liste.*
 
-Cette commande affiche les modules actuellement chargés dans le noyau Linux.
+## 8. Mot de passe administrateur et courriel
 
-Les modules permettent au système d'exploitation de prendre en charge différentes fonctionnalités matérielles et logicielles.
+L'installateur demande de définir le mot de passe du compte administrateur **root** et une adresse courriel qui servira à recevoir les notifications importantes du serveur (par exemple les échecs de sauvegarde). Le mot de passe doit contenir au moins 8 caractères avec des lettres, des chiffres et des symboles.
 
-Parmi les modules observés figurent notamment :
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 46 03" src="https://github.com/user-attachments/assets/df5dd717-10a5-4f1d-a20c-f0f95a11444c" />
 
-- `tcp_diag` : diagnostic des connexions TCP.
-- `veth` : gestion des interfaces réseau virtuelles.
-- `ip_tables` : prise en charge des tables de filtrage réseau.
-- `bonding` : regroupement d'interfaces réseau.
+*Figure 13 : saisie du mot de passe root et de l'adresse courriel (champs floutés).*
 
-![Modules Linux](images/lsmod.png)
+## 9. Configuration du réseau
 
-*Figure 9 : Affichage des modules du noyau Linux avec lsmod.*
-
----
-
-## 9. Vérification de la configuration réseau
-
-La commande utilisée est :
-
-```bash
-ip a
-```
-
-Cette commande permet d'afficher les interfaces réseau, leurs adresses IP et leur état.
-
-### Configuration observée
+Nous avons ensuite configuré l'interface de gestion du serveur :
 
 | Paramètre | Valeur |
 |---|---|
-| Nom du serveur | server238 |
-| Interface virtuelle | vmbr0 |
-| Adresse IPv4 observée | 10.7.236.235/23 |
-| Réseau du laboratoire | 10.7.236.0/23 |
-| Passerelle prévue | 10.7.237.1 |
-| DNS prévu | 8.8.8.8 |
+| Interface de gestion | nic0 (3c:d9:2b:ec:fb:a4, pilote bnx2) |
+| Nom d'hôte (FQDN) | server237.labinfo.local |
+| Adresse IP (CIDR) | 10.7.236.237/23 |
+| Passerelle (Gateway) | 10.7.237.1 |
+| Serveur DNS | 8.8.8.8 |
 
-L'interface `vmbr0` est un pont réseau Linux utilisé par Proxmox pour permettre la communication entre les machines virtuelles et le réseau physique.
+L'option **Pin network interface names** est cochée : elle fixe les noms des interfaces réseau pour qu'ils ne changent pas après un redémarrage.
 
-L'adresse IP observée diffère de l'adresse `10.7.236.238` indiquée pour ce serveur dans les consignes du laboratoire. Cette différence devra être vérifiée.
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 46 06" src="https://github.com/user-attachments/assets/d54a3a5c-8375-4ff3-a8ca-fa457a38cd15" />
 
-![Configuration réseau](images/ip-a.png)
+ configuration du réseau de gestion.*
 
-*Figure 10 : Vérification des interfaces réseau et de l'adresse IP avec ip a.*
+## 10. Résumé avant l'installation
 
----
+Avant de lancer l'installation, l'installateur affiche un résumé des choix :
 
-## 10. Vérification des interruptions matérielles
+| Option | Valeur |
+|---|---|
+| Système de fichiers | ext4 |
+| Disque | /dev/sda |
+| Pays | Canada |
+| Fuseau horaire | America/Toronto |
+| Disposition du clavier | en-us |
+| Interface de gestion | nic0 |
+| Nom d'hôte | server237 |
+| Adresse IP | 10.7.236.237/23 |
+| Passerelle | 10.7.237.1 |
+| DNS | 8.8.8.8 |
 
-La commande utilisée est :
+L'option **Automatically reboot after successful installation** est cochée. Nous avons cliqué sur **Install**.
 
-```bash
-cat /proc/interrupts
-```
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-1478547 at 21 46 07" src="https://github.com/user-attachments/assets/d369b635-e012-4be5-9b7d-6b92416abe9d" />
 
-Cette commande affiche les interruptions matérielles prises en charge par les processeurs.
+ résumé de l'installation (courriel flouté).*
 
-Les interruptions permettent aux périphériques de signaler au processeur qu'un événement nécessite son attention.
+## 11. Installation de Proxmox
 
-### ACPI et APIC
+Les principales étapes exécutées par l'installateur sont :
 
-**ACPI (Advanced Configuration and Power Interface)** permet au système d'exploitation de gérer l'énergie et d'obtenir des informations sur la configuration matérielle.
+- création des partitions (2 %) ;
+- création des volumes logiques LVM (3 %) ;
+- extraction des paquets du système (par exemple `debian-faq_12.2_all.deb`, 51 %) ;
+- configuration du système et installation du chargeur de démarrage ;
+- redémarrage automatique du serveur.
 
-**APIC (Advanced Programmable Interrupt Controller)** permet de gérer et de distribuer les interruptions entre les processeurs.
+Pendant la création des volumes logiques, l'installateur a détecté un groupe de volumes `pve` existant (sur `/dev/nvme0n1p3`), provenant d'une installation précédente. Il a proposé de le renommer en `pve-OLD-810787F6` ou d'annuler l'installation. Nous avons choisi **OK** pour renommer l'ancien groupe de volumes et poursuivre.
 
-Le paramètre `nolapic` peut empêcher le fonctionnement normal du multiprocessing et limiter Linux à un seul processeur logique.
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 46 0578" src="https://github.com/user-attachments/assets/225829a0-37ee-4c0b-9704-c07eab2befae" />
 
-![Interruptions matérielles](images/interrupts.png)
+ création des partitions.*
 
-*Figure 11 : Vérification des interruptions matérielles avec cat /proc/interrupts.*
 
----
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 46 09" src="https://github.com/user-attachments/assets/fd6586bb-2220-42e3-a139-6179607cbfc1" />
+extraction des paquets (51 %).*
 
-## 11. Bilan du laboratoire
+## 12. Connexion réseau
 
-Les vérifications effectuées sur le serveur `server238` ont permis de constater que :
+Une fois l'installation terminée, le serveur a redémarré. Il utilise l'adresse IP **10.7.236.237**. L'interface Web de Proxmox est accessible depuis un navigateur à l'adresse :
 
-- Le système Proxmox est accessible.
-- Les deux processeurs Intel Xeon E5620 sont détectés.
-- Les 16 processeurs logiques sont disponibles.
-- La mémoire RAM est reconnue par Linux.
-- Les disques et les volumes logiques sont visibles.
-- Les périphériques PCI sont détectés.
-- Les modules Linux nécessaires au fonctionnement du système sont chargés.
-- Les interfaces réseau sont présentes.
-- Les informations sur les interruptions matérielles sont accessibles.
+`https://10.7.236.237:8006`
+<img width="2048" height="1152" alt="WhatsApp Image 2026-10-17 at 21 46 10" src="https://github.com/user-attachments/assets/62dc6876-3732-40b9-82f1-2072af7a4dc3" />
 
-Ces vérifications confirment que les principales ressources matérielles du serveur sont reconnues par le système Linux.
+Cette interface permet d'administrer le serveur à distance. La connexion se fait avec l'utilisateur `root` et le mot de passe défini pendant l'installation (realm Linux PAM).
 
----
+## 13. Messages d'erreur observés au démarrage
 
-## 12. Conclusion
+Pendant le chargement, deux messages d'erreur sont apparus (voir la figure 8) : le module `shpchp` est introuvable et le module `radeonfb` ne peut pas être inséré (« No such device »). Ils concernent du matériel absent ou des pilotes graphiques inutilisés et n'ont pas empêché l'installation de se poursuivre.
 
-Ce laboratoire m'a permis de mieux comprendre l'installation et l'administration de Proxmox VE 9 sur un serveur physique HP ProLiant DL360 G7.
+## 14. Résultat
 
-J'ai appris à utiliser les commandes Linux pour vérifier les processeurs, la mémoire, les disques, les périphériques PCI, les modules du noyau et la configuration réseau.
+L'installation de Proxmox VE s'est terminée correctement. Le serveur possède maintenant une configuration réseau fonctionnelle et peut être administré à partir de l'interface Web. Le compte administrateur root permet de gérer le serveur et de créer des machines virtuelles.
 
-J'ai également compris l'importance des paramètres de démarrage et le rôle d'ACPI et d'APIC dans le fonctionnement du matériel.
+## 15. Conclusion
 
-Cette activité m'a permis de développer mes compétences en administration Linux, en diagnostic matériel et en virtualisation, qui seront utiles dans les prochains laboratoires du cours INF1085.
+Ce laboratoire nous a permis d'apprendre les principales étapes pour installer Proxmox VE sur un serveur physique : démarrer à partir d'une clé USB, lancer l'installateur graphique, choisir le disque, définir le mot de passe administrateur et configurer le réseau. Après l'installation, le serveur est accessible sur le réseau grâce à son adresse IP et prêt à être utilisé pour créer et administrer des machines virtuelles.
