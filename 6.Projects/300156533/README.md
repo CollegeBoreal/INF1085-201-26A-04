@@ -134,4 +134,4 @@ Les différentes vérifications ont confirmé le bon fonctionnement du serveur e
 💻⚡ Projet réalisé par Abderraouf Moulla
 🎓 Collège Boréal | INF1085
 
-# 🚀 Flutter Web • Linux • Nginx • SSH 🚀
+# 🚀 Flutter Web • Linux • Nginx • SSH 🚀.
