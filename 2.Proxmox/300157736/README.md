@@ -1,133 +1,203 @@
+# 🖥️ Rapport de laboratoire — Installation et configuration de Proxmox VE
 
+## 👤 Informations de l’étudiante
 
+| Information | Description |
+|---|---|
+| Nom et prénom | Souhila Azzouz |
+| Numéro étudiant | 300157736 |
+| Établissement | Collège Boréal, campus de Toronto |
+| Programme | Techniques des systèmes informatiques |
+| Cours | INF1085 — Administration Linux |
+| Laboratoire | Installation et configuration de Proxmox VE |
 
-🖥️ Rapport de laboratoire — Installation et configuration de Proxmox VE
-Informations de l’étudiante	Détails
-Nom et prénom	Souhila Azzouz
-Numéro étudiant	300157736
-Établissement	Collège Boréal, campus de Toronto
-Programme	Techniques des systèmes informatiques
-Cours	INF1085 — Administration Linux
-Laboratoire	Installation et configuration de Proxmox VE
-<img width="700" alt="Présentation du serveur" src="https://github.com/user-attachments/assets/dca11dde-1110-494c-bf7f-d0251e393757" />
-1. Objectifs du laboratoire
-L’objectif est d’installer Proxmox VE sur un serveur physique, puis de pouvoir l’administrer depuis un autre ordinateur. Pour valider l’installation, il faut distinguer trois vérifications : le serveur démarre, le poste client peut le joindre et l’interface Web permet de se connecter.
+<img width="700" alt="Présentation du serveur physique utilisé pour le laboratoire" src="https://github.com/user-attachments/assets/dca11dde-1110-494c-bf7f-d0251e393757" />
 
-2. Matériel utilisé
-Matériel	Rôle dans le laboratoire
-Serveur physique	Héberger l’hyperviseur Proxmox VE et les futures machines virtuelles
-Câble d’alimentation	Alimenter le serveur
-Câble Ethernet RJ45	Relier le serveur au réseau du laboratoire
-Écran et clavier	Suivre le démarrage et saisir les paramètres d’installation
-Clé USB amorçable	Démarrer l’installateur de Proxmox VE
-Ordinateur client sous Windows	Tester la connexion et administrer le serveur depuis un navigateur
-3. Préparation et branchement du serveur
-Avant la mise sous tension, nous avons branché l’alimentation, relié le serveur au réseau par câble Ethernet et connecté l’écran et le clavier. Nous avons ensuite inséré la clé USB d’installation et allumé le serveur.
+## 🎯 1. Objectifs du laboratoire
 
-<img width="700" alt="Branchement du serveur" src="https://github.com/user-attachments/assets/87d131a3-b41d-4aea-b96b-5f6621eb7236" />
-4. Installation de Proxmox VE
-4.1 Démarrage depuis la clé USB
-Dans le menu de démarrage du serveur, nous avons sélectionné la clé USB contenant l’image de Proxmox VE. Nous avons lancé l’installateur, puis accepté les conditions d’utilisation.
+L’objectif de ce laboratoire est d’installer Proxmox VE sur un serveur physique et de l’administrer depuis un ordinateur connecté au réseau du laboratoire.
 
-<img width="700" alt="Démarrage de l’installateur Proxmox VE" src="https://github.com/user-attachments/assets/ce42434b-2da6-4005-ba16-298912a7038c" />
-4.2 Configuration du système
-Sélectionner le disque cible destiné à Proxmox VE.
-Choisir le pays, le fuseau horaire et la disposition du clavier.
-Définir le mot de passe du compte administrateur root.
-Sélectionner l’interface réseau de gestion et renseigner l’adresse IP du serveur, le préfixe réseau, la passerelle et le serveur DNS.
-Vérifier le disque cible et les paramètres réseau dans le récapitulatif, puis lancer l’installation.
+À la fin de l’installation, nous devons pouvoir démarrer le serveur depuis son disque, accéder à son interface Web et vérifier ses ressources avant de créer une première machine virtuelle.
+
+## 🛠️ 2. Matériel utilisé
+
+| Matériel | Utilisation |
+|---|---|
+| Serveur physique | Héberger Proxmox VE et les futures machines virtuelles |
+| Câble d’alimentation | Alimenter le serveur |
+| Câble Ethernet RJ45 | Relier le serveur au réseau du laboratoire |
+| Écran et clavier | Suivre le démarrage et configurer le serveur |
+| Clé USB amorçable | Démarrer l’installateur de Proxmox VE |
+| Ordinateur client sous Windows | Tester la connexion et accéder à l’interface Web |
+
+## 🔌 3. Préparation et branchement du serveur
+
+1. Brancher le câble d’alimentation du serveur.
+2. Relier le serveur au réseau du laboratoire avec le câble Ethernet.
+3. Connecter l’écran et le clavier.
+4. Insérer la clé USB contenant l’installateur de Proxmox VE.
+5. Mettre le serveur sous tension.
+
+<img width="700" alt="Branchement du serveur avant l’installation" src="https://github.com/user-attachments/assets/87d131a3-b41d-4aea-b96b-5f6621eb7236" />
+
+## 💿 4. Installation de Proxmox VE
+
+### 4.1 Démarrage depuis la clé USB
+
+Au démarrage du serveur, nous avons ouvert le menu de démarrage et sélectionné la clé USB. Une fois l’installateur de Proxmox VE affiché, nous avons lancé l’installation et accepté les conditions d’utilisation.
+
+<img width="700" alt="Démarrage de l’installateur de Proxmox VE" src="https://github.com/user-attachments/assets/ce42434b-2da6-4005-ba16-298912a7038c" />
+
+### 4.2 Configuration du système
+
+1. Sélectionner le disque destiné à recevoir Proxmox VE.
+2. Choisir le pays, le fuseau horaire et la disposition du clavier.
+3. Définir le mot de passe du compte administrateur `root`.
+4. Sélectionner l’interface réseau de gestion.
+5. Renseigner l’adresse IP, le préfixe réseau, la passerelle et le serveur DNS.
+6. Vérifier le disque et les paramètres réseau dans le récapitulatif.
+7. Lancer l’installation.
+
 <img width="700" alt="Configuration du système pendant l’installation" src="https://github.com/user-attachments/assets/cdaed6be-c8ce-4501-829f-2eb4b0a71ff4" />
-4.3 Premier démarrage
-À la fin de l’installation, nous avons retiré la clé USB et redémarré le serveur à partir du disque. La console Proxmox affiche l’adresse à ouvrir depuis le poste client.
 
-5. Configuration réseau
-Paramètre	Utilité
-Adresse IP de gestion	Identifie le serveur sur le réseau du laboratoire
-Préfixe ou masque	Détermine le sous-réseau auquel appartient le serveur
-Passerelle par défaut	Permet de joindre les réseaux distants
-Serveur DNS	Résout les noms en adresses IP
-Pont Linux vmbr0	Relie le réseau virtuel à l’interface physique et porte l’adresse de gestion dans cette configuration
-Port TCP 8006	Permet l’accès HTTPS à l’interface d’administration
-<img width="700" alt="Configuration réseau du laboratoire" src="https://github.com/user-attachments/assets/deaa3558-2d22-4151-97fe-aa4273dcfe73" />
-6. Tests et vérifications
-Les sorties décrites ci-dessous servent de critères de réussite. Les résultats consignés dans le rapport figurent à la section 7.
+### 4.3 Redémarrage du serveur
 
-Test 1 — Afficher la version installée
-Dans la console du serveur :
+À la fin de l’installation, nous avons retiré la clé USB et redémarré le serveur depuis son disque. La console a ensuite affiché l’adresse HTTPS permettant d’accéder à Proxmox VE depuis le poste client.
 
+## 🌐 5. Configuration réseau
+
+| Paramètre | Rôle dans le laboratoire |
+|---|---|
+| Adresse IP de gestion | Permet au poste client de joindre le serveur |
+| Masque ou préfixe réseau | Détermine le sous-réseau du serveur |
+| Passerelle par défaut | Permet au serveur de communiquer avec les autres réseaux |
+| Serveur DNS | Traduit les noms de domaine en adresses IP |
+| `vmbr0` | Pont réseau Linux qui porte l’adresse IP de gestion dans cette configuration |
+| Port TCP `8006` | Port utilisé pour accéder à l’interface Web en HTTPS |
+
+<img width="700" alt="Configuration réseau du serveur Proxmox VE" src="https://github.com/user-attachments/assets/deaa3558-2d22-4151-97fe-aa4273dcfe73" />
+
+## 🧪 6. Tests et vérifications
+
+### Test 1 — Vérifier la version de Proxmox VE
+
+Dans la console du serveur, exécuter la commande suivante.
+
+```bash
 pveversion
-Relever la version affichée à la suite de pve-manager/.
+```
 
-Test 2 — Vérifier l’adresse IP
+**Résultat attendu** — La ligne affichée commence par `pve-manager/` et indique la version installée.
+
+### Test 2 — Vérifier l’adresse IP du serveur
+
+```bash
 ip -br address
-Repérer la ligne vmbr0. Vérifier que son état est UP et que son adresse IP et son préfixe correspondent aux paramètres choisis pendant l’installation.
+```
 
-Test 3 — Vérifier la table de routage
+**Résultat attendu** — La ligne `vmbr0` affiche l’état `UP`, ainsi que l’adresse IP de gestion et son préfixe. Cette adresse doit correspondre à celle configurée pendant l’installation.
+
+### Test 3 — Vérifier la table de routage
+
+```bash
 ip route
-Repérer la route du sous-réseau local. Sur la ligne commençant par default via, comparer l’adresse de la passerelle avec celle prévue pour le laboratoire.
+```
 
-Test 4 — Tester la communication depuis Windows
-Dans PowerShell, saisir l’adresse affichée sur la console du serveur :
+**Résultat attendu** — La table contient une route vers le sous-réseau local. La ligne `default via` indique l’adresse de la passerelle par défaut.
 
+### Test 4 — Tester la communication depuis Windows
+
+Sur le poste client, ouvrir PowerShell et exécuter les deux lignes suivantes. À l’invite, saisir l’adresse IP affichée sur la console Proxmox.
+
+```powershell
 $ipProxmox = Read-Host "Adresse IP du serveur Proxmox"
 ping $ipProxmox
-Si le réseau autorise le trafic ICMP, le poste client doit recevoir les réponses du serveur. Le bilan du ping indique le nombre de paquets perdus.
+```
 
-Test 5 — Vérifier les services Proxmox
-Sur le serveur :
+**Résultat attendu** — Si le trafic ICMP est autorisé, le serveur répond. Le bilan du ping indique le nombre de paquets envoyés, reçus et perdus.
 
+### Test 5 — Vérifier les services Proxmox
+
+Dans la console du serveur, vérifier les trois services.
+
+```bash
 systemctl is-active pveproxy
 systemctl is-active pvedaemon
 systemctl is-active pvestatd
-Service	Fonction	Résultat attendu
-pveproxy	Donne accès à l’interface Web et à l’API HTTPS	active
-pvedaemon	Exécute les opérations d’administration	active
-pvestatd	Collecte les informations sur l’état des ressources	active
-Test 6 — Vérifier le port TCP 8006
-Dans la même fenêtre PowerShell qu’au test 4 :
+```
 
+| Service | Fonction | Résultat attendu |
+|---|---|---|
+| `pveproxy` | Fournit l’accès HTTPS à l’interface Web et à l’API | `active` |
+| `pvedaemon` | Exécute les opérations d’administration | `active` |
+| `pvestatd` | Collecte les informations sur l’état des ressources | `active` |
+
+### Test 6 — Vérifier l’accès au port TCP 8006
+
+Dans la même fenêtre PowerShell qu’au test 4, exécuter la commande suivante.
+
+```powershell
 Test-NetConnection -ComputerName $ipProxmox -Port 8006
-La valeur attendue est TcpTestSucceeded : True. Elle confirme que le poste client peut ouvrir une connexion TCP sur le port de l’interface Web.
+```
 
-Test 7 — Ouvrir l’interface Web
-Depuis le navigateur du poste client, ouvrir l’URL HTTPS affichée sur la console. L’adresse indiquée dans le rapport de référence est https://10.7.237.240:8006.
+**Résultat attendu** — La sortie affiche `TcpTestSucceeded : True`. Le poste client peut donc établir une connexion TCP sur le port de l’interface Web.
 
-Champ de connexion	Valeur à utiliser
-Utilisateur	root
-Mot de passe	Celui défini pendant l’installation
-Domaine d’authentification (Realm)	Linux PAM standard authentication
-Après la connexion, vérifier que le nœud du serveur apparaît dans le tableau de bord Proxmox VE.
+### Test 7 — Accéder à l’interface Web
 
-Test 8 — Vérifier les ressources matérielles
-Commande sur le serveur	Observation à relever
-lscpu	Modèle de processeur et nombre de processeurs logiques
-free -h	Quantité de mémoire totale et disponible
-lsblk	Disques et volumes reconnus, avec leurs tailles
-df -h	Espace utilisé et disponible sur les systèmes de fichiers montés
-7. Tableau de validation
-Vérification	État consigné
-Installation de Proxmox VE	✅ Réussie
-Démarrage du serveur depuis le disque	✅ Réussi
-Version de Proxmox VE	⏳ À valider
-Adresse IP de gestion	⏳ À valider
-Table de routage	⏳ À valider
-Communication par ping	⏳ À valider
-Services Proxmox	⏳ À valider
-Port TCP 8006 depuis PowerShell	⏳ À valider
-Accès à l’interface Web	✅ Réussi
-Ressources matérielles	⏳ À valider
-8. Résultat obtenu
-Le serveur démarre sur Proxmox VE et son interface d’administration est accessible depuis le réseau du laboratoire. Les tests encore marqués « À valider » pourront être documentés avec les sorties de commandes correspondantes.
+Depuis le navigateur de l’ordinateur client, ouvrir l’adresse HTTPS affichée sur la console du serveur. L’adresse indiquée dans le rapport de référence est la suivante.
 
-9. Compétences acquises
-Ce laboratoire m’a permis de suivre l’installation d’un hyperviseur depuis le branchement du serveur jusqu’à la connexion à son interface Web. J’ai appris à distinguer le rôle de l’adresse IP de gestion, de la passerelle et du port TCP 8006. Je peux aussi choisir la commande adaptée pour examiner l’état d’une interface, d’un service ou d’un disque.
+```text
+https://10.7.237.240:8006
+```
 
-10. Conclusion
-L’accès au tableau de bord depuis le poste Windows permet désormais d’administrer le serveur à distance. Pour la prochaine activité, la vérification de la mémoire et de l’espace disque disponibles aidera à choisir les ressources à attribuer à une première machine virtuelle.
+| Champ | Valeur |
+|---|---|
+| Utilisateur | `root` |
+| Mot de passe | Celui défini pendant l’installation |
+| Domaine d’authentification (`Realm`) | `Linux PAM standard authentication` |
 
-Souhila Azzouz — 300157736
-Collège Boréal, campus de Toronto · Techniques des systèmes informatiques
+**Résultat attendu** — Après la connexion, le tableau de bord s’ouvre et le serveur apparaît dans l’arborescence à gauche.
 
+### Test 8 — Vérifier les ressources matérielles
 
-non i
+Exécuter les commandes suivantes sur le serveur.
 
+| Commande | Information à relever |
+|---|---|
+| `lscpu` | Modèle du processeur et nombre de processeurs logiques |
+| `free -h` | Mémoire totale et mémoire disponible |
+| `lsblk` | Disques et volumes détectés, avec leur taille |
+| `df -h` | Espace utilisé et disponible sur les systèmes de fichiers montés |
+
+## 📊 7. Tableau de validation
+
+| N° | Vérification | État consigné |
+|---|---|---|
+| 01 | Installation de Proxmox VE | ✅ Réussie |
+| 02 | Démarrage du serveur depuis son disque | ✅ Réussi |
+| 03 | Version de Proxmox VE | ⏳ À valider |
+| 04 | Adresse IP de gestion sur `vmbr0` | ⏳ À valider |
+| 05 | Table de routage et passerelle par défaut | ⏳ À valider |
+| 06 | Communication par ping depuis Windows | ⏳ À valider |
+| 07 | État des services Proxmox | ⏳ À valider |
+| 08 | Accès au port TCP 8006 depuis PowerShell | ⏳ À valider |
+| 09 | Connexion à l’interface Web | ✅ Réussie |
+| 10 | Processeur, mémoire et stockage | ⏳ À valider |
+
+## 📋 8. Résultat obtenu
+
+Proxmox VE est installé sur le serveur physique. Le serveur démarre depuis son disque et son interface Web est accessible depuis un ordinateur du laboratoire. Les sorties de commandes restent à relever pour compléter les vérifications marquées « À valider ».
+
+## 🎓 9. Compétences acquises
+
+Ce laboratoire m’a permis de suivre l’installation d’un hyperviseur, du branchement du serveur jusqu’à la connexion au tableau de bord. J’ai appris à distinguer deux vérifications réseau : `ping` sert à vérifier si le serveur répond aux requêtes ICMP, tandis que `Test-NetConnection` permet de tester précisément le port TCP `8006` utilisé par Proxmox.
+
+## 📝 10. Conclusion
+
+L’installation et l’accès au tableau de bord constituent la première étape de la mise en place de l’environnement de virtualisation. Avant de créer une machine virtuelle, les commandes `free -h` et `df -h` permettront de relever la mémoire et l’espace disque disponibles pour choisir les ressources à lui attribuer.
+
+---
+
+**Rapport réalisé par Souhila Azzouz — 300157736**  
+Collège Boréal, campus de Toronto  
+Techniques des systèmes informatiques · INF1085 — Administration Linux
