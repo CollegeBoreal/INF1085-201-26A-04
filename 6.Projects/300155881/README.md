@@ -1,11 +1,11 @@
 # Projet final – IT Inventory : Snipe-IT et MariaDB
 
-**Étudiante :** Fairouz Sadoun  
-**Numéro étudiant :** 300155881  
-**Cours :** INF1085 – Administration Linux  
-**Groupe :** 4  
-**Collège :** Collège Boréal  
-**Date :** 8 décembre 2026
+Étudiante :Fairouz Sadoun  
+Numéro étudiant : 300155881  
+Cours : INF1085 – Administration Linux  
+Groupe : 4  
+Collège : Collège Boréal  
+Date : 8 décembre 2026
 
  1. Présentation du projet
 
