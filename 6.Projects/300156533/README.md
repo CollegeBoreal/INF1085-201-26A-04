@@ -31,6 +31,7 @@ Firefox	Tests de l'application
 # 📂 3. Structure du projet
 L'application Flutter est organisée de manière modulaire :
 ``
+
 lib/
 ├── main.dart
 ├── models/
