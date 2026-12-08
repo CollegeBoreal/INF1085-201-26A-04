@@ -30,7 +30,7 @@ Nginx	Serveur Web
 Firefox	Tests de l'application
 # 📂 3. Structure du projet
 L'application Flutter est organisée de manière modulaire :
-
+``
 lib/
 ├── main.dart
 ├── models/
@@ -48,6 +48,8 @@ La compilation a été effectuée depuis Windows PowerShell.
 💻 Commande utilisée
 flutter build web
 📁 Dossier généré
+
+``
 build/web/
 ├── assets/
 ├── canvaskit/
