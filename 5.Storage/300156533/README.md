@@ -32,6 +32,7 @@
    - **SSD NVMe :** Utilise de la mémoire flash connectée directement au bus **PCI Express (PCIe)**. Offre des débits très élevés (plusieurs Go/s) et une latence minimale, idéal pour héberger des machines virtuelles.
 
 ![images alt](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/5.Storage/300156533/images/1.png?raw=true)
+
 2. **Comment identifier les disques et leurs partitions sous Linux ?**
    - Avec `lsblk` pour afficher l'arborescence des périphériques blocs et leur taille, et `fdisk -l` pour obtenir les détails complets des tables de partitions.
 
