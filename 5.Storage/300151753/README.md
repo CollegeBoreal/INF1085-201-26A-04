@@ -1,4 +1,3 @@
-
 # Lab 5 — Déplacer le disque d’une VM vers le stockage NVMe
 
 | Information | Valeur |
@@ -7,11 +6,11 @@
 | Numéro étudiant | 300151753 |
 | Serveur | Rack 2, S35 |
 | Hôte Proxmox | [`10.7.236.235`](https://10.7.236.235:8006/), nœud `server238` |
-| Machine virtuelle | (`NoureddineKheloufi`), Debian |
+| Machine virtuelle | VM  (`NoureddineKheloufi`), Debian |
 
 ## Objectif
 
-Déplacer le disque système de 32 Gio de la VM 106 de `local-lvm` vers `nvme-storage`, puis vérifier que Debian fonctionne après le déplacement.
+Déplacer le disque système de 32 Gio de la VM 106 de `local-lvm` vers `nvme-storage`, vérifier que Debian fonctionne après le déplacement, puis supprimer l’ancienne copie pour libérer le stockage de départ.
 
 ## 1. Vérifier le stockage et le disque de départ
 
@@ -25,7 +24,7 @@ Dans **VM 106 → Matériel**, j’ai identifié le disque système `scsi0`. Sa 
 
 ## 2. Déplacer le disque vers le NVMe
 
-Dans l’onglet **Matériel**, j’ai sélectionné **Disque dur (scsi0)**, puis **Action disque → Déplacer le stockage**. J’ai choisi `nvme-storage` comme cible et laissé **Supprimer la source** décoché pour conserver l’ancien volume.
+Dans l’onglet **Matériel**, j’ai sélectionné **Disque dur (scsi0)**, puis **Action disque → Déplacer le stockage**. J’ai choisi `nvme-storage` comme cible et laissé **Supprimer la source** décoché pour conserver l’ancien volume pendant la vérification.
 
 La VM est restée allumée pendant le déplacement. Le journal indique que les **32 Gio** ont été transférés en **1 min 23 s** et que la tâche s’est terminée avec **`TASK OK`**.
 
@@ -35,11 +34,11 @@ La VM est restée allumée pendant le déplacement. Le journal indique que les *
 
 ## 3. Vérifier le résultat dans Proxmox
 
-Après le déplacement, l’onglet **Matériel** indique que le disque actif `scsi0` pointe vers `nvme-storage:vm-106-disk-0`. L’ancien volume reste sur `local-lvm` et apparaît comme **Disque inutilisé 0** (`unused0`).
+Après le déplacement, l’onglet **Matériel** indiquait que le disque actif `scsi0` pointait vers `nvme-storage:vm-106-disk-0`. À cette étape, l’ancien volume était encore sur `local-lvm` et apparaissait comme **Disque inutilisé 0** (`unused0`).
 
 ![Disque scsi0 sur nvme-storage et ancien disque inutilisé sur local-lvm](images/apres.png)
 
-*Figure 3. Le disque actif est sur le NVMe et l’ancienne copie est conservée.*
+*Figure 3. Le disque actif est sur le NVMe et l’ancienne copie apparaît encore sur `local-lvm`.*
 
 Dans **nvme-storage → Disques de machine virtuelle**, j’ai retrouvé le volume `vm-106-disk-0` au format `raw`, avec une taille de **32 Gio**.
 
@@ -85,7 +84,29 @@ La colonne `PFree` affiche zéro pour `/dev/nvme0n1p1`. Cela signifie que l’es
 
 *Figure 6. La partition NVMe appartient à `nvme-vg` et le pool `data` contient le disque de la VM 106.*
 
-## 6. Questions de réflexion
+## 6. Libérer le stockage local-lvm
+
+Le 9 décembre 2026, j’ai corrigé le point signalé lors de l’évaluation (« Local LVM Storage NON libéré »). Dans **VM 106 → Matériel**, j’ai vérifié que le disque actif `scsi0` pointait vers `nvme-storage:vm-106-disk-0`. J’ai ensuite sélectionné **Disque inutilisé 0**, qui correspondait à l’ancienne copie `local-lvm:vm-106-disk-0`, puis j’ai cliqué sur **Supprimer**.
+
+Dans **Historique des tâches**, j’ai ouvert la tâche **VM 106 - Configurer**. Le journal a confirmé la suppression du volume logique sur `local-lvm`.
+
+```text
+update VM 106: -delete unused0
+Logical volume "vm-106-disk-0" successfully removed.
+TASK OK
+```
+
+![Journal Proxmox confirmant la suppression de unused0 avec TASK OK](images/suppression-unused0.png)
+
+*Figure 7. Le journal confirme la suppression de l’ancien volume logique.*
+
+Après la suppression, j’ai vérifié l’onglet **Matériel**. La ligne **Disque inutilisé 0** avait disparu et `scsi0` pointait toujours vers `nvme-storage:vm-106-disk-0`.
+
+![Configuration finale de la VM 106 avec scsi0 sur le NVMe et sans disque inutilisé](images/materiel-final.png)
+
+*Figure 8. Le disque actif de la VM 106 est toujours sur le NVMe et l’ancienne copie a été retirée.*
+
+## 7. Questions de réflexion
 
 1. **Quelle est la différence entre un HDD, un SSD SATA et un SSD NVMe ?**  
    Un HDD stocke les données sur des plateaux mécaniques. Un SSD SATA utilise de la mémoire flash et communique via SATA. Un SSD NVMe utilise aussi de la mémoire flash et communique généralement via PCIe. Il offre une latence plus faible et peut traiter davantage d’opérations en parallèle.
