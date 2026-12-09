@@ -3,6 +3,7 @@
 **Étudiant** · Noureddine Kheloufi (300151753)  
 **Cours** · INF1085-201-26A-04 — Administration Linux  
 
+**Accès SSH à la VM** · `ssh noureddine@10.7.236.214`
 
 ## 1. Objectif et configuration
 
@@ -11,7 +12,7 @@ Le but du laboratoire était d’installer Debian 13 sur une machine virtuelle P
 | Élément | Configuration |
 | --- | --- |
 | Serveur Proxmox | `server238` — `10.7.236.235` |
-| Machine virtuelle | ` (NoureddineKheloufi)` |
+| Machine virtuelle | `106 (NoureddineKheloufi)` |
 | Ressources | 1 CPU, 2 Gio de RAM et un disque virtuel de 32 Gio |
 | Système | Debian 13 (Trixie) avec GNOME |
 | Compte Debian | `noureddine` |
@@ -50,11 +51,13 @@ Le tableau des permissions indique que mon compte a le rôle `PVEAdmin` sur `/vm
 
 ## 4. Adresse IP et test SSH
 
-La VM a obtenu l’adresse **`10.7.236.160/23`** par DHCP sur l’interface `ens18`, avec la passerelle `10.7.237.1`. Dans Debian, `hostname -I` a affiché l’adresse et `systemctl is-active ssh` a retourné `active`.
+Lors du test initial, la VM avait obtenu l’adresse `10.7.236.160/23` par DHCP. J’ai ensuite utilisé `nmcli` pour configurer l’adresse statique **`10.7.236.214/23`** sur l’interface `ens18`, avec la passerelle `10.7.237.1`.
 
-![Figure 9 — Adresse IP et service SSH actif dans Debian](images/09-ip-ssh.png)
+La commande `ip -4 -br addr show ens18` a confirmé que l’interface était active avec l’adresse `10.7.236.214/23`. La commande `systemctl is-active ssh` a retourné `active`.
 
-Depuis Windows PowerShell, j’ai exécuté `ssh noureddine@10.7.236.160`. Après l’authentification, l’invite `noureddine@debian:~$` a confirmé que la connexion à la VM avait réussi.
+![Figure 9 — Adresse IP de la VM et service SSH actif](images/09-ip-ssh.png)
+
+Depuis Windows PowerShell, j’ai exécuté `ssh noureddine@10.7.236.214`. Après l’authentification, l’invite `noureddine@debian:~$` a confirmé que la connexion à la VM avait réussi.
 
 ![Figure 10 — Connexion SSH réussie depuis Windows](images/10-ssh-windows.png)
 
@@ -72,7 +75,7 @@ La commande `ssh-keygen -lf ~/.ssh/authorized_keys` a affiché l’empreinte d�
 | --- | --- |
 | Installer et démarrer Debian 13 avec GNOME | Réussi sur la VM 106 |
 | Accéder à la VM avec mon compte Proxmox | Console ouverte avec `B300151753@pam` |
-| Obtenir une adresse IP | `10.7.236.160/23` via DHCP |
-| Tester SSH depuis Windows | Connexion réussie avec `noureddine` |
+| Configurer l’adresse IP de la VM | `10.7.236.214/23` en statique sur `ens18` |
+| Tester SSH depuis Windows | Connexion réussie avec `noureddine@10.7.236.214` |
 | Ajouter la clé publique du professeur | Clé installée, empreinte et permissions vérifiées |
 | Vérifier la connexion du professeur avec sa clé | En attente du test par le professeur |
