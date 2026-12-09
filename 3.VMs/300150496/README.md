@@ -39,7 +39,8 @@ pveum acl list
 
 Vérifier que le compte possède le rôle Administrator sur le chemin `/`, avec propagation activée.
 
-![Capture de référence](https://github.com/user-attachments/assets/8d405fc8-425d-4395-a655-21f9cd936c3c)
+<img width="1818" height="865" alt="Terminal Proxmox _ utilisateurs et permissions" src="https://github.com/user-attachments/assets/b9832b12-6451-435f-a49f-ed4f1c1d10d1" />
+
 
 ### 2.3. Connexion à l'interface Web
 
