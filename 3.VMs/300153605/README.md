@@ -1,35 +1,42 @@
 # Création et configuration d'une VM Debian 13 sur Proxmox VE
 
-**Étudiante :** Siham Ighmouracene  
+**Nom et prénom :** Siham Ighmouracene  
 **Numéro étudiant :** 300153605  
 **Cours :** INF1085 – Administration Linux  
+**Établissement :** Collège Boréal – Toronto  
 **Groupe :** 3  
+**Session :** Automne 2026  
 
 ## 1. Objectif du laboratoire
 
-L'objectif de ce laboratoire est de créer une machine virtuelle
-Debian 13 sur Proxmox VE, de configurer une adresse IP statique
-et de permettre l'administration à distance avec SSH.
+L'objectif de ce laboratoire est de créer une machine
+virtuelle Debian 13 sur Proxmox VE, de configurer une
+adresse IP statique et de permettre son administration
+à distance avec le protocole SSH.
 
-## 2. Environnement de travail
+Ce laboratoire permet également de comprendre la
+configuration réseau, la résolution DNS et
+l'authentification par clé publique SSH.
+
+## 2. Fiche technique
 
 | Paramètre | Configuration |
 |---|---|
 | Plateforme | Proxmox VE 9.2.2 |
-| Serveur | server239 |
+| Serveur Proxmox | server239 |
 | Adresse du serveur | 10.7.236.239 |
 | Identifiant de la VM | 100 |
 | Nom de la VM | SihamIghmouracene |
 | Nom d'hôte | debian |
 | Système d'exploitation | Debian 13 |
-| Utilisateur | sihamighmouracene |
+| Compte utilisateur | sihamighmouracene |
 | Processeur | 1 vCPU |
 | Mémoire RAM | 2 Go |
 | Disque virtuel | 20 Go |
 | Carte réseau | VirtIO |
 | Pont réseau | vmbr0 |
 | Interface réseau | ens18 |
-| Adresse IP statique | 10.7.236.219/23 |
+| Adresse IP statique finale | 10.7.236.219/23 |
 | Masque réseau | 255.255.254.0 |
 | Passerelle | 10.7.237.1 |
 | DNS principal | 8.8.8.8 |
@@ -38,66 +45,232 @@ et de permettre l'administration à distance avec SSH.
 
 ## 3. Création de la machine virtuelle
 
-Je me suis connectée au serveur Proxmox de mon groupe :
+Je me suis connectée à l'interface Web du serveur
+Proxmox de mon groupe :
 
 https://10.7.236.239:8006
 
-J'ai créé la machine virtuelle 100 avec les ressources
-nécessaires pour installer Debian 13.
+J'ai créé ma machine virtuelle avec l'identifiant 100
+et configuré les ressources matérielles nécessaires
+pour installer Debian 13.
 
 ![Configuration matérielle](images/01-materiel.png)
 
+*Figure 1 : Configuration matérielle de ma machine virtuelle.*
+
 ## 4. Installation de Debian 13
 
-J'ai utilisé l'image ISO de Debian 13 pour installer
-le système d'exploitation.
+### 4.1. Démarrage de l'installation
 
-Pendant l'installation, j'ai configuré :
+J'ai sélectionné l'image ISO de Debian 13 :
 
-- La langue et le clavier.
-- Le compte utilisateur.
-- Le partitionnement du disque.
-- Les paramètres réseau.
-- Le système Debian 13.
+`debian-13.7.0-amd64-netinst.iso`
 
-![Installation de Debian](images/02-installateur.png)
+J'ai ensuite démarré la machine virtuelle pour
+commencer l'installation du système.
 
-Après l'installation, j'ai vérifié que la machine virtuelle
-était en fonctionnement dans Proxmox.
+![Installateur Debian](images/02-installateur.png)
+
+*Figure 2 : Démarrage de l'installation de Debian 13.*
+
+### 4.2. Configuration de la langue
+
+Pendant l'installation, j'ai configuré les paramètres
+de langue et du clavier.
+
+![Configuration de la langue](images/03-langue.png)
+
+*Figure 3 : Configuration des paramètres linguistiques.*
+
+### 4.3. Partitionnement du disque
+
+J'ai configuré le disque virtuel de 20 Go pour
+préparer l'espace nécessaire à l'installation
+du système Debian.
+
+![Partitionnement du disque](images/04-partitionnement.png)
+
+*Figure 4 : Partitionnement du disque virtuel.*
+
+### 4.4. Fin de l'installation
+
+Après l'installation, j'ai démarré Debian et vérifié
+que ma machine virtuelle était bien en fonctionnement
+dans Proxmox.
 
 ![Résumé de la VM](images/05-resume.png)
 
-## 5. Configuration de l'adresse IP statique
+*Figure 5 : Résumé de la machine virtuelle dans Proxmox.*
 
-Au départ, ma machine virtuelle utilisait une adresse
-attribuée automatiquement par DHCP :
+## 5. Première connexion SSH
 
-`10.7.237.149/23`
+Après l'installation de Debian, j'ai utilisé
+Windows PowerShell pour accéder à ma machine
+virtuelle à distance.
 
-Cette adresse ne correspondait pas à celle indiquée
+À cette étape, l'adresse IP était attribuée
+automatiquement par DHCP.
+
+```powershell
+ssh sihamighmouracene@10.7.237.149
+```
+
+La connexion SSH a réussi et j'ai pu accéder
+au terminal Debian depuis mon ordinateur.
+
+![Première connexion SSH](images/06-connexion-ssh.png)
+
+*Figure 6 : Première connexion SSH avec l'ancienne adresse DHCP.*
+
+> Cette capture présente la configuration initiale.
+> L'adresse IP a ensuite été corrigée.
+
+## 6. Configuration réseau initiale
+
+J'ai utilisé les commandes suivantes pour vérifier
+les interfaces réseau et la passerelle :
+
+```bash
+ip a
+ip route
+```
+
+La machine virtuelle utilisait initialement
+les paramètres suivants :
+
+| Paramètre | Configuration initiale |
+|---|---|
+| Interface | ens18 |
+| Adresse IP | 10.7.237.149/23 |
+| Passerelle | 10.7.237.1 |
+| Attribution | DHCP |
+
+![Configuration DHCP initiale](images/07-dhcp.png)
+
+*Figure 7 : Ancienne configuration réseau attribuée par DHCP.*
+
+Cette configuration permettait la connexion au réseau,
+mais l'adresse IP ne correspondait pas à celle indiquée
+dans le tableau de participation du professeur.
+
+Il était donc nécessaire de configurer une adresse
+IP statique.
+
+## 7. Configuration de l'accès SSH
+
+Pour préparer l'accès du professeur, j'ai également
+créé un compte utilisateur ubuntu.
+
+```bash
+sudo useradd -m -s /bin/bash ubuntu
+```
+
+J'ai créé le dossier SSH avec les permissions
+nécessaires.
+
+```bash
+sudo install -d -m 700 -o ubuntu -g ubuntu /home/ubuntu/.ssh
+```
+
+J'ai ensuite copié le fichier des clés autorisées.
+
+```bash
+sudo install -m 600 -o ubuntu -g ubuntu ~/.ssh/authorized_keys /home/ubuntu/.ssh/authorized_keys
+```
+
+![Configuration de la clé SSH](images/08-cle-ssh.png)
+
+*Figure 8 : Configuration initiale de la clé publique et des permissions SSH.*
+
+Le tableau du professeur indique cependant une
+connexion avec le compte sihamighmouracene.
+
+J'ai donc également vérifié la présence d'une clé
+publique et les permissions SSH directement dans
+mon compte personnel lors des vérifications finales.
+
+## 8. Premiers tests de connectivité
+
+Avant la correction de l'adresse IP, j'ai effectué
+des tests pour vérifier le fonctionnement du réseau.
+
+```bash
+ping -c 4 google.com
+```
+
+J'ai également vérifié le service SSH.
+
+```bash
+sudo systemctl is-active ssh
+sudo systemctl is-enabled ssh
+sudo ss -tlnp | grep :22
+```
+
+![Premiers tests réseau](images/09-tests.png)
+
+*Figure 9 : Tests réalisés avant la correction de l'adresse IP.*
+
+## 9. Correction de l'adresse IP
+
+### 9.1. Identification du problème
+
+Le professeur a signalé que l'adresse IP de ma
+machine virtuelle était incorrecte.
+
+Ma machine utilisait une adresse dynamique
+attribuée par DHCP au lieu de l'adresse statique
+indiquée dans le tableau de participation.
+
+| Paramètre | Ancienne configuration | Nouvelle configuration |
+|---|---|---|
+| Adresse IP | 10.7.237.149/23 | 10.7.236.219/23 |
+| Attribution | DHCP | Statique |
+| Interface | ens18 | ens18 |
+| Passerelle | 10.7.237.1 | 10.7.237.1 |
+
+### 9.2. Vérification de la nouvelle adresse
+
+Avant de modifier la configuration, j'ai effectué
+un test avec la nouvelle adresse IP.
+
+```bash
+ping -c 4 10.7.236.219
+```
+
+Aucune réponse n'a été reçue.
+
+Ce test ne garantit pas que l'adresse est libre,
+mais cette adresse correspond à celle indiquée
 dans le tableau du professeur.
 
-J'ai donc configuré l'adresse IP statique suivante :
+### 9.3. Sauvegarde de la configuration réseau
 
-`10.7.236.219/23`
-
-### 5.1. Sauvegarde de la configuration
-
-Avant de modifier le réseau, j'ai sauvegardé le fichier
-de configuration.
+Avant de modifier le fichier de configuration,
+j'ai créé une copie de sauvegarde.
 
 ```bash
 sudo cp /etc/network/interfaces /etc/network/interfaces.bak
 ```
 
-### 5.2. Modification du fichier réseau
+Cette sauvegarde permet de conserver la configuration
+initiale en cas de problème.
+
+### 9.4. Configuration de l'adresse IP statique
+
+J'ai ouvert le fichier de configuration réseau :
 
 ```bash
 sudo nano /etc/network/interfaces
 ```
 
-J'ai remplacé la configuration DHCP par la configuration
-statique suivante :
+J'ai remplacé la configuration DHCP :
+
+```text
+allow-hotplug ens18
+iface ens18 inet dhcp
+```
+
+Par la configuration statique suivante :
 
 ```text
 auto ens18
@@ -107,7 +280,7 @@ iface ens18 inet static
     dns-nameservers 8.8.8.8
 ```
 
-J'ai vérifié le contenu du fichier avec :
+J'ai enregistré le fichier et vérifié son contenu :
 
 ```bash
 cat /etc/network/interfaces
@@ -115,17 +288,29 @@ cat /etc/network/interfaces
 
 ![Configuration IP statique](images/10-ip-statique.png)
 
-### 5.3. Test de la nouvelle adresse
+*Figure 10 : Configuration de la nouvelle adresse IP statique.*
 
-Avant de redémarrer la machine virtuelle, j'ai ajouté
-temporairement la nouvelle adresse IP pour vérifier
-la connexion SSH.
+### 9.5. Test temporaire de la nouvelle adresse
+
+Pour éviter de perdre ma connexion SSH pendant
+la modification du réseau, j'ai ajouté temporairement
+la nouvelle adresse IP.
 
 ```bash
 sudo ip addr add 10.7.236.219/23 dev ens18
 ```
 
-J'ai ensuite testé la connexion depuis PowerShell.
+J'ai vérifié les adresses présentes sur l'interface :
+
+```bash
+ip -br a
+```
+
+Les deux adresses IP étaient temporairement
+présentes sur l'interface ens18.
+
+J'ai ouvert un deuxième terminal PowerShell
+pour tester la nouvelle adresse.
 
 ```powershell
 ssh sihamighmouracene@10.7.236.219
@@ -133,81 +318,139 @@ ssh sihamighmouracene@10.7.236.219
 
 La connexion a réussi.
 
-### 5.4. Application définitive
+J'ai également testé la connectivité avec
+la nouvelle adresse IP.
 
-J'ai redémarré la machine virtuelle :
+```bash
+ping -I 10.7.236.219 -c 4 google.com
+```
+
+Résultat : 4 paquets reçus et 0 % de perte.
+
+### 9.6. Application définitive de la configuration
+
+J'ai vérifié les nouveaux paramètres réseau :
+
+```bash
+sudo ifquery ens18
+```
+
+J'ai ensuite redémarré ma machine virtuelle.
 
 ```bash
 sudo reboot
 ```
 
-Après le redémarrage, j'ai vérifié les paramètres réseau :
+Après le redémarrage, je me suis reconnectée
+depuis PowerShell avec la nouvelle adresse IP.
+
+```powershell
+ssh sihamighmouracene@10.7.236.219
+```
+
+J'ai vérifié la configuration réseau.
 
 ```bash
 ip -br a
 ip route
 ```
 
-La machine virtuelle utilise maintenant uniquement
-l'adresse IPv4 statique 10.7.236.219/23 sur ens18.
+L'interface ens18 utilise maintenant uniquement
+l'adresse IPv4 statique 10.7.236.219/23.
 
-L'ancienne adresse DHCP a été supprimée.
+L'ancienne adresse DHCP n'est plus présente.
 
-## 6. Configuration du DNS
+## 10. Correction du DNS
 
-Après le changement d'adresse IP, la connexion Internet
-fonctionnait, mais la résolution des noms de domaine
-ne fonctionnait plus.
+### 10.1. Identification du problème
 
-J'ai vérifié la connexion Internet :
+Après le redémarrage, la connexion SSH fonctionnait,
+mais la résolution des noms de domaine ne
+fonctionnait plus.
+
+La commande suivante retournait une erreur :
+
+```bash
+ping -c 4 google.com
+```
+
+Message obtenu :
+
+```text
+Échec temporaire dans la résolution du nom
+```
+
+### 10.2. Diagnostic
+
+J'ai testé directement une adresse IP publique.
 
 ```bash
 ping -c 4 8.8.8.8
 ```
 
-J'ai obtenu une perte de paquets de 0 %.
+Résultat : 4 paquets reçus et 0 % de perte.
 
-J'ai ensuite vérifié le fichier DNS :
+Cela confirme que la connexion Internet fonctionnait
+et que le problème concernait la résolution DNS.
+
+J'ai vérifié le contenu du fichier :
 
 ```bash
 cat /etc/resolv.conf
 ```
 
-Aucun serveur DNS n'était configuré dans ce fichier.
+Le fichier ne contenait aucun serveur DNS.
 
-J'ai ajouté les serveurs DNS suivants :
+### 10.3. Correction du fichier DNS
+
+J'ai ouvert le fichier suivant :
 
 ```bash
 sudo nano /etc/resolv.conf
 ```
+
+J'ai ajouté les deux serveurs DNS :
 
 ```text
 nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
-Pour conserver cette configuration après redémarrage,
-j'ai également ajouté ces serveurs dans :
-
-```bash
-sudo nano /etc/resolv.conf.head
-```
-
-J'ai redémarré la machine virtuelle et vérifié
-que la résolution DNS fonctionnait correctement.
+J'ai ensuite effectué un nouveau test.
 
 ```bash
 ping -c 4 google.com
 ```
 
-Résultat : 4 paquets reçus et 0 % de perte.
+Le test a réussi avec 0 % de perte de paquets.
 
 ![Correction du DNS](images/11-dns.png)
 
-## 7. Connexion SSH
+*Figure 11 : Diagnostic et correction du problème DNS.*
 
-Pour administrer ma machine virtuelle à distance,
-j'utilise PowerShell avec la commande suivante :
+### 10.4. Configuration permanente du DNS
+
+Pour conserver les serveurs DNS après le redémarrage,
+j'ai modifié le fichier suivant :
+
+```bash
+sudo nano /etc/resolv.conf.head
+```
+
+J'ai ajouté :
+
+```text
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+```
+
+J'ai redémarré la machine virtuelle et vérifié
+que la résolution DNS fonctionnait toujours.
+
+## 11. Vérification finale du service SSH
+
+L'accès distant à ma machine virtuelle se fait
+maintenant avec la commande suivante :
 
 ```powershell
 ssh sihamighmouracene@10.7.236.219
@@ -225,39 +468,43 @@ Résultat :
 active
 ```
 
-## 8. Vérification de la clé publique SSH
+### 11.1. Vérification de la clé publique
 
 J'ai vérifié la présence d'une clé publique dans
-le fichier authorized_keys de mon compte utilisateur.
+le fichier authorized_keys de mon compte personnel.
 
 ```bash
 ssh-keygen -lf ~/.ssh/authorized_keys
 ```
 
-Le résultat confirme la présence d'une clé RSA de 2048 bits.
+Le résultat indique la présence d'une clé
+RSA de 2048 bits.
 
-J'ai également vérifié les permissions :
+### 11.2. Vérification des permissions SSH
 
 ```bash
 ls -ld ~/.ssh
 ls -l ~/.ssh/authorized_keys
 ```
 
-| Élément | Permissions |
+Les permissions obtenues sont les suivantes :
+
+| Élément | Résultat |
 |---|---|
 | Dossier .ssh | 700 |
 | Fichier authorized_keys | 600 |
 | Propriétaire | sihamighmouracene |
 | Type de clé | RSA 2048 bits |
 
-La clé est présente et les permissions sont correctes.
-La correspondance de cette clé avec celle du professeur
-reste à confirmer.
+Les permissions sont correctes et une clé publique
+est présente dans mon compte personnel.
 
-## 9. Vérifications finales
+La correspondance exacte de cette clé avec celle
+du professeur reste à confirmer.
 
-Les vérifications suivantes ont été réalisées après
-le redémarrage de la machine virtuelle.
+## 12. Validation finale après redémarrage
+
+J'ai effectué les vérifications finales suivantes :
 
 ```bash
 ip -br a
@@ -271,41 +518,64 @@ ls -l ~/.ssh/authorized_keys
 
 ![Vérifications finales](images/12-verification-finale.png)
 
+*Figure 12 : Validation finale de l'adresse IP statique, du réseau, du DNS et du service SSH.*
+
+### Résultats obtenus
+
 | Vérification | Résultat |
 |---|---|
-| Machine virtuelle Debian 13 | ✅ Fonctionnelle |
-| Adresse IP 10.7.236.219/23 | ✅ Correcte |
-| Configuration IP statique | ✅ Validée |
+| Installation de Debian 13 | ✅ Réussie |
+| Machine virtuelle sur server239 | ✅ Fonctionnelle |
+| Adresse IP statique 10.7.236.219/23 | ✅ Correcte |
 | Ancienne adresse DHCP | ✅ Supprimée |
+| Masque réseau /23 | ✅ Correct |
 | Passerelle 10.7.237.1 | ✅ Correcte |
 | Résolution DNS | ✅ Fonctionnelle |
 | Connexion Internet | ✅ 0 % de perte |
-| Connexion SSH | ✅ Réussie |
+| Connexion SSH depuis PowerShell | ✅ Réussie |
 | Service SSH | ✅ Actif |
 | Clé publique RSA | ✅ Présente |
-| Permissions SSH | ✅ Correctes |
+| Permissions du dossier SSH | ✅ Correctes |
+| Permissions du fichier authorized_keys | ✅ Correctes |
+| Configuration conservée après redémarrage | ✅ Validée |
+| Identification de la clé du professeur | À confirmer |
 
-## 10. Difficultés rencontrées et solutions
+## 13. Difficultés rencontrées et solutions
 
-| Difficulté | Solution |
+| Difficulté rencontrée | Solution apportée |
 |---|---|
-| Mauvaise adresse IP | Configuration de l'adresse statique 10.7.236.219/23 |
-| Adresse attribuée par DHCP | Modification du fichier /etc/network/interfaces |
-| Difficulté à utiliser la console Proxmox | Connexion SSH depuis PowerShell |
-| Problème de résolution DNS | Configuration des serveurs DNS |
-| Perte du DNS après changement d'IP | Configuration du fichier /etc/resolv.conf.head |
+| Mauvaise adresse IP | Configuration de l'adresse 10.7.236.219/23 |
+| Adresse attribuée par DHCP | Configuration d'une adresse statique |
+| Mot de passe sudo refusé | Vérification de la saisie du mot de passe |
+| Difficulté à écrire dans la console Proxmox | Utilisation de Windows PowerShell |
+| Risque de perdre la connexion SSH | Test temporaire de la nouvelle adresse IP |
+| Problème de résolution DNS | Ajout des serveurs DNS |
+| Conservation du DNS après redémarrage | Configuration du fichier /etc/resolv.conf.head |
+| Vérification des accès SSH | Contrôle des clés publiques et des permissions |
 
-## 11. Conclusion
+## 14. Conclusion
 
-Ce laboratoire m'a permis d'apprendre à créer et à
-configurer une machine virtuelle Debian 13 sur Proxmox VE.
+Ce laboratoire m'a permis d'apprendre à créer,
+installer et administrer une machine virtuelle
+Debian 13 sur Proxmox VE.
 
-J'ai corrigé la configuration réseau en utilisant
-l'adresse IP statique 10.7.236.219/23.
+J'ai appris à configurer une adresse IP statique,
+à vérifier la connectivité réseau et à résoudre
+un problème de configuration DNS.
 
-J'ai également résolu le problème DNS et vérifié
-la connexion Internet, le service SSH et les permissions
-du fichier authorized_keys.
+J'ai également utilisé le protocole SSH pour
+administrer ma machine virtuelle à distance
+depuis Windows PowerShell.
 
-Après redémarrage, ma machine virtuelle conserve
-son adresse IP statique et reste accessible à distance.
+Après la remarque du professeur, j'ai corrigé
+mon adresse IP en utilisant l'adresse statique
+10.7.236.219/23.
+
+Les vérifications finales après redémarrage
+confirment que la configuration réseau est
+fonctionnelle, que le DNS fonctionne et que
+ma machine virtuelle reste accessible par SSH.
+
+Ce laboratoire m'a permis d'améliorer mes
+compétences en administration Linux,
+en virtualisation et en dépannage réseau.
