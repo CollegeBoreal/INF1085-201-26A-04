@@ -49,17 +49,13 @@ Le tableau des permissions indique que mon compte a le rôle `PVEAdmin` sur `/vm
 
 ![Figure 8 — Console ouverte avec mon compte personnel Proxmox](images/08-console.png)
 
-## 4. Adresse IP et test SSH
+## 4. Adresse IP et test SSH initiaux
 
-Lors du test initial, la VM avait obtenu l’adresse `10.7.236.160/23` par DHCP. J’ai ensuite utilisé `nmcli` pour configurer l’adresse statique **`10.7.236.214/23`** sur l’interface `ens18`, avec la passerelle `10.7.237.1`.
+La VM a obtenu son adresse initiale `10.7.236.160/23` par DHCP sur `ens18`. Les captures suivantes montrent la vérification du service SSH et le test depuis Windows à cette adresse.
 
-La commande `ip -4 -br addr show ens18` a confirmé que l’interface était active avec l’adresse `10.7.236.214/23`. La commande `systemctl is-active ssh` a retourné `active`.
+![Figure 9 — Adresse initiale et service SSH actif](images/09-ip-ssh.png)
 
-![Figure 9 — Adresse IP de la VM et service SSH actif](images/09-ip-ssh.png)
-
-Depuis Windows PowerShell, j’ai exécuté `ssh noureddine@10.7.236.214`. Après l’authentification, l’invite `noureddine@debian:~$` a confirmé que la connexion à la VM avait réussi.
-
-![Figure 10 — Connexion SSH réussie depuis Windows](images/10-ssh-windows.png)
+![Figure 10 — Test SSH initial depuis Windows](images/10-ssh-windows.png)
 
 ## 5. Clé publique du professeur
 
@@ -68,6 +64,18 @@ J’ai ajouté la clé publique du professeur dans `~/.ssh/authorized_keys`. J�
 La commande `ssh-keygen -lf ~/.ssh/authorized_keys` a affiché l’empreinte d’une seule clé RSA, avec le commentaire `b300098957@ramena`.
 
 ![Figure 11 — Permissions et empreinte de la clé publique du professeur](images/11-cle-prof.png)
+
+## 6. Adresse IP statique et nouveau test SSH
+
+J’ai utilisé NetworkManager (`nmcli`) pour configurer l’adresse statique **`10.7.236.214/23`** sur l’interface `ens18`, avec la passerelle `10.7.237.1`.
+
+La commande `ip -4 -br addr show ens18` a confirmé la nouvelle adresse. La commande `systemctl is-active ssh` a retourné `active`.
+
+![Figure 12 — Adresse IP statique et service SSH actif](images/12-ip-statique.png)
+
+Depuis Windows PowerShell, j’ai exécuté `ssh noureddine@10.7.236.214`. Après l’authentification, l’invite `noureddine@debian:~$` a confirmé que la connexion avait réussi.
+
+![Figure 13 — Connexion SSH à la nouvelle adresse](images/13-ssh-nouvelle-ip.png)
 
 ## Bilan
 
