@@ -1,6 +1,3 @@
-Amine Belhenniche
-<div align="center">
-
 # 🔐 Sécurisation des accès administrateur à Proxmox VE
 
 ### Comptes individuels · Permissions ACL · Authentification SSH par clé publique
@@ -8,230 +5,323 @@ Amine Belhenniche
 ![Proxmox VE](https://img.shields.io/badge/Proxmox_VE-9.2.2-E57000?style=for-the-badge&logo=proxmox&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-PAM-263238?style=for-the-badge&logo=linux&logoColor=white)
 ![SSH](https://img.shields.io/badge/SSH-ED25519-198754?style=for-the-badge)
-![Statut](https://img.shields.io/badge/Atelier-Valid%C3%A9-2ea44f?style=for-the-badge)
 
-**Nassim Idir** · **300151504**  
-**Serveur :** `server238` · **18 novembre 2026**
-
-</div>
+**Étudiant : Amine Belhenniche**  
+**Numéro étudiant : 300151588**  
+**Serveur : server238**  
+**Machine virtuelle : Kali-amine — VM 105**  
+**Date : 18 novembre 2026**
 
 ---
 
-> [!IMPORTANT]
-> **Objectif :** utiliser un compte administrateur personnel pour la gestion courante de Proxmox et réserver `root@pam` aux opérations exceptionnelles. Ce dépôt documente les **vérifications effectuées**, illustrées par des captures d'écran réelles.
+## 🎯 Objectif
+
+L'objectif de cet atelier est de sécuriser les accès administrateur à Proxmox VE en utilisant un compte personnel plutôt que le compte partagé `root@pam`.
+
+Ce travail présente la vérification du compte Linux, la gestion des permissions ACL, l'accès à la machine virtuelle Kali Linux et la procédure de configuration de l'authentification SSH par clé publique.
 
 ## 📚 Sommaire
 
-1. [Présentation de l'environnement](#-présentation-de-lenvironnement)
-2. [Vérification du compte Linux](#-vérification-du-compte-linux)
-3. [Enregistrement dans Proxmox](#-enregistrement-dans-proxmox)
-4. [Contrôle des permissions ACL](#-contrôle-des-permissions-acl)
-5. [Connexion à l'interface Web](#-connexion-à-linterface-web)
-6. [Connexion Linux et SSH](#-connexion-linux-et-ssh)
-7. [Configuration de la clé SSH](#-configuration-de-la-clé-ssh)
-8. [Validation finale](#-validation-finale)
-9. [Recommandations et limites](#-recommandations-et-limites)
+1. Présentation de l'environnement
+2. Vérification de l'accès au nœud
+3. Vérification du compte Linux
+4. Enregistrement dans Proxmox
+5. Contrôle des permissions ACL
+6. Connexion à l'interface Web
+7. Vérification de la machine virtuelle
+8. Connexion Linux et SSH
+9. Configuration de la clé SSH
+10. Validation finale
+11. Recommandations et conclusion
 
-## 🖥️ Présentation de l'environnement
+## 🖥️ 1. Présentation de l'environnement
 
-| Élément | Configuration constatée |
+| Élément | Configuration |
 |:--|:--|
-| Hyperviseur | Proxmox Virtual Environment **9.2.2** |
-| Nœud | `server238` |
-| Adresse du serveur | `10.7.236.235` (réseau du laboratoire) |
-| Compte personnel Linux | `B300151504` |
-| Compte Proxmox | `B300151504@pam` |
-| Rôle accordé | `Administrator` sur `/` |
-| Ordinateur client | Windows / PowerShell |
-| Authentification SSH | Clé publique **ED25519** |
+| Hyperviseur | Proxmox VE 9.2.2 |
+| Nœud | server238 |
+| Adresse IP | 10.7.236.235 |
+| Compte Linux | b300151588 |
+| Compte Proxmox | b300151588@pam |
+| Rôle | Administrator |
+| Machine virtuelle | Kali-amine |
+| ID de la VM | 105 |
+| Système d'exploitation de la VM | Kali Linux |
+| Mémoire RAM | 2048 Mo |
+| Disque virtuel | 32 Go |
+| Authentification | Linux PAM |
+| Clé SSH prévue | ED25519 |
 
-**Pourquoi changer de méthode ?** Un compte `root@pam` partagé empêche d'attribuer clairement les opérations à chaque administrateur. Le compte individuel améliore la traçabilité et limite le partage d'identifiants.
+L'utilisation d'un compte individuel permet d'améliorer la sécurité, la gestion des permissions et la traçabilité des opérations réalisées sur le serveur.
 
-## 🛡️ Vérification de l'accès au nœud
+## 🛡️ 2. Vérification de l'accès au nœud
 
-Une session a d'abord été ouverte dans le **Shell du nœud** (et non dans la console de la VM Debian).
+Dans le Shell du serveur Proxmox, la commande suivante permet de vérifier l'identité de l'utilisateur connecté :
 
 ```bash
 whoami
-# root
 ```
 
-<img width="1327" height="558" alt="image" src="https://github.com/user-attachments/assets/8acbeff9-bdc2-437c-8cae-b4f418266a4a" />
-
-
-*Figure 1 — Accès au Shell du nœud `server238` avec `root` pour les vérifications initiales.*
-
-## 👤 Vérification du compte Linux
-
-Le compte était **déjà présent** au moment de l'atelier : inutile de le recréer.
+Pour vérifier le nom du serveur :
 
 ```bash
-adduser B300151504   # Commande de création initiale, non relancée
-id B300151504
+hostname
 ```
 
-Résultat observé : `uid=1000(B300151504)`, groupe principal `B300151504`.
+Le serveur utilisé dans cet atelier est `server238`.
 
-<img width="963" height="377" alt="image" src="https://github.com/user-attachments/assets/1d68a9eb-4809-4130-9168-10f738a037aa" />
+*Capture à insérer : accès au Shell du serveur Proxmox.*
 
+## 👤 3. Vérification du compte Linux
 
-*Figure 2 — `adduser` indique que le compte existe déjà ; `id` confirme sa présence.*
-
-## 🧩 Enregistrement dans Proxmox
+La commande suivante permet de vérifier l'existence de mon compte Linux :
 
 ```bash
-# Ajout initial d'un compte existant (à n'exécuter que s'il manque)
-pveum user add B300151504@pam
+id b300151588
+```
 
-# Vérification effectivement réalisée
+Si le compte n'existe pas, un administrateur peut le créer avec :
+
+```bash
+adduser b300151588
+```
+
+Le compte personnel permet de distinguer mes opérations de celles des autres administrateurs.
+
+*Capture à insérer : résultat réel de la commande id.*
+
+## 🧩 4. Enregistrement dans Proxmox
+
+Pour enregistrer le compte Linux dans Proxmox, si celui-ci n'existe pas déjà :
+
+```bash
+pveum user add b300151588@pam
+```
+
+Pour afficher les utilisateurs :
+
+```bash
 pveum user list
 ```
 
-Dans la liste, `B300151504@pam` apparaît avec `enable = 1` et le domaine d'authentification `pam`.
+La liste des utilisateurs montre que mon compte `b300151588@pam` est présent et activé.
 
-<img width="1322" height="551" alt="image" src="https://github.com/user-attachments/assets/930dcb5f-119a-4456-b5e0-f3ab0d9f6ce6" />
+| Champ | Valeur |
+|:--|:--|
+| Utilisateur | b300151588@pam |
+| Enable | 1 |
+| Expire | 0 |
+| Realm | pam |
 
-*Figure 3 — Compte personnel Proxmox existant et activé.*
+*Figure 1 — Vérification du compte personnel dans Proxmox.*
 
-## 🔑 Contrôle des permissions ACL
+## 🔑 5. Contrôle des permissions ACL
 
-La permission `Administrator` existait déjà sur la racine `/` et se propageait aux ressources enfants.
+Pour attribuer les droits d'administrateur au compte personnel, si nécessaire :
 
 ```bash
-# Commande de configuration à utiliser seulement si nécessaire
-pveum aclmod / -user B300151504@pam -role Administrator
+pveum aclmod / -user b300151588@pam -role Administrator
+```
 
-# Vérification effectivement réalisée
+Pour vérifier les permissions existantes :
+
+```bash
 pveum acl list
 ```
 
+Les permissions visibles dans la liste ACL sont les suivantes :
+
 | Champ | Résultat |
 |:--|:--|
-| `path` | `/` |
-| `roleid` | `Administrator` |
-| `type` | `user` |
-| `ugid` | `B300151504@pam` |
-| `propagate` | `1` |
-<img width="1527" height="597" alt="image" src="https://github.com/user-attachments/assets/8e43048c-ad2e-433b-b82d-2ee52eb950a1" />
+| Path | / |
+| Roleid | Administrator |
+| Type | user |
+| Ugid | b300151588@pam |
+| Propagate | 1 |
 
+Le compte dispose du rôle Administrator sur la racine de Proxmox, avec propagation des permissions aux ressources enfants.
 
-*Figure 4 — Les ACL confirment les droits d'administrateur de `B300151504@pam`.*
+*Figure 2 — Vérification des permissions ACL du compte b300151588@pam.*
 
-> [!NOTE]
-> Le rôle **Administrator** accorde de larges privilèges. Il est conforme à l'objectif de cet atelier mais, en production, il faut appliquer le **principe du moindre privilège** quand un rôle plus restreint suffit.
+**Remarque :** dans un environnement professionnel, il est recommandé d'appliquer le principe du moindre privilège.
 
-## 🌐 Connexion à l'interface Web
+## 🌐 6. Connexion à l'interface Web
 
-Adresse utilisée dans le laboratoire : `https://10.7.236.235:8006`
+Pour accéder à l'interface Web de Proxmox, utiliser l'adresse suivante :
 
-- **Identifiant :** `B300151504`
-- **Realm :** `Linux PAM standard authentication`
-- **Mot de passe :** celui du compte Linux, non publié
+https://10.7.236.235:8006
 
-Une fois connecté, l'interface affiche **`B300151504@pam`** en haut à droite.
+Informations de connexion :
 
-<img width="1907" height="768" alt="image" src="https://github.com/user-attachments/assets/f43aaf48-45d5-435c-8954-be2c93f9b131" />
+- **Utilisateur :** b300151588
+- **Realm :** Linux PAM standard authentication
+- **Mot de passe :** mot de passe personnel Linux
+- **Serveur :** server238
 
-*Figure 5 — Interface Web Proxmox ouverte avec le compte individuel, sans `root@pam`.*
+Après la connexion, sélectionner la machine virtuelle `105 (Kali-amine)`.
 
-## 💻 Connexion Linux et SSH
+*Capture à insérer : interface Proxmox ouverte avec mon compte personnel et ma VM sélectionnée.*
 
-### Session Linux locale
+## 🖥️ 7. Vérification de la machine virtuelle Kali-amine
 
-La console du nœud accepte le compte `B300151504`.
-<img width="1342" height="562" alt="image" src="https://github.com/user-attachments/assets/79a9d48b-c612-4f1e-9efc-b36574984fb3" />
-
-
-*Figure 6 — Connexion locale au nœud : `B300151504@server238:~$`.*
-
-### Première connexion SSH avec mot de passe
+Pour afficher les machines virtuelles présentes sur le serveur :
 
 ```bash
-ssh B300151504@10.7.236.235
+qm list
 ```
 
-Le test initial a été réalisé depuis une session Linux du serveur vers son adresse IP et s'est terminé avec succès.
+Les informations visibles pour ma machine virtuelle sont :
 
-<img width="1332" height="567" alt="image" src="https://github.com/user-attachments/assets/05ca80ba-d4b9-41b0-a9d3-76123581ab2d" />
+| VMID | Nom | Statut | RAM | Disque |
+|:--|:--|:--|:--|:--|
+| 105 | Kali-amine | running | 2048 Mo | 32 Go |
 
-*Figure 7 — Authentification SSH avec mot de passe réussie.*
+Pour afficher sa configuration :
 
-## 🔐 Configuration de la clé SSH
+```bash
+qm config 105
+```
 
-### 1. Vérifier l'existence d'une clé publique sur Windows
+Pour vérifier son état :
 
-Dans **PowerShell** :
+```bash
+qm status 105
+```
+
+Pour démarrer la machine virtuelle si elle est arrêtée :
+
+```bash
+qm start 105
+```
+
+La capture de la commande `qm list` confirme que la machine virtuelle Kali-amine est présente et en cours d'exécution.
+
+*Figure 3 — Liste des machines virtuelles avec la VM 105 Kali-amine.*
+
+## 💻 8. Connexion Linux et SSH
+
+### Connexion SSH avec mot de passe
+
+Depuis PowerShell sur Windows :
+
+```powershell
+ssh b300151588@10.7.236.235
+```
+
+Cette commande permet de se connecter à distance au serveur Proxmox avec mon compte personnel.
+
+Pour vérifier l'identité et le serveur après la connexion :
+
+```bash
+whoami
+hostname
+```
+
+*Capture à insérer après validation de la connexion SSH.*
+
+## 🔐 9. Configuration de la clé SSH
+
+### Étape 1 — Vérifier l'existence d'une clé SSH
+
+Dans PowerShell :
 
 ```powershell
 Get-ChildItem "$HOME\.ssh\*.pub"
 ```
 
-Le fichier `id_ed25519.pub` existait déjà ; **aucune nouvelle paire de clés n'a été générée**.
-<img width="1468" height="587" alt="image" src="https://github.com/user-attachments/assets/61d5917e-4ec7-4c96-85f2-3a2dae5ff61e" />
+Cette commande permet de vérifier si une clé publique existe déjà.
 
-
-*Figure 8 — Clé publique existante dans le répertoire `.ssh` de Windows.*
-
-### 2. Installer la clé publique sur le compte Linux
-
-Dans **PowerShell** :
+### Étape 2 — Générer une clé ED25519 si nécessaire
 
 ```powershell
-Get-Content "$HOME\.ssh\id_ed25519.pub" | ssh B300151504@10.7.236.235 "umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys"
+ssh-keygen -t ed25519
 ```
 
-Cette commande transfère **uniquement la clé publique** et l'ajoute au fichier `~/.ssh/authorized_keys` du compte distant sans effacer les clés déjà présentes.
-<img width="1475" height="642" alt="image" src="https://github.com/user-attachments/assets/db7571ec-221b-4c3c-8301-7993f170310e" />
+Deux fichiers sont normalement générés :
 
+- `id_ed25519` : clé privée.
+- `id_ed25519.pub` : clé publique.
 
-*Figure 9 — Transfert de la clé publique ; la commande se termine sans erreur visible.*
+La clé privée doit rester confidentielle.
 
-### 3. Vérifier l'authentification par clé uniquement
+### Étape 3 — Transférer la clé publique
 
-Dans **PowerShell** :
+Dans PowerShell :
 
 ```powershell
-ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no B300151504@10.7.236.235
+Get-Content "$HOME\.ssh\id_ed25519.pub" | ssh b300151588@10.7.236.235 "umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys"
 ```
 
-**Résultat obtenu :** ouverture de session et affichage de `B300151504@server238:~$`. Comme l'authentification par mot de passe était désactivée pour ce test, la session démontre que **la clé SSH fonctionne**.
-<img width="1477" height="752" alt="image" src="https://github.com/user-attachments/assets/9a2c3fd8-dc02-4e45-8e92-58dcffa36ba2" />
+Cette commande ajoute la clé publique au fichier `authorized_keys` du compte Linux sans supprimer les clés déjà présentes.
 
-*Figure 10 — Authentification SSH par clé publique réussie depuis Windows.*
+### Étape 4 — Vérifier les permissions SSH
 
-## ✅ Validation finale
+Sur le serveur, avec mon compte personnel :
 
-| Contrôle | État | Preuve |
-|:--|:--:|:--|
-| Accès au Shell du nœud | ✅ | Fig. 1 |
-| Compte Linux existant | ✅ | Fig. 2 |
-| Compte Proxmox activé | ✅ | Fig. 3 |
-| Rôle `Administrator` sur `/` | ✅ | Fig. 4 |
-| Connexion Web avec le compte personnel | ✅ | Fig. 5 |
-| Connexion à la console Linux | ✅ | Fig. 6 |
-| Connexion SSH avec mot de passe | ✅ | Fig. 7 |
-| Clé publique ED25519 présente | ✅ | Fig. 8 |
-| Installation de la clé publique | ✅ | Fig. 9 |
-| Authentification SSH par clé publique | ✅ | Fig. 10 |
+```bash
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
 
-## 🧠 Recommandations et limites
+### Étape 5 — Tester l'authentification par clé publique
 
-- Utiliser **un compte différent par administrateur**, avec des permissions adaptées à son rôle.
-- Conserver `root@pam` pour le dépannage et les urgences ; ne pas partager son mot de passe.
-- Protéger la **clé privée** Windows : ne jamais l'ajouter au dépôt GitHub. Seules des captures et des commandes non secrètes figurent ici.
-- Vérifier l'empreinte du serveur SSH avant de faire confiance à un nouveau serveur.
-- **Non testé dans cet atelier :** désactivation globale de l'authentification SSH par mot de passe, configuration MFA et contrôle des journaux d'audit. La réussite du test par clé ne signifie pas que tous les accès par mot de passe ont été désactivés.
-- Le serveur et l'IP sont ceux du **réseau de laboratoire** ; ils ne sont pas nécessairement accessibles hors du collège.
+Depuis PowerShell :
+
+```powershell
+ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no b300151588@10.7.236.235
+```
+
+Le résultat attendu est l'ouverture d'une session Linux avec le compte personnel sans authentification par mot de passe du serveur.
+
+```bash
+b300151588@server238:~$
+```
+
+*Capture à insérer après réussite du test SSH par clé publique.*
+
+## ✅ 10. Validation finale
+
+| Contrôle | État |
+|:--|:--:|
+| Serveur Proxmox accessible lors de la capture | ✅ |
+| Compte Proxmox présent | ✅ |
+| Compte Proxmox activé | ✅ |
+| Permissions Administrator | ✅ |
+| Machine virtuelle Kali-amine créée | ✅ |
+| VM 105 en cours d'exécution | ✅ |
+| Mémoire RAM de 2 Go | ✅ |
+| Disque virtuel de 32 Go | ✅ |
+| Vérification du compte Linux avec id | À confirmer |
+| Connexion Web avec mon compte | À confirmer |
+| Connexion SSH avec mot de passe | À confirmer |
+| Configuration de la clé ED25519 | À confirmer |
+| Connexion SSH par clé publique | À confirmer |
+
+## 🧠 11. Recommandations de sécurité
+
+- Utiliser un compte individuel pour chaque administrateur.
+- Réserver le compte `root@pam` aux opérations exceptionnelles.
+- Utiliser des mots de passe complexes.
+- Privilégier l'authentification SSH par clé publique.
+- Ne jamais partager ou publier la clé privée sur GitHub.
+- Vérifier régulièrement les permissions ACL.
+- Appliquer le principe du moindre privilège.
+- Maintenir le serveur Proxmox et les machines virtuelles à jour.
+- Vérifier l'empreinte du serveur lors de la première connexion SSH.
 
 ---
 
-<div align="center">
+## 🎯 Conclusion
 
-### 🎯 Conclusion
+Cet atelier m'a permis de comprendre la sécurisation des accès administrateur dans Proxmox VE, notamment la gestion des comptes individuels, les permissions ACL et le fonctionnement de l'authentification SSH par clé publique.
 
-**Objectif atteint :** le compte individuel `B300151504@pam` est actif, dispose des droits requis dans Proxmox et permet une connexion SSH par clé publique depuis Windows.
+Mon compte `b300151588@pam` est présent dans Proxmox et dispose du rôle Administrator. Ma machine virtuelle `Kali-amine`, identifiée par le numéro 105, est également présente et opérationnelle dans la capture fournie.
 
-*Atelier Proxmox VE — Nassim Idir — 300151504*
+La validation de la connexion SSH par clé publique permettra de compléter la sécurisation des accès.
 
-</div>
+---
 
+**Amine Belhenniche — 300151588**  
+**Collège Boréal — Technique des systèmes informatiques**  
+**INF1085 — Administration Linux**  
+**Proxmox VE 9.2.2 — server238**
