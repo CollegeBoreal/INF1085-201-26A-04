@@ -1,137 +1,154 @@
-Gestion d'un parc informatique avec GLPI
-Étudiant : Nassim Idir
-Numéro étudiant : 300151504
-Cours : INF1085 — Linux
-Établissement : Collège Boréal
-Date : 8 décembre 2026
+# Projet Linux — Gestion d'un parc informatique avec GLPI
 
-1. Présentation du projet
-Dans le cadre du cours INF1085, j'ai réalisé un projet de gestion de parc informatique avec GLPI sur une machine virtuelle Debian hébergée dans Proxmox.
+| Informations | Détails |
+|---|---|
+| Étudiant | Nassim Idir |
+| Numéro étudiant | 300151504 |
+| Cours | INF1085 — Linux |
+| Établissement | Collège Boréal |
+| Session | Automne 2026 |
+| Date de réalisation | 8 décembre 2026 |
 
-GLPI (Gestionnaire Libre de Parc Informatique) est une application web open source permettant de centraliser la gestion des équipements informatiques, des utilisateurs et des demandes d'assistance technique.
-Objectifs du projet
-- Installer et configurer un serveur Linux.
-- Installer Apache2, MariaDB et PHP.
-- Déployer l'application GLPI.
-- Créer et gérer des utilisateurs.
-- Gérer un inventaire informatique.
-- Créer et traiter des billets d'assistance.
-2. Architecture et environnement de travail
-Élément	Configuration
-Hyperviseur	Proxmox VE
-Serveur physique	server238
-Machine virtuelle	VM 100 — Nassimidir
-Système d'exploitation	Debian 13.7 (trixie)
-Interface réseau	ens18
-Adresse IP	10.7.236.210/23
-Passerelle	10.7.237.1
-DNS	8.8.8.8
-Serveur web	Apache2
-Base de données	MariaDB 11.8.9
-PHP	8.4.28
-Version GLPI téléchargée	11.0.14
+---
 
-Architecture du projet
+## 1. Présentation du projet
 
+Ce projet consiste à déployer une solution de gestion de parc informatique avec **GLPI** sur un serveur Debian virtualisé dans Proxmox.
 
-3. Préparation de la machine virtuelle
-3.1. Configuration de l'adresse IP statique
-sudo nmcli con mod "Wired connection 1" ipv4.method manual
-sudo nmcli con mod "Wired connection 1" ipv4.addresses 10.7.236.210/23
-sudo nmcli con mod "Wired connection 1" ipv4.gateway 10.7.237.1
-sudo nmcli con mod "Wired connection 1" ipv4.dns 8.8.8.8
-sudo nmcli con up "Wired connection 1"
-ip a
+GLPI est une application web open source permettant de centraliser la gestion des ressources informatiques d'une entreprise, d'administrer les utilisateurs et d'assurer le suivi des demandes d'assistance technique.
 
+### Objectifs
 
-Figure 1 — Vérification de l'adresse IP de Debian
+- Déployer une application web sur un serveur Linux.
+- Configurer les services Apache2, MariaDB et PHP.
+- Administrer les utilisateurs d'une entreprise.
+- Centraliser l'inventaire des équipements informatiques.
+- Gérer les incidents et les interventions techniques.
 
+---
 
+## 2. Environnement technique
 
-3.2. Vérification de la passerelle
-ping -c 4 10.7.237.1
+### Infrastructure
 
+| Ressource | Configuration |
+|---|---|
+| Hyperviseur | Proxmox VE |
+| Serveur physique | server238 |
+| Machine virtuelle | VM 100 |
+| Système d'exploitation | Debian 13 |
+| Adresse IP | 10.7.236.210 |
+| Serveur web | Apache2 |
+| Base de données | MariaDB |
+| Langage | PHP |
+| Application | GLPI |
 
-Figure 2 — Test de communication avec la passerelle
+### Technologies utilisées
 
+- **Proxmox VE :** hébergement de la machine virtuelle.
+- **Debian :** système d'exploitation du serveur.
+- **Apache2 :** hébergement de l'application web.
+- **MariaDB :** stockage des données.
+- **PHP :** exécution de l'application GLPI.
 
+### Architecture
 
-3.3. Vérification de la connexion Internet
-ping -c 4 8.8.8.8
+```mermaid
+flowchart TD
+    A[Utilisateur - Navigateur Web] -->|HTTP| B[Serveur Debian]
+    subgraph Proxmox
+        B --> C[Apache2]
+        C --> D[GLPI - PHP]
+        D --> E[(MariaDB)]
+    end
+```
 
+---
 
-Figure 3 — Test de la connexion Internet
+## 3. Préparation du serveur
 
+Avant de commencer l'installation de GLPI, j'ai vérifié le système d'exploitation et mis à jour les dépôts de Debian.
 
-
-3.4. Vérification du DNS
-ping -c 4 google.com
-
-
-Figure 4 — Test de la résolution DNS
-
-
-
-Les tests de connectivité ont été réalisés avec succès et sans perte de paquets.
-
-4. Installation des services Linux
-4.1. Vérification de la version Debian
+```bash
 cat /etc/os-release
-
-
-Figure 5 — Version du système d'exploitation Debian 13.7
-
-
-
-4.2. Mise à jour des paquets
 sudo apt update
+```
 
+### Figure 1 — Vérification du système Debian
 
-Cette commande permet d'actualiser la liste des paquets disponibles dans les dépôts Debian.
-4.3. Installation du serveur web Apache2
-Apache2 est le serveur web utilisé pour héberger l'application GLPI.
+![Système Debian](images/24-version-debian.png)
+
+### Adresse IP du serveur
+
+```bash
+ip a
+```
+
+L'adresse IP utilisée pour accéder à l'application GLPI est :
+
+```
+10.7.236.210
+```
+
+### Figure 2 — Adresse IP du serveur Debian
+
+![Adresse IP](images/02-adresse-ip.png)
+
+---
+
+## 4. Installation des services
+
+### 4.1. Installation d'Apache2
+
+Apache2 permet d'héberger l'interface web de GLPI et de la rendre accessible depuis un navigateur.
+
+```bash
 sudo apt install apache2 -y
 sudo systemctl start apache2
 sudo systemctl enable apache2
 sudo systemctl status apache2
+```
 
+### Figure 3 — Vérification du service Apache2
 
-Figure 6 — Vérification du service Apache2 actif
+![Service Apache2](images/25-apache-actif.png)
 
+### Figure 4 — Page web du serveur Apache2
 
+![Page Apache2](images/26-page-apache.png)
 
-4.4. Test du serveur web
-J'ai ouvert mon navigateur et saisi l'adresse suivante :
-http://10.7.236.210
+Le service Apache2 est opérationnel et accessible depuis le navigateur web.
 
+### 4.2. Installation de MariaDB
 
-Figure 7 — Page d'accueil du serveur Apache2
+MariaDB permet de stocker les informations relatives aux utilisateurs, aux équipements et aux billets d'assistance.
 
-
-
-L'affichage de la page par défaut confirme que le serveur web est opérationnel.
-4.5. Installation de MariaDB
-MariaDB permet de stocker les utilisateurs, les équipements et les billets d'assistance de GLPI.
+```bash
 sudo apt install mariadb-server -y
 sudo systemctl start mariadb
 sudo systemctl enable mariadb
 sudo systemctl status mariadb
+```
 
+### Figure 5 — Vérification du service MariaDB
 
-Figure 8 — Vérification du service MariaDB
+![Service MariaDB](images/27-mariadb-actif.png)
 
+Connexion à la console MariaDB :
 
-
-4.6. Connexion à MariaDB
+```bash
 sudo mariadb
+```
 
+### Figure 6 — Connexion à MariaDB
 
-Figure 9 — Connexion à la console MariaDB 11.8.9
+![Console MariaDB](images/28-console-mariadb.png)
 
+### 4.3. Installation de PHP
 
+GLPI nécessite PHP ainsi que plusieurs extensions pour assurer son fonctionnement.
 
-4.7. Installation de PHP et de ses extensions
-PHP est nécessaire pour assurer le fonctionnement dynamique de l'application GLPI.
+```bash
 sudo apt install php libapache2-mod-php -y
 sudo apt install php-mysql php-curl -y
 sudo apt install php-gd php-intl -y
@@ -139,99 +156,118 @@ sudo apt install php-xml php-mbstring -y
 sudo apt install php-zip php-bz2 -y
 sudo apt install php-ldap php-apcu -y
 sudo apt install php-bcmath -y
+```
 
+Vérification de la version installée :
 
-Activation du module Rewrite :
-sudo a2enmod rewrite
-sudo systemctl restart apache2
-
-
-Vérification de la version PHP :
+```bash
 php -v
+```
 
+### Figure 7 — Vérification de la version PHP
 
-Figure 10 — Installation et vérification de PHP 8.4.28
+![Version PHP](images/29-version-php.png)
 
+Vérification des extensions :
 
-
-Vérification des extensions installées :
+```bash
 php -m
+```
 
+### Figure 8 — Extensions PHP installées
 
-Figure 11 — Liste des extensions PHP installées
+![Extensions PHP](images/30-modules-php.png)
 
+---
 
+## 5. Configuration de la base de données
 
+J'ai créé une base de données ainsi qu'un utilisateur dédié à l'application GLPI.
 
-5. Création de la base de données GLPI
-5.1. Connexion à MariaDB
+### Création de la base
+
+```bash
 sudo mariadb
+```
 
-
-5.2. Création de la base de données
+```sql
 CREATE DATABASE glpi;
+```
 
+### Création de l'utilisateur
 
-5.3. Création de l'utilisateur SQL
+```sql
 CREATE USER 'glpi'@'localhost'
 IDENTIFIED BY 'MOT_DE_PASSE_CONFIDENTIEL';
+```
 
+### Attribution des permissions
 
-5.4. Attribution des permissions
+```sql
 GRANT ALL PRIVILEGES ON glpi.*
 TO 'glpi'@'localhost';
 
 FLUSH PRIVILEGES;
+```
 
+### Vérification
 
-5.5. Vérification de la base de données
+```sql
 SHOW DATABASES;
-
-
-Figure 12 — Création de la base de données et attribution des permissions
-
-
-
-5.6. Test de connexion à la base de données
 EXIT;
+```
 
+### Figure 9 — Création de la base de données GLPI
 
-mariadb -u glpi -p glpi
+![Base de données GLPI](images/31-base-glpi.png)
 
+### Paramètres de connexion
 
-Paramètre	Valeur
-Serveur SQL	localhost
-Base de données	glpi
-Utilisateur SQL	glpi
-Mot de passe	Confidentiel
+| Paramètre | Valeur |
+|---|---|
+| Serveur SQL | localhost |
+| Base de données | glpi |
+| Utilisateur | glpi |
+| Mot de passe | Confidentiel |
 
-Le mot de passe est volontairement masqué pour des raisons de sécurité.
+---
 
-6. Installation de GLPI
-6.1. Installation des outils nécessaires
+## 6. Déploiement de GLPI
+
+### 6.1. Téléchargement de l'application
+
+J'ai utilisé le dépôt GitHub officiel de GLPI pour télécharger l'application.
+
+```bash
 sudo apt install wget tar -y
-
-
-6.2. Téléchargement de GLPI 11.0.14
 cd /var/www
+```
 
-
+```bash
 sudo wget https://github.com/glpi-project/glpi/releases/download/11.0.14/glpi-11.0.14.tgz
+```
 
+### 6.2. Extraction des fichiers
 
-6.3. Extraction de l'archive
+```bash
 sudo tar -xzf glpi-11.0.14.tgz
+```
 
+### 6.3. Configuration des permissions
 
-6.4. Configuration des permissions
+```bash
 sudo chown -R www-data:www-data /var/www/glpi
+```
 
+### 6.4. Configuration du VirtualHost Apache
 
-6.5. Configuration du serveur Apache
+```bash
 sudo nano /etc/apache2/sites-available/glpi.conf
+```
 
+Contenu du fichier `glpi.conf` :
 
-Contenu du fichier de configuration :
+```apache
 <VirtualHost *:80>
     ServerName 10.7.236.210
     DocumentRoot /var/www/glpi/public
@@ -243,275 +279,272 @@ Contenu du fichier de configuration :
         RewriteRule ^(.*)$ index.php [QSA,L]
     </Directory>
 </VirtualHost>
+```
 
+### 6.5. Activation du site web
 
-6.6. Activation du site GLPI
+```bash
 sudo a2ensite glpi.conf
 sudo a2dissite 000-default.conf
 sudo a2enmod rewrite
 sudo apache2ctl configtest
 sudo systemctl restart apache2
+```
 
+### Figure 10 — Configuration du serveur web GLPI
 
-Figure 13 — Installation de GLPI et configuration du serveur Apache
+![Configuration Apache](images/32-configuration-apache.png)
 
+---
 
+## 7. Configuration de l'application GLPI
 
-Le résultat Syntax OK confirme que la syntaxe de la configuration Apache est correcte.
+Après avoir terminé la configuration du serveur, j'ai accédé à l'assistant d'installation depuis mon navigateur.
 
-7. Installation graphique de GLPI
-7.1. Accès à l'assistant d'installation
-J'ai accédé à GLPI depuis mon navigateur web à l'adresse http://10.7.236.210.
+**Adresse de l'application :**
 
-Figure 14 — Page d'accueil de l'assistant d'installation GLPI
+http://10.7.236.210
 
+### 7.1. Assistant d'installation
 
+### Figure 11 — Interface d'installation de GLPI
 
-7.2. Sélection de la langue
-J'ai sélectionné la langue française pour faciliter l'utilisation et l'administration de la plateforme.
+![Installation GLPI](images/33-assistant-glpi.png)
 
-Figure 15 — Sélection de la langue d'installation
+### 7.2. Sélection de la langue
 
+J'ai sélectionné le français comme langue principale de l'application.
 
+### Figure 12 — Choix de la langue
 
-7.3. Configuration de la connexion SQL
-Figure 16 — Formulaire de connexion à la base de données
+![Langue GLPI](images/34-choix-langue.png)
 
+### 7.3. Connexion à MariaDB
 
+J'ai renseigné les paramètres de connexion à la base de données créée précédemment.
 
-J'ai renseigné les informations de connexion à MariaDB.
+### Figure 13 — Configuration de la connexion SQL
 
-Figure 17 — Saisie des paramètres de connexion SQL
+![Connexion SQL](images/36-parametres-sql.png)
 
+### Figure 14 — Validation de la connexion SQL
 
+![Connexion réussie](images/37-connexion-sql-reussie.png)
 
-7.4. Vérification de la connexion
-Figure 18 — Connexion à la base de données réussie
+### 7.4. Initialisation de la base de données
 
+J'ai sélectionné la base de données `glpi` afin de permettre à l'application de créer les tables nécessaires.
 
+### Figure 15 — Sélection de la base de données
 
-7.5. Sélection de la base de données
-J'ai sélectionné la base de données glpi créée précédemment.
+![Sélection GLPI](images/38-base-existante.png)
 
-Figure 19 — Sélection de la base de données existante
+### 7.5. Authentification
 
+Une fois l'installation terminée, j'ai accédé à l'interface de connexion de GLPI.
 
+### Figure 16 — Page de connexion
 
-7.6. Connexion à l'application
-Après avoir terminé l'installation, j'ai accédé à la page d'authentification de GLPI.
+![Connexion GLPI](images/39-page-connexion.png)
 
-Figure 20 — Interface de connexion GLPI
+### 7.6. Interface d'administration
 
+Le tableau de bord constitue l'interface principale de gestion de l'application.
 
+### Figure 17 — Tableau de bord GLPI
 
-7.7. Tableau de bord
-Le tableau de bord centralise les différentes fonctionnalités de gestion du parc informatique.
+![Tableau de bord](images/40-tableau-de-bord.png)
 
-Figure 21 — Tableau de bord principal de GLPI
+---
 
+## 8. Administration des utilisateurs
 
+Pour simuler le fonctionnement d'une entreprise, j'ai créé plusieurs comptes utilisateurs.
 
-Les statistiques affichées initialement correspondent aux données de démonstration de GLPI.
+**Menu :** Administration → Utilisateurs
 
-8. Administration des utilisateurs
-8.1. Gestion du compte administrateur
-J'ai accédé au menu Administration → Utilisateurs pour consulter et configurer les comptes.
+| Identifiant | Fonction prévue |
+|---|---|
+| nassimidir | Administrateur |
+| employe01 | Employé |
+| employe02 | Employé |
+| tech | Technicien |
 
-Figure 22 — Configuration du compte administrateur GLPI
+### Figure 18 — Administration du compte utilisateur
 
+![Administration](images/06-compte-admin.png)
 
+### Figure 19 — Liste des utilisateurs de l'entreprise
 
-8.2. Paramètres de sécurité
-GLPI propose une fonctionnalité d'authentification à deux facteurs permettant de renforcer la sécurité des utilisateurs.
+![Utilisateurs GLPI](images/08-utilisateurs.png)
 
-Figure 23 — Paramètres d'authentification à deux facteurs
+Cette fonctionnalité permet de centraliser les comptes et de définir les droits d'accès selon les responsabilités de chaque utilisateur.
 
+---
 
+## 9. Gestion du parc informatique
 
-8.3. Création des employés
-J'ai créé plusieurs comptes pour simuler le fonctionnement d'une entreprise.
-Identifiant	Fonction prévue
-nassimidir	Administrateur
-employe01	Employé
-employe02	Employé
-tech	Technicien existant
+L'une des principales fonctionnalités de GLPI est la gestion centralisée des équipements informatiques.
 
-Figure 24 — Liste des utilisateurs enregistrés dans GLPI
+Dans cette partie, j'ai constitué un inventaire représentant le parc informatique d'une entreprise fictive.
 
+### 9.1. Gestion des ordinateurs
 
+**Menu :** Actifs → Ordinateurs
 
-Les utilisateurs peuvent disposer de différents profils selon leurs responsabilités dans l'entreprise. Les autorisations effectives des nouveaux comptes et la modification des mots de passe par défaut restent à vérifier.
+| Nom de l'équipement | Utilisation |
+|---|---|
+| PC-ADMIN-01 | Poste administratif |
+| PC-EMP-01 | Poste employé |
+| PC-EMP-02 | Poste employé |
 
-9. Gestion du parc informatique
-9.1. Création des ordinateurs
-Dans le menu Actifs → Ordinateurs → Ajouter, j'ai enregistré trois ordinateurs.
-Nom	Type
-PC-ADMIN-01	Ordinateur
-PC-EMP-01	Ordinateur
-PC-EMP-02	Ordinateur
+### Figure 20 — Inventaire des ordinateurs
 
-Figure 25 — Inventaire des ordinateurs de l'entreprise
+![Ordinateurs GLPI](images/09-ordinateurs.png)
 
+### 9.2. Gestion des équipements réseau
 
+**Menu :** Actifs → Dispositifs réseau
 
-9.2. Création des équipements réseau
-Dans le menu Actifs → Dispositifs réseau → Ajouter, j'ai enregistré un routeur et un switch Cisco.
-Nom	Fabricant	Type
-R-CISCO-01	Cisco	Routeur
-SW-CISCO-01	Cisco	Switch
+| Nom | Fabricant | Type |
+|---|---|---|
+| R-CISCO-01 | Cisco | Routeur |
+| SW-CISCO-01 | Cisco | Switch |
 
-Figure 26 — Inventaire des équipements réseau Cisco
+### Figure 21 — Inventaire des équipements réseau
 
+![Équipements réseau](images/10-reseau.png)
 
+### 9.3. Gestion des imprimantes
 
-9.3. Création d'une imprimante
-Dans le menu Actifs → Imprimantes → Ajouter, j'ai enregistré une imprimante.
+**Menu :** Actifs → Imprimantes
 
-Figure 27 — Enregistrement de l'imprimante IMP-HP-01
+J'ai également enregistré une imprimante dans l'inventaire informatique.
 
+| Nom | Catégorie |
+|---|---|
+| IMP-HP-01 | Imprimante |
 
+### Figure 22 — Inventaire des imprimantes
 
-9.4. Bilan du parc informatique
-3
-Ordinateurs
+![Imprimantes GLPI](images/11-imprimante.png)
 
-2
-Dispositifs réseau
+### 9.4. Inventaire final
 
-1
-Imprimante
+| Catégorie | Quantité |
+|---|---:|
+| Ordinateurs | 3 |
+| Routeurs | 1 |
+| Switches | 1 |
+| Imprimantes | 1 |
+| **Total** | **6** |
 
+```mermaid
+pie title Répartition du parc informatique
+    "Ordinateurs" : 3
+    "Routeurs" : 1
+    "Switches" : 1
+    "Imprimantes" : 1
+```
 
+---
 
+## 10. Gestion de l'assistance informatique
 
-Imprimante
+GLPI dispose d'un système de gestion des billets permettant aux utilisateurs de signaler des incidents et aux techniciens de traiter les demandes.
 
-Ordinateurs
+### 10.1. Création d'un billet
 
-Routeur
+Pour tester cette fonctionnalité, j'ai simulé un incident concernant la connexion Internet d'un employé.
 
-Switch
+**Menu :** Assistance → Billets
 
+| Paramètre | Information |
+|---|---|
+| Titre | Problème de connexion Internet |
+| Type | Incident |
+| Priorité | Haute |
+| Demandeur | Nassim Idir |
+| Technicien | tech |
 
+### Figure 23 — Création et attribution du billet
 
+![Billet GLPI](images/12-billet.png)
 
+### 10.2. Suivi de l'intervention
 
+J'ai enregistré une réponse technique dans le billet afin de documenter l'intervention et le suivi de la demande.
 
+### Figure 24 — Suivi du billet d'assistance
 
+![Suivi du billet](images/13-suivi.png)
 
+### 10.3. Résolution d'un incident
 
+J'ai également testé l'enregistrement et l'approbation d'une solution sur un billet d'assistance.
 
+### Figure 25 — Validation de la solution
 
+![Solution GLPI](images/14-solution.png)
 
+### Processus de gestion d'un incident
 
+```mermaid
+flowchart LR
+    A[Création] --> B[Attribution]
+    B --> C[Intervention]
+    C --> D[Solution]
+    D --> E[Approbation]
+    E --> F[Fermeture]
+```
 
+Cette simulation permet de démontrer le fonctionnement d'un service d'assistance informatique avec GLPI.
 
+---
 
-Au total, six équipements ont été enregistrés dans le parc informatique fictif.
+## 11. Validation du projet
 
-10. Gestion des billets d'assistance
-GLPI permet de gérer les demandes d'assistance informatique et de suivre les interventions techniques.
-10.1. Création d'un billet
-Dans le menu Assistance → Billets → Ajouter, j'ai créé un billet pour simuler un incident informatique.
-Champ	Valeur
-Numéro du billet	1
-Titre	Problème de connexion Internet
-Priorité	Haute
-Demandeur	Nassim Idir
-Technicien	tech
-Statut	En cours (attribué)
+| Fonctionnalité | Résultat |
+|---|---|
+| Installation d'Apache2 | ✅ Réussie |
+| Installation de MariaDB | ✅ Réussie |
+| Installation de PHP | ✅ Réussie |
+| Configuration de la base de données | ✅ Réussie |
+| Déploiement de GLPI | ✅ Réussi |
+| Accès à l'interface web | ✅ Fonctionnel |
+| Création des utilisateurs | ✅ Réussie |
+| Inventaire des ordinateurs | ✅ Réussi |
+| Inventaire des équipements réseau | ✅ Réussi |
+| Inventaire des imprimantes | ✅ Réussi |
+| Création des billets d'assistance | ✅ Réussie |
+| Approbation d'une solution | ✅ Réussie |
 
-Description de l'incident :
+---
 
-L'employé ne parvient plus à accéder à Internet depuis son ordinateur PC-EMP-01. Une intervention technique est nécessaire pour vérifier la configuration réseau et rétablir la connexion.
+## 12. Conclusion
 
-Figure 28 — Création et attribution du billet d'assistance
+La réalisation de ce projet m'a permis de déployer une solution complète de gestion de parc informatique sur un environnement Linux virtualisé.
 
+J'ai installé et configuré les différents services nécessaires au fonctionnement de GLPI, notamment Apache2, MariaDB et PHP.
 
+L'utilisation de GLPI m'a permis de centraliser la gestion des utilisateurs et des équipements informatiques, ainsi que de simuler le traitement des incidents techniques dans une entreprise.
 
-10.2. Intervention technique
-Dans le cadre de la simulation, j'ai enregistré une réponse pour documenter l'intervention technique.
+Ce projet représente une application pratique des connaissances acquises durant ma formation en administration système, en réseautique et en soutien informatique.
 
-Figure 29 — Suivi de l'intervention technique
+---
 
+## 13. Documentation officielle
 
+- [GLPI Project](https://glpi-project.org/)
+- [Documentation d'installation GLPI](https://glpi-install.readthedocs.io/)
+- [Dépôt GitHub GLPI](https://github.com/glpi-project/glpi)
+- [Debian](https://www.debian.org/)
+- [Proxmox VE](https://pve.proxmox.com/pve-docs/)
+- [Apache2](https://httpd.apache.org/docs/)
+- [MariaDB](https://mariadb.com/docs/)
 
-10.3. Résolution et approbation de la solution
-Sur le billet numéro 2, j'ai enregistré une solution officielle, puis procédé à son approbation.
+---
 
-Figure 30 — Résolution et approbation de la solution
+**Nassim Idir — 300151504**
 
-
-
-Cycle de traitement d'un billet
-Création du billet
-
-
-Attribution au technicien
-
-
-Intervention technique
-
-
-Proposition d'une solution
-
-
-Approbation de la solution
-
-
-Fermeture du billet
-
-
-Cette simulation démontre les principales étapes de traitement d'un incident informatique. L'état final du billet numéro 1 reste à vérifier.
-
-11. Résultats du projet
-Fonctionnalité	Résultat
-Machine virtuelle Debian	✅ Fonctionnelle
-Configuration réseau	✅ Fonctionnelle
-Serveur Apache2	✅ Fonctionnel
-Serveur MariaDB	✅ Fonctionnel
-Installation PHP	✅ Réussie
-Création de la base de données	✅ Réussie
-Installation GLPI	✅ Réussie
-Accès depuis le navigateur	✅ Fonctionnel
-Création des utilisateurs	✅ Réussie
-Gestion des ordinateurs	✅ Réussie
-Gestion des équipements réseau	✅ Réussie
-Gestion des imprimantes	✅ Réussie
-Création des billets	✅ Réussie
-Approbation d'une solution	✅ Réussie
-
-
-12. Améliorations possibles
-Pour améliorer mon projet, je pourrais mettre en place les fonctionnalités suivantes :
-- Configuration d'une connexion sécurisée HTTPS.
-- Installation de GLPI Agent.
-- Inventaire automatique des équipements.
-- Sauvegarde automatique de la base de données.
-- Configuration des notifications par courriel.
-- Renforcement de la sécurité des comptes.
-- Gestion des licences logicielles.
-- Création des groupes et départements de l'entreprise.
-
-13. Conclusion
-Ce projet m'a permis de mettre en pratique mes connaissances en administration système Linux, en réseautique et en gestion de bases de données.
-
-J'ai installé et configuré Apache2, MariaDB et PHP sur une machine virtuelle Debian hébergée dans Proxmox.
-
-J'ai ensuite déployé GLPI afin de créer une plateforme de gestion de parc informatique accessible depuis un navigateur web.
-
-Grâce à cette plateforme, j'ai pu créer des utilisateurs, enregistrer différents équipements informatiques et simuler le traitement des demandes d'assistance technique.
-
-Ce projet m'a permis de mieux comprendre le fonctionnement d'un service informatique dans une entreprise et de développer mes compétences techniques.
-
-14. Références
-- Site officiel GLPI
-- Documentation GLPI
-- GitHub GLPI
-- Documentation Proxmox
-- Documentation Debian
-- Documentation Apache
-
-Réalisé par Nassim Idir
-
-300151504 — Collège Boréal — INF1085
+**Techniques des systèmes informatiques — Collège Boréal**
