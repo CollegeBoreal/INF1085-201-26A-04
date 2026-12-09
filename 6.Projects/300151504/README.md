@@ -1,3 +1,4 @@
+
 # Projet Linux — Gestion d'un parc informatique avec GLPI
 
 | Informations | Détails |
@@ -10,16 +11,17 @@
 | Date de réalisation | 8 décembre 2026 |
 
 ---
-# Projet Linux — Gestion d'un parc informatique avec GLPI
 
-| Informations | Détails |
-|---|---|
-| Étudiant | Nassim Idir |
-| Numéro étudiant | 300151504 |
-| Cours | INF1085 — Linux |
-| Établissement | Collège Boréal |
-| Session | Automne 2026 |
-| Date de réalisation | 8 décembre 2026 |
+## Accès à l'application GLPI
+
+🌐 **[Accéder directement à mon projet GLPI](http://10.7.236.210)**
+
+- **Serveur :** server238
+- **Machine virtuelle :** VM 100
+- **Adresse IP :** `10.7.236.210`
+- **Port :** 80 (HTTP)
+
+> **Important :** Pour accéder à l'application, il est nécessaire d'être connecté au réseau du Collège Boréal ou au VPN FortiClient.
 
 ---
 
