@@ -52,8 +52,8 @@ Tester la connexion avec le compte individuel.
 
 <img width="1618" height="972" alt="Connexion Proxmox VE mise à jour" src="https://github.com/user-attachments/assets/645ca7c3-c7ed-465d-8aef-a73e7392cfe4" />
 
-![Capture de référence 2](https://github.com/user-attachments/assets/85a060f0-cf93-41dd-88ea-3d1b2e059231)
-![Capture de référence 3](https://github.com/user-attachments/assets/5c124142-bc97-4756-b9dd-aea2fdc94ce5)
+<img width="1731" height="909" alt="Interface Proxmox et terminal serveur237" src="https://github.com/user-attachments/assets/ae379d39-ba67-414b-88eb-05b335f88d02" />
+
 
 ### 2.4. Authentification par clé SSH
 
