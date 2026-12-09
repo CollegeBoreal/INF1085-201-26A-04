@@ -76,7 +76,8 @@ sudo apt update
 
 ### Figure 1 — Vérification du système Debian
 
-![Système Debian](images/24-version-debian.png)
+<img width="507" height="333" alt="image" src="https://github.com/user-attachments/assets/c82b3b41-7a95-479a-a1a1-86b4bb1a2d96" />
+
 
 ### Adresse IP du serveur
 
@@ -92,7 +93,8 @@ L'adresse IP utilisée pour accéder à l'application GLPI est :
 
 ### Figure 2 — Adresse IP du serveur Debian
 
-![Adresse IP](images/02-adresse-ip.png)
+<img width="556" height="190" alt="image" src="https://github.com/user-attachments/assets/4e2ac5e0-4d0c-4df5-b125-20efa32e09ea" />
+
 
 ---
 
@@ -110,12 +112,12 @@ sudo systemctl status apache2
 ```
 
 ### Figure 3 — Vérification du service Apache2
+<img width="516" height="337" alt="image" src="https://github.com/user-attachments/assets/8da8b902-81d0-4906-9064-5073563bc4b6" />
 
-![Service Apache2](images/25-apache-actif.png)
 
 ### Figure 4 — Page web du serveur Apache2
+<img width="1587" height="1021" alt="image" src="https://github.com/user-attachments/assets/a636fb71-b267-4fbf-8210-1a4a9a00a374" />
 
-![Page Apache2](images/26-page-apache.png)
 
 Le service Apache2 est opérationnel et accessible depuis le navigateur web.
 
@@ -132,7 +134,8 @@ sudo systemctl status mariadb
 
 ### Figure 5 — Vérification du service MariaDB
 
-![Service MariaDB](images/27-mariadb-actif.png)
+<img width="510" height="331" alt="image" src="https://github.com/user-attachments/assets/d32bde3d-c0d0-48eb-9527-bd75853ddbcf" />
+
 
 Connexion à la console MariaDB :
 
@@ -142,7 +145,8 @@ sudo mariadb
 
 ### Figure 6 — Connexion à MariaDB
 
-![Console MariaDB](images/28-console-mariadb.png)
+<img width="515" height="337" alt="image" src="https://github.com/user-attachments/assets/4aec3ee4-ad22-4db1-bac4-38e7cbdcf6a3" />
+
 
 ### 4.3. Installation de PHP
 
@@ -166,7 +170,7 @@ php -v
 
 ### Figure 7 — Vérification de la version PHP
 
-![Version PHP](images/29-version-php.png)
+<img width="993" height="652" alt="image" src="https://github.com/user-attachments/assets/0ed6e953-7f61-4148-a341-df343357d06a" />
 
 Vérification des extensions :
 
@@ -176,7 +180,8 @@ php -m
 
 ### Figure 8 — Extensions PHP installées
 
-![Extensions PHP](images/30-modules-php.png)
+<img width="1005" height="648" alt="image" src="https://github.com/user-attachments/assets/4f2ccf38-51e6-4818-b80c-9d1d5035ef8c" />
+
 
 ---
 
@@ -219,7 +224,7 @@ EXIT;
 
 ### Figure 9 — Création de la base de données GLPI
 
-![Base de données GLPI](images/31-base-glpi.png)
+<img width="988" height="653" alt="image" src="https://github.com/user-attachments/assets/f7953b8f-c935-424e-a579-8e8971eb26f5" />
 
 ### Paramètres de connexion
 
@@ -293,7 +298,8 @@ sudo systemctl restart apache2
 
 ### Figure 10 — Configuration du serveur web GLPI
 
-![Configuration Apache](images/32-configuration-apache.png)
+<img width="993" height="647" alt="image" src="https://github.com/user-attachments/assets/c62e9827-b107-4ba2-8433-ebb5d4cffb79" />
+
 
 ---
 
@@ -308,52 +314,51 @@ http://10.7.236.210
 ### 7.1. Assistant d'installation
 
 ### Figure 11 — Interface d'installation de GLPI
+<img width="1266" height="957" alt="image" src="https://github.com/user-attachments/assets/52871ebf-971d-48ae-8135-87c552f0f195" />
 
-![Installation GLPI](images/33-assistant-glpi.png)
 
 ### 7.2. Sélection de la langue
 
 J'ai sélectionné le français comme langue principale de l'application.
 
 ### Figure 12 — Choix de la langue
+<img width="1447" height="457" alt="image" src="https://github.com/user-attachments/assets/73603f27-bc2a-4ca3-a18f-2e57d8ca65ed" />
 
-![Langue GLPI](images/34-choix-langue.png)
 
 ### 7.3. Connexion à MariaDB
 
 J'ai renseigné les paramètres de connexion à la base de données créée précédemment.
 
 ### Figure 13 — Configuration de la connexion SQL
+<img width="1567" height="902" alt="image" src="https://github.com/user-attachments/assets/ebb4d4a6-9f19-4caa-80aa-43551452ef50" />
 
-![Connexion SQL](images/36-parametres-sql.png)
 
 ### Figure 14 — Validation de la connexion SQL
+<img width="1067" height="833" alt="image" src="https://github.com/user-attachments/assets/73395e00-97cf-4231-b52c-1f424a0135e5" />
 
-![Connexion réussie](images/37-connexion-sql-reussie.png)
 
 ### 7.4. Initialisation de la base de données
 
 J'ai sélectionné la base de données `glpi` afin de permettre à l'application de créer les tables nécessaires.
 
 ### Figure 15 — Sélection de la base de données
-
-![Sélection GLPI](images/38-base-existante.png)
+<img width="1168" height="806" alt="image" src="https://github.com/user-attachments/assets/e66561d0-c4f1-45bb-88ed-d77fed8891d3" />
 
 ### 7.5. Authentification
 
 Une fois l'installation terminée, j'ai accédé à l'interface de connexion de GLPI.
 
 ### Figure 16 — Page de connexion
+<img width="1487" height="930" alt="image" src="https://github.com/user-attachments/assets/be5996ca-c060-4b98-bd3d-6f58d222cb19" />
 
-![Connexion GLPI](images/39-page-connexion.png)
 
 ### 7.6. Interface d'administration
 
 Le tableau de bord constitue l'interface principale de gestion de l'application.
 
 ### Figure 17 — Tableau de bord GLPI
+<img width="1915" height="1017" alt="image" src="https://github.com/user-attachments/assets/d0eed3b1-fc85-417e-8550-1e07c6b0d3f5" />
 
-![Tableau de bord](images/40-tableau-de-bord.png)
 
 ---
 
@@ -371,12 +376,11 @@ Pour simuler le fonctionnement d'une entreprise, j'ai créé plusieurs comptes u
 | tech | Technicien |
 
 ### Figure 18 — Administration du compte utilisateur
-
-![Administration](images/06-compte-admin.png)
+<img width="1583" height="903" alt="image" src="https://github.com/user-attachments/assets/72c7119b-fc95-4e74-bf48-201f443a8797" />
 
 ### Figure 19 — Liste des utilisateurs de l'entreprise
+<img width="1887" height="1013" alt="image" src="https://github.com/user-attachments/assets/01abe0c9-c865-4708-961d-042e7d15d687" />
 
-![Utilisateurs GLPI](images/08-utilisateurs.png)
 
 Cette fonctionnalité permet de centraliser les comptes et de définir les droits d'accès selon les responsabilités de chaque utilisateur.
 
@@ -399,8 +403,7 @@ Dans cette partie, j'ai constitué un inventaire représentant le parc informati
 | PC-EMP-02 | Poste employé |
 
 ### Figure 20 — Inventaire des ordinateurs
-
-![Ordinateurs GLPI](images/09-ordinateurs.png)
+<img width="1912" height="543" alt="image" src="https://github.com/user-attachments/assets/5df1edc9-ee83-4b11-8e60-c8ee9ad60971" />
 
 ### 9.2. Gestion des équipements réseau
 
@@ -412,8 +415,7 @@ Dans cette partie, j'ai constitué un inventaire représentant le parc informati
 | SW-CISCO-01 | Cisco | Switch |
 
 ### Figure 21 — Inventaire des équipements réseau
-
-![Équipements réseau](images/10-reseau.png)
+<img width="1910" height="417" alt="image" src="https://github.com/user-attachments/assets/a3454c9a-aaa8-48a1-ad6c-864e045e9daa" />
 
 ### 9.3. Gestion des imprimantes
 
@@ -426,8 +428,8 @@ J'ai également enregistré une imprimante dans l'inventaire informatique.
 | IMP-HP-01 | Imprimante |
 
 ### Figure 22 — Inventaire des imprimantes
+<img width="1918" height="337" alt="image" src="https://github.com/user-attachments/assets/65e95576-c3d4-4a34-a240-6905fe0d4ed1" />
 
-![Imprimantes GLPI](images/11-imprimante.png)
 
 ### 9.4. Inventaire final
 
@@ -468,8 +470,8 @@ Pour tester cette fonctionnalité, j'ai simulé un incident concernant la connex
 | Technicien | tech |
 
 ### Figure 23 — Création et attribution du billet
+<img width="1917" height="731" alt="image" src="https://github.com/user-attachments/assets/ebf59b49-3958-495a-a811-c30fbb011290" />
 
-![Billet GLPI](images/12-billet.png)
 
 ### 10.2. Suivi de l'intervention
 
@@ -477,15 +479,15 @@ J'ai enregistré une réponse technique dans le billet afin de documenter l'inte
 
 ### Figure 24 — Suivi du billet d'assistance
 
-![Suivi du billet](images/13-suivi.png)
+<img width="1161" height="922" alt="image" src="https://github.com/user-attachments/assets/019cce84-1466-47b3-a08d-f356564f64fa" />
 
 ### 10.3. Résolution d'un incident
 
 J'ai également testé l'enregistrement et l'approbation d'une solution sur un billet d'assistance.
 
 ### Figure 25 — Validation de la solution
+<img width="1150" height="772" alt="image" src="https://github.com/user-attachments/assets/6d8d68f5-6934-43a2-8d63-b5b63d97770e" />
 
-![Solution GLPI](images/14-solution.png)
 
 ### Processus de gestion d'un incident
 
