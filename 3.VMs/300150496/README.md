@@ -26,7 +26,7 @@ id B300150496
 
 La commande `id` permet de vérifier l'UID, le GID et les groupes de l'utilisateur. Selon la version de Debian, l'option autorisant les majuscules peut être `--force-badname` plutôt que `--allow-bad-names`.
 
-![Capture de référence](https://github.com/user-attachments/assets/da975166-8656-434e-9ff4-0dc8e238ad16)
+<img width="1680" height="936" alt="Capture de terminal _ utilisateurs Proxmox répertoriés" src="https://github.com/user-attachments/assets/84a62e44-5ea8-451f-90ab-4807524b8baf" />
 
 ### 2.2. Ajout de l'utilisateur dans Proxmox et attribution des droits
 
@@ -39,7 +39,8 @@ pveum acl list
 
 Vérifier que le compte possède le rôle Administrator sur le chemin `/`, avec propagation activée.
 
-![Capture de référence](https://github.com/user-attachments/assets/8d405fc8-425d-4395-a655-21f9cd936c3c)
+<img width="1818" height="865" alt="Terminal Proxmox _ utilisateurs et permissions" src="https://github.com/user-attachments/assets/b9832b12-6451-435f-a49f-ed4f1c1d10d1" />
+
 
 ### 2.3. Connexion à l'interface Web
 
@@ -49,9 +50,10 @@ Vérifier que le compte possède le rôle Administrator sur le chemin `/`, avec 
 
 Tester la connexion avec le compte individuel.
 
-![Capture de référence 1](https://github.com/user-attachments/assets/4040c602-d27a-4707-937e-6c353764df64)
-![Capture de référence 2](https://github.com/user-attachments/assets/85a060f0-cf93-41dd-88ea-3d1b2e059231)
-![Capture de référence 3](https://github.com/user-attachments/assets/5c124142-bc97-4756-b9dd-aea2fdc94ce5)
+<img width="1618" height="972" alt="Connexion Proxmox VE mise à jour" src="https://github.com/user-attachments/assets/645ca7c3-c7ed-465d-8aef-a73e7392cfe4" />
+
+<img width="1731" height="909" alt="Interface Proxmox et terminal serveur237" src="https://github.com/user-attachments/assets/ae379d39-ba67-414b-88eb-05b335f88d02" />
+
 
 ### 2.4. Authentification par clé SSH
 
