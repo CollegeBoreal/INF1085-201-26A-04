@@ -1,0 +1,11 @@
+PROJET 6 — AJOUT DES CAPTURES
+
+1. Extraire ce ZIP.
+2. Dans GitHub, ouvrir 6.Projects/300157287 (le dossier qui contient le README.md actuel).
+3. Ajouter le dossier captures de cette archive à cet endroit. Conserver les quatre images existantes. Les dix nouveaux noms sont différents.
+4. Ouvrir AJOUT-README.md dans un éditeur de texte, copier tout son contenu et le coller à la fin du README.md actuel sur GitHub. Ne pas remplacer le README complet.
+5. Enregistrer les modifications avec Commit changes. Vérifier dans Preview que les dix images apparaissent.
+
+Les chemins doivent être 6.Projects/300157287/captures/05-configuration-cours.webp, etc. Ne pas ajouter un dossier intermédiaire captures-supplementaires-projet6 ou moodle-300157287.
+
+Le fichier AJOUT-README.md contient seulement la nouvelle section et ses légendes. Les images sont les captures originales fournies dans la conversation, sans modification.
