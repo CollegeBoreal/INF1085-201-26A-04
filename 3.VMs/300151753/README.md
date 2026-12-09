@@ -49,13 +49,10 @@ Le tableau des permissions indique que mon compte a le rôle `PVEAdmin` sur `/vm
 
 ![Figure 8 — Console ouverte avec mon compte personnel Proxmox](images/08-console.png)
 
-## 4. Adresse IP et test SSH initiaux
+## 4.Adresse IP initiale
 
-La VM a obtenu son adresse initiale `10.7.236.160/23` par DHCP sur `ens18`. Les captures suivantes montrent la vérification du service SSH et le test depuis Windows à cette adresse.
+La VM a d’abord obtenu l’adresse `10.7.236.160/23` par DHCP sur l’interface `ens18`. La section 6 présente la configuration de l’adresse statique et le test SSH depuis Windows.
 
-![Figure 9 — Adresse initiale et service SSH actif](images/09-ip-ssh.png)
-
-![Figure 10 — Test SSH initial depuis Windows](images/10-ssh-windows.png)
 
 ## 5. Clé publique du professeur
 
