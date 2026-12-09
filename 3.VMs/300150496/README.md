@@ -26,7 +26,7 @@ id B300150496
 
 La commande `id` permet de vérifier l'UID, le GID et les groupes de l'utilisateur. Selon la version de Debian, l'option autorisant les majuscules peut être `--force-badname` plutôt que `--allow-bad-names`.
 
-![Capture de référence](https://github.com/user-attachments/assets/da975166-8656-434e-9ff4-0dc8e238ad16)
+<img width="1680" height="936" alt="Capture de terminal _ utilisateurs Proxmox répertoriés" src="https://github.com/user-attachments/assets/84a62e44-5ea8-451f-90ab-4807524b8baf" />
 
 ### 2.2. Ajout de l'utilisateur dans Proxmox et attribution des droits
 
