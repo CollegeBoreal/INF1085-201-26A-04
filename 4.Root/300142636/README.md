@@ -63,7 +63,7 @@ id B300142636
 uid=1005(B300142636) gid=1005(B300142636) groups=1005(B300142636),100(users)
 ```
 
-![Compte Linux individuel confirmé](preuves/01-compte-linux.png)
+![Compte Linux individuel confirmé](Images/01-compte-linux.png)
 
 La sortie confirme que le compte Linux existe, que son UID et son GID sont `1005`, et qu’il est membre des groupes `B300142636` et `users`. **Aucune appartenance au groupe `sudo` n’apparaît** dans cette sortie : il ne faut donc pas en déduire un accès administrateur au système Linux.
 
@@ -84,7 +84,7 @@ pveum user list
 
 L’utilisateur **`B300142636@pam` est présent et activé** (`enable = 1`, `expire = 0`).
 
-![Compte B300142636@pam activé dans Proxmox](preuves/02-utilisateur-proxmox.png)
+![Compte B300142636@pam activé dans Proxmox](Images/02-utilisateur-proxmox.png)
 
 > **Respect de la vie privée :** la capture est recadrée pour ne montrer que la ligne du compte étudié ; les identifiants et l’adresse e-mail des autres utilisateurs du laboratoire ne sont pas publiés.
 
@@ -115,7 +115,7 @@ La capture confirme les valeurs suivantes pour **`B300142636@pam`** :
 | `ugid` | `B300142636@pam` |
 | `propagate` | `1` |
 
-![ACL Administrator du compte individuel sur le chemin racine](preuves/03-permissions-acl.png)
+![ACL Administrator du compte individuel sur le chemin racine](Images/03-permissions-acl.png)
 
 L’ACL attribue des permissions **d’administration Proxmox sur le chemin racine `/`**, héritées par les ressources enfants grâce à `propagate = 1`. Cela ne correspond **pas** à une élévation des privilèges Linux en SSH.
 
@@ -171,7 +171,7 @@ id
 
 > Une **ACL Proxmox ne donne pas les privilèges d'administration système**. Il faut distinctement une politique `sudo` ou une autre forme d'élévation pour les commandes système qui l'exigent. Ne pas ajouter l'utilisateur au groupe `sudo` sans besoin ni autorisation.
 
-**Preuve à joindre :** `preuves/05-connexion-ssh.png`.
+**Preuve à joindre :** `Images/05-connexion-ssh.png`.
 
 ## 8. Renforcer SSH avec une clé publique Ed25519
 
@@ -230,7 +230,7 @@ ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no B30014263
 
 Résultat attendu : connexion sans mot de passe **du compte serveur** (une **phrase secrète locale** de clé privée peut toujours être demandée).
 
-**Preuves à joindre :** `preuves/06-cle-publique-permissions.png` et `preuves/07-test-ssh-cle.png`.
+**Preuves à joindre :** `Images/06-cle-publique-permissions.png` et `Images/07-test-ssh-cle.png`.
 
 > Pour éviter les alertes de changement de clé hôte, vérifier l'empreinte SSH du serveur depuis une console de confiance avant d'accepter une nouvelle empreinte. Ne pas désactiver `StrictHostKeyChecking` pour contourner un avertissement.
 
