@@ -9,6 +9,7 @@
 | Système | Ubuntu 26.04.1 LTS, noyau 7.0.0 |
 | Adresse du projet | http://10.7.236.209 (réseau du collège uniquement) |
 | Métriques | http://10.7.236.209:9100/metrics (réseau du collège uniquement) |
+| Gestionnaire de comptes | http://10.7.236.209/gestion/ (réseau du collège, identifiant `prof`) |
 | Date | 10 décembre 2026 |
 
 ## 🎯 Objectif
@@ -130,3 +131,12 @@ Ancienne capture (premier rendu, sur Debian 13) : [`images/01-page-etat-vm.jpg`]
 
 - La capture a été prise en local à partir du HTML généré sur la VM, car le port 80 n'est accessible que depuis le réseau du collège.
 - Le SSH reste ouvert à tous, par choix pour ne pas perdre l'accès pendant la configuration ; à restreindre ensuite.
+
+## 7. Gestionnaire de comptes et services
+
+Application web (`gestion-comptes/`) : elle crée et supprime des comptes et des groupes Linux, gère les membres, crée des dossiers partagés accessibles au seul groupe, redémarre les services, et affiche le journal des actions.
+
+- Adresse : http://10.7.236.209/gestion/ (réseau du collège), identifiant `prof`.
+- Le serveur n'est pas accessible depuis l'extérieur ; pour une vérification à distance, un tunnel SSH vers le port 80 suffit.
+- Sécurité : l'application tourne sous un compte sans shell (`gcomptes`). Les actions système passent par un seul script (`gc-action`), seule commande autorisée en sudo, qui valide chaque nom. Le compte administrateur ne peut pas être supprimé, et nginx ni ssh ne peuvent pas être arrêtés depuis l'interface.
+- Limites : pas de jeton CSRF (la protection repose sur le mot de passe Nginx et le réseau), comptes créés sans mot de passe, pas de sauvegarde des données.
