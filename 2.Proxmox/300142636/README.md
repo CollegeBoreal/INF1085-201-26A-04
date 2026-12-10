@@ -22,7 +22,7 @@ Installer l'hyperviseur **Proxmox Virtual Environment (VE) 9.2** sur un serveur 
 | Autre disque visible | `/dev/nvme0n1`, SK hynix 1024 GB, 953,87 GiB |
 | Système de fichiers | ext4 |
 
-![Serveur HP ProLiant DL360 G7](images/01-serveur-hp-dl360-g7.jpg)
+![Serveur HP ProLiant DL360 G7](images/01-serveur-hp-dl360-g7.jpg)  
 
 ![Informations BIOS](images/02-bios-configuration.jpg)
 
