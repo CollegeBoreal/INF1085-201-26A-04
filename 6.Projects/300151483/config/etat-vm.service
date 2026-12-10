@@ -1,0 +1,6 @@
+[Unit]
+Description=Génère la page d'état de la VM (projet INF1085)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/etat-vm.sh
