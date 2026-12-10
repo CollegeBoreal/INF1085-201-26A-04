@@ -16,13 +16,34 @@
     <p>Administration Linux et virtualisation avec Proxmox.</p>
     <table>
       <thead><tr><th scope="col">Activité</th><th scope="col">Objectif</th></tr></thead>
-      <tbody>
-        <tr><td>Diagnostic</td><td>Isoler une cause possible d’échec au démarrage.</td></tr>
-        <tr><td>Virtualisation</td><td>Installer et vérifier une VM Linux.</td></tr>
-        <tr><td>Administration</td><td>Gérer les comptes et contrôler leurs accès.</td></tr>
-        <tr><td>Stockage</td><td>Vérifier les disques et les volumes de la VM.</td></tr>
-      </tbody>
+      <tbody id="activites"></tbody>
     </table>
+    <p id="etat" role="status">Chargement des activités…</p>
+    <p><a href="api/projets">Consulter les données JSON de l’API</a></p>
+    <noscript>Activez JavaScript pour afficher les activités.</noscript>
   </main>
+  <script>
+    async function chargerActivites() {
+      const etat = document.querySelector('#etat');
+      try {
+        const reponse = await fetch('api/projets');
+        if (!reponse.ok) throw new Error('Réponse HTTP ' + reponse.status);
+        const activites = await reponse.json();
+        const lignes = activites.map(({ activite, objectif }) => {
+          const ligne = document.createElement('tr');
+          for (const texte of [activite, objectif]) {
+            const cellule = ligne.insertCell();
+            cellule.textContent = texte;
+          }
+          return ligne;
+        });
+        document.querySelector('#activites').replaceChildren(...lignes);
+        etat.textContent = activites.length + ' activités chargées depuis SQLite.';
+      } catch {
+        etat.textContent = 'Impossible de charger les activités. Réessaie en actualisant la page.';
+      }
+    }
+    chargerActivites();
+  </script>
 </body>
 </html>

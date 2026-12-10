@@ -1,0 +1,12 @@
+[Unit]
+Description=API SQLite du projet INF1085
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/inf1085-projet/api.py
+User=www-data
+NoNewPrivileges=true
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
