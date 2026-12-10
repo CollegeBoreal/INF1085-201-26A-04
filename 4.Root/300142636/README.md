@@ -64,7 +64,7 @@ uid=1005(B300142636) gid=1005(B300142636) groups=1005(B300142636),100(users)
 ```
 
 ![Compte Linux individuel confirmé](Images/01-compte-linux.png)
-
+ 
 La sortie confirme que le compte Linux existe, que son UID et son GID sont `1005`, et qu’il est membre des groupes `B300142636` et `users`. **Aucune appartenance au groupe `sudo` n’apparaît** dans cette sortie : il ne faut donc pas en déduire un accès administrateur au système Linux.
 
 **Commande de création de référence (non nécessaire dans notre cas)** :
