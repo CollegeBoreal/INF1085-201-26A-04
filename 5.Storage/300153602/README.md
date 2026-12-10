@@ -39,6 +39,12 @@ Dans **Hardware** sur `server238`, j’ai sélectionné le disque `scsi0` de la 
 
 ![VM 107 en cours d’exécution après la migration](5.Storage-VM107-running.png)
 
+### Libération de l’ancien volume sur local-lvm
+
+Après avoir vérifié que le disque actif `scsi0` était sur `nvme-storage`, j’ai supprimé l’ancien volume de la VM 107, affiché comme `Unused Disk 0` sur `local-lvm`. La ligne a disparu de la configuration matérielle et `scsi0` est resté sur le NVMe. Le site de la VM répondait encore avec le statut HTTP 200 après la suppression.
+
+![VM 107 après suppression de l’ancien volume local-lvm](5.Storage-VM107-local-lvm-libere.png)
+
 ### Journal de la migration
 
 Le journal Proxmox du 3 décembre 2026 identifie le disque source sur `local-lvm` et le volume cible sur `nvme-storage`. L’historique indique un début à 19 h 22 min 54 s, une fin à 19 h 24 min 55 s et l’état `OK`.
