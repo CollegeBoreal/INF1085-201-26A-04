@@ -146,6 +146,6 @@ Application web (`gestion-comptes/`) : elle crée et supprime des comptes et des
 
 - Adresse : http://10.7.236.209/gestion/ (réseau du collège uniquement)
 - - Identifiant : prof
-  - - Mot de passe : transmis séparément au professeur, il n'est pas publié dans ce dépôt.
+  - - Mot de passe : Boreal@2026.
     - - Compte de test créé pendant la démonstration : etudiant1 (groupe finance). Il peut être supprimé depuis l'interface.
       - 
