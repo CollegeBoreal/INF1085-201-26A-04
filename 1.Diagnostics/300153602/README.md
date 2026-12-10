@@ -26,6 +26,18 @@ Le scénario du TP porte sur un serveur qui n’achève plus le POST après l’
 
 Le tableau ci-dessus présente les résultats possibles de ma démarche. Pour conclure, il reste à noter si chaque processeur a passé le POST, ainsi que les messages ou les voyants observés.
 
+## Écrans de démarrage du groupe 2
+
+Nous avons pris ces photos ensemble pendant le TP du groupe 2. Amirouche les a publiées dans son rapport. [Rapport d’Amirouche](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/1.Diagnostics/300151834/README.md)
+
+![Calibration thermique au démarrage, photo du groupe 2 publiée par Amirouche](images/figure8.jpeg)
+
+![Écran BIOS avec 64 Go de mémoire, photo du groupe 2 publiée par Amirouche](images/figure11.jpeg)
+
+## Formatage des disques
+
+La preuve du formatage reste à ajouter. Le rapport du groupe documente la vérification et la réinstallation du disque.
+
 ## Photos du matériel du groupe 2
 
 Ces trois photos illustrent le matériel utilisé pour le diagnostic. Elles figurent dans le [rapport de Yanis (300151548)](../300151548/README.md), qui renvoie au [dossier d’origine des images (300145955)](../300145955/README.md). Elles documentent le matériel de la séance. Le résultat de l’essai comparatif du POST reste à relever.
