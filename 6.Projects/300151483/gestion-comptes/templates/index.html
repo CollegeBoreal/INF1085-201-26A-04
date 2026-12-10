@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestionnaire de comptes</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f4f6f9;color:#1d2530;margin:0;padding:24px;line-height:1.5}
+h1{color:#0b4f9c;font-size:1.6rem;margin-top:0}
+h2{font-size:1.2rem;color:#0b4f9c;border-bottom:2px solid #d5dbe4;padding-bottom:4px}
+section{background:#fff;border:1px solid #9aa5b5;border-radius:6px;padding:16px;margin-bottom:20px}
+table{border-collapse:collapse;width:100%}
+caption{text-align:left;font-weight:bold;margin-bottom:6px}
+td,th{border:1px solid #9aa5b5;padding:6px 10px;text-align:left}
+th{background:#e8f0fb}
+label{display:block;font-weight:600;margin-top:8px}
+input,select{font:inherit;padding:6px;border:1px solid #5b6675;border-radius:4px;min-width:220px}
+button{font:inherit;background:#0b4f9c;color:#fff;border:0;border-radius:4px;padding:7px 14px;margin-top:10px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0b4f9c;outline-offset:2px}
+.msg{padding:10px;border-radius:4px;margin-bottom:10px}
+.ok{background:#e7f6ec;color:#14532d;border:1px solid #14532d}
+.erreur{background:#fbeaea;color:#8b1a10;border:1px solid #8b1a10}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+pre{background:#1e2633;color:#d8e2f0;padding:12px;border-radius:4px;overflow:auto;font-size:13px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Gestionnaire de comptes et permissions</h1>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, m in messages %}
+  <div class="msg {{ cat }}" role="status">{{ m }}</div>
+  {% endfor %}
+{% endwith %}
+
+<div class="grille">
+<section aria-labelledby="h-users">
+<h2 id="h-users">Utilisateurs</h2>
+<form method="post" action="action">
+  <input type="hidden" name="action" value="creer-utilisateur">
+  <label for="u-nom">Nouvel utilisateur</label>
+  <input id="u-nom" name="nom" required pattern="[a-z_][a-z0-9_-]{1,30}" placeholder="ex. jdupont">
+  <button type="submit">Créer</button>
+</form>
+<table>
+<caption>Comptes (UID 1000 et plus)</caption>
+<tr><th scope="col">Nom</th><th scope="col">Dossier</th></tr>
+{% for u in users %}<tr><td>{{ u.pw_name }}</td><td>{{ u.pw_dir }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="action">
+  <input type="hidden" name="action" value="supprimer-utilisateur">
+  <label for="u-del">Supprimer un utilisateur</label>
+  <select id="u-del" name="nom">{% for u in users %}<option value="{{ u.pw_name }}">{{ u.pw_name }}</option>{% endfor %}</select>
+  <button type="submit">Supprimer</button>
+</form>
+</section>
+
+<section aria-labelledby="h-groups">
+<h2 id="h-groups">Groupes</h2>
+<form method="post" action="action">
+  <input type="hidden" name="action" value="creer-groupe">
+  <label for="g-nom">Nouveau groupe</label>
+  <input id="g-nom" name="nom" required pattern="[a-z_][a-z0-9_-]{1,30}" placeholder="ex. finance">
+  <button type="submit">Créer</button>
+</form>
+<table>
+<caption>Groupes et membres</caption>
+<tr><th scope="col">Groupe</th><th scope="col">Membres</th></tr>
+{% for g in groups %}<tr><td>{{ g.gr_name }}</td><td>{{ g.gr_mem|join(', ') or '—' }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="action">
+  <input type="hidden" name="action" value="ajouter-membre">
+  <label for="m-user">Utilisateur</label>
+  <select id="m-user" name="nom">{% for u in users %}<option value="{{ u.pw_name }}">{{ u.pw_name }}</option>{% endfor %}</select>
+  <label for="m-grp">Groupe</label>
+  <select id="m-grp" name="groupe">{% for g in groups %}<option value="{{ g.gr_name }}">{{ g.gr_name }}</option>{% endfor %}</select>
+  <button type="submit">Ajouter au groupe</button>
+</form>
+</section>
+</div>
+
+<section aria-labelledby="h-shares">
+<h2 id="h-shares">Dossiers partagés</h2>
+<p>Chaque dossier partagé est accessible seulement au groupe du même nom (permissions 2770).</p>
+<form method="post" action="action">
+  <input type="hidden" name="action" value="creer-partage">
+  <label for="p-grp">Groupe propriétaire</label>
+  <select id="p-grp" name="nom">{% for g in groups %}<option value="{{ g.gr_name }}">{{ g.gr_name }}</option>{% endfor %}</select>
+  <button type="submit">Créer le dossier partagé</button>
+</form>
+<ul>{% for s in shares %}<li>/srv/partages/{{ s }}</li>{% else %}<li>Aucun dossier partagé.</li>{% endfor %}</ul>
+</section>
+
+<section aria-labelledby="h-log">
+<h2 id="h-log">Journal des actions</h2>
+<pre>{% for line in log %}{{ line }}{% else %}Aucune action enregistrée.
+{% endfor %}</pre>
+</section>
+</main>
+</body>
+</html>

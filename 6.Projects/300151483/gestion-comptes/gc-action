@@ -1,0 +1,37 @@
+#!/bin/bash
+# Gestionnaire de comptes - seule commande root accessible à l'application (via sudoers).
+# Chaque argument est validé avant toute action.
+set -eu
+LOG=/var/log/gestion-comptes.log
+NOM='^[a-z_][a-z0-9_-]{1,30}$'
+ACTION=${1:-}; A=${2:-}; B=${3:-}
+fail(){ echo "$*" >&2; exit 2; }
+log(){ echo "$(date '+%F %T') acteur=${SUDO_USER:-root} $*" >> "$LOG"; }
+valid(){ [[ "$1" =~ $NOM ]] || fail "Nom invalide : lettres minuscules, chiffres, - ou _ (2 à 31 caractères)."; }
+case "$ACTION" in
+  creer-utilisateur)
+    valid "$A"; id "$A" >/dev/null 2>&1 && fail "L'utilisateur $A existe déjà."
+    useradd -m -s /bin/bash "$A"; log "creer-utilisateur $A"; echo "Utilisateur $A créé (mot de passe verrouillé)." ;;
+  supprimer-utilisateur)
+    valid "$A"; id "$A" >/dev/null 2>&1 || fail "L'utilisateur $A n'existe pas."
+    userdel "$A"; log "supprimer-utilisateur $A"; echo "Utilisateur $A supprimé (dossier personnel conservé)." ;;
+  creer-groupe)
+    valid "$A"; getent group "$A" >/dev/null && fail "Le groupe $A existe déjà."
+    groupadd "$A"; log "creer-groupe $A"; echo "Groupe $A créé." ;;
+  supprimer-groupe)
+    valid "$A"; getent group "$A" >/dev/null || fail "Le groupe $A n'existe pas."
+    groupdel "$A"; log "supprimer-groupe $A"; echo "Groupe $A supprimé." ;;
+  ajouter-membre)
+    valid "$A"; valid "$B"; id "$A" >/dev/null 2>&1 || fail "Utilisateur $A introuvable."
+    getent group "$B" >/dev/null || fail "Groupe $B introuvable."
+    usermod -aG "$B" "$A"; log "ajouter-membre $A -> $B"; echo "$A ajouté au groupe $B." ;;
+  retirer-membre)
+    valid "$A"; valid "$B"; id "$A" >/dev/null 2>&1 || fail "Utilisateur $A introuvable."
+    getent group "$B" >/dev/null || fail "Groupe $B introuvable."
+    gpasswd -d "$A" "$B" >/dev/null; log "retirer-membre $A <- $B"; echo "$A retiré du groupe $B." ;;
+  creer-partage)
+    valid "$A"; getent group "$A" >/dev/null || fail "Créez d'abord le groupe $A."
+    install -d -m 2770 -o root -g "$A" "/srv/partages/$A"
+    log "creer-partage /srv/partages/$A (groupe $A)"; echo "Dossier partagé /srv/partages/$A créé (accès : groupe $A seulement)." ;;
+  *) fail "Action inconnue." ;;
+esac

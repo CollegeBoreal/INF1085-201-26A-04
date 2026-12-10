@@ -1,0 +1,14 @@
+[Unit]
+Description=Gestionnaire de comptes et permissions (projet INF1085)
+After=network.target
+
+[Service]
+User=gcomptes
+Group=gcomptes
+WorkingDirectory=/opt/gestion-comptes
+EnvironmentFile=/etc/gestion-comptes.env
+ExecStart=/usr/bin/python3 /opt/gestion-comptes/app.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
