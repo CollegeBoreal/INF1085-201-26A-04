@@ -59,7 +59,7 @@ Résultat : `active` pour les deux services.
 | `df -h /` | espace disque utilisé |
 | `systemctl is-active` | état de nginx, ssh et Node Exporter |
 
-Le script écrit d'abord dans `index.html.tmp`, puis fait un `mv` : un visiteur ne voit jamais une page à moitié écrite. La page se rafraîchit aussi dans le navigateur (balise `refresh` de 60 s).
+Le script écrit d'abord dans `index.html.tmp`, puis fait un `mv` : un visiteur ne voit jamais une page à moitié écrite. La page n'utilise pas de rafraîchissement automatique du navigateur : il interromprait la lecture (WCAG 2.2.1). Le contenu est mis à jour par le timer ; l'utilisateur recharge la page quand il le souhaite.
 
 ## 4. Automatisation avec systemd
 
@@ -124,3 +124,9 @@ Ancienne capture (premier rendu, sur Debian 13) : [`images/01-page-etat-vm.jpg`]
 - [x] Supervision avec Node Exporter (port 9100)
 - [x] Pare-feu ufw : accès web et métriques limités au réseau du collège
 - [x] Captures et fichiers de configuration dans le dépôt
+- [x] Accessibilité vérifiée : `lang="fr"`, titre, `<caption>`, `<th scope="row">`, texte en plus de la couleur, contrastes d'au moins 7:1 (vert 9,1 ; rouge 9,3 ; texte 13,5), aucun rafraîchissement automatique
+
+## Limites connues
+
+- La capture a été prise en local à partir du HTML généré sur la VM, car le port 80 n'est accessible que depuis le réseau du collège.
+- Le SSH reste ouvert à tous, par choix pour ne pas perdre l'accès pendant la configuration ; à restreindre ensuite.
