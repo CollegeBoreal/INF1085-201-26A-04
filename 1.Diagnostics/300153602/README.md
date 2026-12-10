@@ -34,9 +34,13 @@ Nous avons pris ces photos ensemble pendant le TP du groupe 2. Amirouche les a p
 
 ![Écran BIOS avec 64 Go de mémoire, photo du groupe 2 publiée par Amirouche](images/figure11.jpeg)
 
-## Formatage des disques
+## Préparation du disque pour Proxmox
 
-La preuve du formatage reste à ajouter. Le rapport du groupe documente la vérification et la réinstallation du disque.
+Lors de la séance 2.Proxmox sur `server237`, notre groupe a sélectionné dans l’installateur le volume logique `/dev/sda` de 273,40 Gio. Le récapitulatif indique `ext4` comme système de fichiers. Les captures de cette séance montrent la sélection et la configuration avant l’installation.
+
+- [Figure 5 — Sélection du volume logique de 273,40 Gio](../../2.Proxmox/300153602/images/figure5.jpeg)
+- [Figure 7 — Récapitulatif de l’installation avec ext4 sur /dev/sda](../../2.Proxmox/300153602/images/figure7.jpeg)
+- [Rapport 2.Proxmox de la séance sur server237](../../2.Proxmox/300153602/README.md)
 
 ## Photos du matériel du groupe 2
 
