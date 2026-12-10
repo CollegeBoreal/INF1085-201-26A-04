@@ -3,47 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laboratoire INF1085</title>
+  <title>Suivi des TP · INF1085</title>
   <style>
-    body { margin: 3rem auto; max-width: 48rem; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172b42; background: #eef3f8; }
-    table { width: 100%; border-collapse: collapse; background: white; }
-    th, td { text-align: left; padding: .75rem; border-bottom: 1px solid #cbd6e2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fa; color: #192c40; font: 1rem/1.5 system-ui, sans-serif; }
+    header { background: #18324e; color: #fff; }
+    header div, main { width: min(100% - 2rem, 56rem); margin: auto; }
+    header div { padding: 1.7rem 0; }
+    header p { margin: 0; color: #c4d7ed; }
+    h1 { margin: .1rem 0 0; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    main { padding: 1.5rem 0 3rem; }
+    section { background: #fff; border: 1px solid #d9e1eb; border-radius: .75rem; padding: 1.25rem; margin-bottom: 1rem; }
+    h2 { margin: 0 0 .85rem; font-size: 1.2rem; }
+    form { display: grid; grid-template-columns: 2fr 1fr auto; gap: .75rem; align-items: end; }
+    label { display: grid; gap: .3rem; font-weight: 600; min-width: 0; }
+    input, select, button { font: inherit; min-height: 2.6rem; border-radius: .4rem; padding: .45rem .65rem; }
+    input, select { min-width: 0; border: 1px solid #869bb2; background: #fff; color: inherit; }
+    button { border: 1px solid #255eb5; background: #255eb5; color: #fff; font-weight: 650; cursor: pointer; }
+    button:disabled, select:disabled { opacity: .6; cursor: wait; }
+    :focus-visible { outline: 3px solid #b54800; outline-offset: 2px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 0; border-top: 1px solid #d9e1eb; }
+    li div { overflow-wrap: anywhere; }
+    small { display: block; color: #465c71; }
+    #message { min-height: 1.5rem; margin: .5rem 0 1rem; }
+    #message[data-erreur="true"] { color: #9f251d; }
+    #vide { color: #465c71; margin-bottom: 0; }
+    footer { font-size: .9rem; }
+    a { color: #194e9d; }
+    @media (max-width: 38rem) { form { grid-template-columns: 1fr; } }
+    @media (max-width: 24rem) { li { flex-wrap: wrap; } }
   </style>
 </head>
 <body>
+  <header><div><p>INF1085 · Administration Linux</p><h1>Suivi des TP</h1></div></header>
   <main>
-    <h1>Laboratoire INF1085</h1>
-    <p>Administration Linux et virtualisation avec Proxmox.</p>
-    <table>
-      <thead><tr><th scope="col">Activité</th><th scope="col">Objectif</th></tr></thead>
-      <tbody id="activites"></tbody>
-    </table>
-    <p id="etat" role="status">Chargement des activités…</p>
-    <p><a href="api/projets">Consulter les données JSON de l’API</a></p>
-    <noscript>Activez JavaScript pour afficher les activités.</noscript>
+    <section aria-labelledby="ajout-titre">
+      <h2 id="ajout-titre">Ajouter un travail</h2>
+      <form id="ajout">
+        <label>Titre <input id="titre" name="titre" required maxlength="120" placeholder="Ex. TP Storage"></label>
+        <label>Date limite <input name="date_limite" type="date"></label>
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
+    <p id="message" role="status"></p>
+    <section aria-labelledby="liste-titre">
+      <h2 id="liste-titre">Mes travaux</h2>
+      <p id="vide">Chargement…</p>
+      <ul id="liste"></ul>
+    </section>
+    <footer><a href="api/travaux">Voir les données de l’API</a></footer>
   </main>
   <script>
-    async function chargerActivites() {
-      const etat = document.querySelector('#etat');
-      try {
-        const reponse = await fetch('api/projets');
-        if (!reponse.ok) throw new Error('Réponse HTTP ' + reponse.status);
-        const activites = await reponse.json();
-        const lignes = activites.map(({ activite, objectif }) => {
-          const ligne = document.createElement('tr');
-          for (const texte of [activite, objectif]) {
-            const cellule = ligne.insertCell();
-            cellule.textContent = texte;
-          }
-          return ligne;
-        });
-        document.querySelector('#activites').replaceChildren(...lignes);
-        etat.textContent = activites.length + ' activités chargées depuis SQLite.';
-      } catch {
-        etat.textContent = 'Impossible de charger les activités. Réessaie en actualisant la page.';
-      }
+    const formulaire = document.querySelector('#ajout');
+    const liste = document.querySelector('#liste');
+    const vide = document.querySelector('#vide');
+    const message = document.querySelector('#message');
+    const statuts = ['À faire', 'En cours', 'Terminé'];
+    const formatDate = new Intl.DateTimeFormat('fr-CA', {
+      dateStyle: 'long', timeZone: 'UTC'
+    });
+
+    function annoncer(texte, erreur = false) {
+      message.textContent = texte;
+      message.dataset.erreur = String(erreur);
     }
-    chargerActivites();
+
+    async function requete(chemin = '', methode = 'GET', donnees) {
+      const options = { method: methode };
+      if (donnees !== undefined) {
+        options.headers = { 'Content-Type': 'application/json' };
+        options.body = JSON.stringify(donnees);
+      }
+      const reponse = await fetch('api/travaux' + chemin, options);
+      const resultat = await reponse.json();
+      if (!reponse.ok) throw new Error(resultat.erreur);
+      return resultat;
+    }
+
+    function ligne(travail) {
+      const element = document.createElement('li');
+      const texte = document.createElement('div');
+      const titre = document.createElement('strong');
+      titre.textContent = travail.titre;
+      const echeance = document.createElement('small');
+      echeance.textContent = travail.date_limite
+        ? formatDate.format(new Date(travail.date_limite + 'T00:00:00Z'))
+        : 'Sans date limite';
+      texte.append(titre, echeance);
+
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', 'Statut de ' + travail.titre);
+      for (const statut of statuts) select.add(new Option(statut, statut));
+      select.value = travail.statut;
+      select.addEventListener('change', async () => {
+        select.disabled = true;
+        try {
+          const resultat = await requete('/' + travail.id, 'PATCH', { statut: select.value });
+          travail.statut = resultat.statut;
+          annoncer('Statut enregistré.');
+        } catch (erreur) {
+          select.value = travail.statut;
+          annoncer('Le statut n’a pas pu être enregistré. ' + erreur.message, true);
+        } finally {
+          select.disabled = false;
+        }
+      });
+      element.append(texte, select);
+      return element;
+    }
+
+    async function afficherTravaux() {
+      const travaux = await requete();
+      liste.replaceChildren(...travaux.map(ligne));
+      vide.textContent = 'Aucun travail pour le moment.';
+      vide.hidden = travaux.length > 0;
+    }
+
+    formulaire.addEventListener('submit', async (evenement) => {
+      evenement.preventDefault();
+      const bouton = formulaire.querySelector('button');
+      bouton.disabled = true;
+      try {
+        const donnees = Object.fromEntries(new FormData(formulaire));
+        await requete('', 'POST', donnees);
+        formulaire.reset();
+        try {
+          await afficherTravaux();
+          annoncer('Travail ajouté.');
+        } catch {
+          annoncer('Travail ajouté. Actualise la page pour le voir.', true);
+        }
+        formulaire.querySelector('#titre').focus();
+      } catch (erreur) {
+        annoncer('Le travail n’a pas pu être ajouté. ' + erreur.message, true);
+      } finally {
+        bouton.disabled = false;
+      }
+    });
+
+    afficherTravaux().catch(() => {
+      vide.textContent = 'Impossible de charger les travaux. Actualise la page pour réessayer.';
+    });
   </script>
 </body>
 </html>

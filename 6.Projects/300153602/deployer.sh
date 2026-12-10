@@ -3,40 +3,36 @@ set -eu
 
 cd "$(dirname "$0")"
 site=/etc/nginx/sites-available/default
-snippet=/etc/nginx/snippets/inf1085-api.conf
-include='    include /etc/nginx/snippets/inf1085-api.conf;'
-web=/var/www/html/inf1085
-app=/opt/inf1085-projet
-backup=$(mktemp)
-cp "$site" "$backup"
-trap 'rm -f "$backup"' EXIT
+include='    include /etc/nginx/snippets/suivi-tp.conf;'
 
-install -d -m 0755 "$app" "$web"
-install -m 0644 api.py projets.sql "$app/"
-python3 "$app/api.py" --init-db
-chmod 0644 "$app/projets.sqlite3"
-install -m 0644 inf1085-api.service /etc/systemd/system/
-systemctl daemon-reload
-systemctl enable inf1085-api
-systemctl restart inf1085-api
-curl -fs --retry 3 --retry-connrefused http://127.0.0.1:8076/inf1085/api/projets
-printf '\n'
-
-install -m 0644 inf1085-api.conf "$snippet"
 if ! grep -Fq "$include" "$site"; then
     if [ "$(grep -Ec '^[[:space:]]*root /var/www/html;' "$site")" -ne 1 ]; then
         printf '%s\n' 'Bloc Nginx introuvable de manière univoque.' >&2
         exit 1
     fi
-    sed -i '/^[[:space:]]*root \/var\/www\/html;/a\    include /etc/nginx/snippets/inf1085-api.conf;' "$site"
 fi
-if ! nginx -t || ! systemctl reload nginx; then
+
+install -d -m 0755 /opt/suivi-tp
+install -m 0644 api.py stockage.py index.html /opt/suivi-tp/
+install -m 0644 suivi-tp.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl restart suivi-tp
+curl -fs --retry 3 --retry-connrefused http://127.0.0.1:8077/api/travaux >/dev/null
+
+backup=$(mktemp)
+cp "$site" "$backup"
+trap 'rm -f "$backup"' EXIT
+install -m 0644 suivi-tp.conf /etc/nginx/snippets/
+if ! grep -Fq "$include" "$site"; then
+    sed -i '/^[[:space:]]*root \/var\/www\/html;/a\    include /etc/nginx/snippets/suivi-tp.conf;' "$site"
+fi
+
+if ! nginx -t || ! systemctl reload nginx ||
+    ! curl -fs --retry 4 --retry-all-errors http://127.0.0.1/suivi-tp/api/travaux >/dev/null; then
     cat "$backup" > "$site"
     nginx -t && systemctl reload nginx
     exit 1
 fi
-curl -fsS --retry 4 --retry-all-errors http://127.0.0.1/inf1085/api/projets >/dev/null
-install -m 0644 index.html "$web/index.html"
-systemctl is-active inf1085-api nginx
-curl -fsS http://127.0.0.1/inf1085/api/projets
-printf '\n'
+
+systemctl enable suivi-tp
+printf '%s\n' 'Application disponible sur /suivi-tp/.'

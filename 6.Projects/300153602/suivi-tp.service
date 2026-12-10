@@ -1,0 +1,12 @@
+[Unit]
+Description=Suivi des TP INF1085
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=suivi-tp
+ExecStart=/usr/bin/python3 -B /opt/suivi-tp/api.py --port 8077 --base /var/lib/suivi-tp/travaux.sqlite3
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

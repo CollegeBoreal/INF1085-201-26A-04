@@ -1,57 +1,42 @@
-# Projet 6 — Laboratoire INF1085
+# Projet 6 — Suivi des TP
 
-Ce site présente quatre travaux d’administration Linux et de virtualisation sur la VM Kali 107. Le navigateur charge les activités depuis une API Python. À chaque requête, l’API lit la table `projets` dans SQLite.
+**Meriem Abdedou · 300153602 · INF1085 Administration Linux**
 
-## Architecture
+Suivi des TP permet d’ajouter un travail, de lui attribuer une date limite facultative et de suivre son avancement. La page affiche les travaux enregistrés dans SQLite. Un changement de statut reste visible après actualisation.
 
-| Composant | Rôle |
+## Démonstration sur la VM 107
+
+1. Ouvrir [Suivi des TP](http://10.7.236.218/suivi-tp/) depuis le réseau du laboratoire ou le VPN du collège.
+2. Ajouter un travail et, si nécessaire, une date limite. Le travail apparaît avec le statut **À faire**.
+3. Changer son statut en **Terminé**, puis actualiser la page. Le statut reste enregistré.
+4. Ouvrir [les données de l’API](http://10.7.236.218/suivi-tp/api/travaux) pour voir le travail et son statut dans la réponse JSON.
+
+![Interface Suivi des TP sur la VM 107](images/suivi-tp-interface.jpg)
+
+![Réponse JSON montrant le statut enregistré](images/suivi-tp-api.jpg)
+
+## Fonctionnement
+
+| Fichier | Rôle |
 | --- | --- |
-| Nginx | Sert la page HTML et relaie les requêtes vers l’API locale. |
-| Python | Répond à `GET /inf1085/api/projets` avec une liste JSON. |
-| SQLite | Stocke l’identifiant, le nom et l’objectif de chaque activité. |
+| `index.html` | Formulaire, liste et mise à jour des statuts dans le navigateur |
+| `api.py` | API Python qui lit et modifie les travaux |
+| `stockage.py` | Création de la table SQLite, insertion et mise à jour des données |
+| `suivi-tp.conf` | Nginx relaie les requêtes sous `/suivi-tp/` vers le service Python local |
+| `suivi-tp.service` et `deployer.sh` | Installation du service et démarrage automatique sur Kali |
 
-## Déploiement sur la VM
+| Action | Requête |
+| --- | --- |
+| Lire les travaux | `GET /suivi-tp/api/travaux` |
+| Ajouter un travail | `POST /suivi-tp/api/travaux` |
+| Changer un statut | `PATCH /suivi-tp/api/travaux/ID` |
 
-Depuis le dossier de la remise, sur la VM Kali 107, installer les fichiers et initialiser la base.
+Sur la VM, SQLite conserve les données dans `/var/lib/suivi-tp/travaux.sqlite3`. Le service initialise la table au premier démarrage.
 
-```bash
-sudo install -d -m 0755 /opt/inf1085-projet /var/www/html/inf1085
-sudo install -m 0644 api.py projets.sql /opt/inf1085-projet/
-sudo python3 /opt/inf1085-projet/api.py --init-db
-sudo chmod 0644 /opt/inf1085-projet/projets.sqlite3
-sudo install -m 0644 inf1085-api.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable inf1085-api
-sudo systemctl restart inf1085-api
-sudo install -m 0644 inf1085-api.conf /etc/nginx/snippets/
-```
+## Installation
 
-Dans le bloc `server` de Nginx qui sert déjà `/var/www/html`, ajouter `include /etc/nginx/snippets/inf1085-api.conf;` une seule fois. Valider la configuration avant de remplacer la page et de recharger Nginx.
+Sur la VM Kali 107, depuis le dossier qui contient les fichiers du projet, lancer `sudo sh deployer.sh`. Le déploiement utilise Python 3, Nginx et systemd. Pour un essai local avec Python 3, lancer `python api.py` puis ouvrir [la page locale](http://127.0.0.1:8080/).
 
-```bash
-sudo nginx -t
-sudo install -m 0644 index.html /var/www/html/inf1085/index.html
-sudo systemctl reload nginx
-```
+## Vérifications réalisées
 
-## Démonstration
-
-1. Ouvrir [le site](http://10.7.236.218/inf1085/) et vérifier que les quatre activités s’affichent.
-2. Ouvrir [la réponse JSON](http://10.7.236.218/inf1085/api/projets) et vérifier que les mêmes activités y figurent.
-3. Depuis la VM, afficher les lignes de SQLite.
-
-```bash
-python3 -c 'import sqlite3; db=sqlite3.connect("file:/opt/inf1085-projet/projets.sqlite3?mode=ro", uri=True); print(*db.execute("SELECT id, activite FROM projets ORDER BY id"), sep="\n")'
-```
-
-## Résultats sur la VM 107
-
-Le test de configuration Nginx a réussi. Les services `nginx` et `inf1085-api` sont actifs. L’API renvoie les quatre activités, et le navigateur les affiche dans le tableau après les avoir chargées depuis SQLite.
-
-![Page du projet avec les quatre activités chargées depuis SQLite](images/site-sqlite.jpg)
-
-![Réponse JSON de l’API du projet](images/api-projets.jpg)
-
-## Captures du déploiement initial
-
-[Page affichée dans Chrome](6.Projects-site-deploye.png) · [Vérification du service Nginx](6.Projects-nginx-actif.png)
+Sur la VM 107, Nginx et le service `suivi-tp` étaient actifs. L’API a répondu avec le statut HTTP 200. Dans le navigateur, le travail **Démonstration — TP Storage** est resté **Terminé** après actualisation.
