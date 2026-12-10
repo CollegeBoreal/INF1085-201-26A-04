@@ -140,3 +140,12 @@ Application web (`gestion-comptes/`) : elle crée et supprime des comptes et des
 - Le serveur n'est pas accessible depuis l'extérieur ; pour une vérification à distance, un tunnel SSH vers le port 80 suffit.
 - Sécurité : l'application tourne sous un compte sans shell (`gcomptes`). Les actions système passent par un seul script (`gc-action`), seule commande autorisée en sudo, qui valide chaque nom. Le compte administrateur ne peut pas être supprimé, et nginx ni ssh ne peuvent pas être arrêtés depuis l'interface.
 - Limites : pas de jeton CSRF (la protection repose sur le mot de passe Nginx et le réseau), comptes créés sans mot de passe, pas de sauvegarde des données.
+
+
+## 8. Accès au gestionnaire
+
+- Adresse : http://10.7.236.209/gestion/ (réseau du collège uniquement)
+- - Identifiant : prof
+  - - Mot de passe : transmis séparément au professeur, il n'est pas publié dans ce dépôt.
+    - - Compte de test créé pendant la démonstration : etudiant1 (groupe finance). Il peut être supprimé depuis l'interface.
+      - 
