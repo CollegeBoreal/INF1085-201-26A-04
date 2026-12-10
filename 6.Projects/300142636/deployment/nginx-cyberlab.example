@@ -1,0 +1,14 @@
+# EXEMPLE Nginx : destination locale + authentification HTTP Basic
+server {
+    listen 127.0.0.1:8080;
+    server_name localhost;
+
+    auth_basic "CyberLab INF1085 - Acces prive";
+    auth_basic_user_file /etc/nginx/.cyberlab_htpasswd;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}

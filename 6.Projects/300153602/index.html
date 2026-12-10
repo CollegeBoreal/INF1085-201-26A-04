@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratoire INF1085</title>
+  <style>
+    body { margin: 3rem auto; max-width: 48rem; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #172b42; background: #eef3f8; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { text-align: left; padding: .75rem; border-bottom: 1px solid #cbd6e2; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Laboratoire INF1085</h1>
+    <p>Administration Linux et virtualisation avec Proxmox.</p>
+    <table>
+      <thead><tr><th scope="col">Activité</th><th scope="col">Objectif</th></tr></thead>
+      <tbody id="activites"></tbody>
+    </table>
+    <p id="etat" role="status">Chargement des activités…</p>
+    <p><a href="api/projets">Consulter les données JSON de l’API</a></p>
+    <noscript>Activez JavaScript pour afficher les activités.</noscript>
+  </main>
+  <script>
+    async function chargerActivites() {
+      const etat = document.querySelector('#etat');
+      try {
+        const reponse = await fetch('api/projets');
+        if (!reponse.ok) throw new Error('Réponse HTTP ' + reponse.status);
+        const activites = await reponse.json();
+        const lignes = activites.map(({ activite, objectif }) => {
+          const ligne = document.createElement('tr');
+          for (const texte of [activite, objectif]) {
+            const cellule = ligne.insertCell();
+            cellule.textContent = texte;
+          }
+          return ligne;
+        });
+        document.querySelector('#activites').replaceChildren(...lignes);
+        etat.textContent = activites.length + ' activités chargées depuis SQLite.';
+      } catch {
+        etat.textContent = 'Impossible de charger les activités. Réessaie en actualisant la page.';
+      }
+    }
+    chargerActivites();
+  </script>
+</body>
+</html>
