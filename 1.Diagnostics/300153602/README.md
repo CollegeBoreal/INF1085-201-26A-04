@@ -4,9 +4,9 @@
 
 ## Situation de départ
 
-Le laboratoire porte sur un HP ProLiant DL360 G6 dont le démarrage posait problème après l’ajout d’un deuxième processeur. J’ai organisé les observations autour de trois questions. Quels composants ont été inspectés ? Jusqu’où le serveur est-il arrivé au démarrage ? Quelles étapes de préparation du stockage sont visibles ?
+Le HP ProLiant DL360 G6 présentait un problème de démarrage après l’ajout d’un deuxième processeur. Le diagnostic vise à déterminer si l’échec du POST est lié au processeur ajouté, à son socket ou à la mémoire associée. La vérification du stockage permet ensuite d’identifier un volume logique utilisable par l’installateur de Proxmox.
 
-Les photos ci-dessous proviennent de la séance du **groupe 2** et sont également documentées dans le [rapport de Noureddine Kheloufi](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/1.Diagnostics/300151753/README.md).
+Photos de la séance du **groupe 2**.
 
 ## 1. Composants examinés
 
@@ -16,13 +16,19 @@ Le processeur et la mémoire interviennent dès l’autotest matériel. Les disq
 
 *Figure 1. Processeur retiré pour l’inspection.*
 
+Le retrait du dissipateur donne accès au processeur et à son socket. Cette inspection permet de chercher une broche endommagée ou un mauvais positionnement. Au remontage, le dissipateur doit être correctement fixé pour évacuer la chaleur. La photo documente le retrait du processeur. L’état des broches et le résultat de son essai restent à relever.
+
 ![Barrettes mémoire hors du serveur](images/04-barrettes-memoire.jpg)
 
 *Figure 2. Barrettes mémoire retirées. La photo montre les modules disponibles pendant l’inspection.*
 
+Pour le test avec un seul processeur, il faut utiliser une barrette connue comme fonctionnelle et la placer dans l’emplacement indiqué sur le schéma de peuplement. Garder cette barrette dans le même emplacement pendant les essais permet de comparer les processeurs en changeant un seul composant à la fois.
+
 ![Trois disques dans leurs tiroirs](images/01-disques-sas.jpg)
 
 *Figure 3. Trois disques SAS dans leurs tiroirs.*
+
+Le retrait des disques permet un essai de démarrage centré sur le POST. Si l’écran du POST apparaît sans disque, le serveur a pu commencer ses vérifications matérielles. L’absence d’un système à démarrer est alors attendue. Après remise en place des disques, le contrôleur permet de vérifier leur détection et la présence d’un volume logique.
 
 ![Carte retirée pendant l’inspection du stockage](images/02-module-raid.jpg)
 
@@ -42,7 +48,15 @@ La figure 6 montre le BIOS du **DL360 G6** avec **8 192 Mo de mémoire configur�
 
 *Figure 6. Relevé du BIOS avec un seul processeur indiqué.*
 
-Pour déterminer si le deuxième processeur est en cause, il faudrait comparer les deux processeurs dans le premier socket, avec la même barrette mémoire et le même emplacement. Les photos confirment l’accès à des écrans de démarrage et du BIOS. Le résultat de cet essai comparatif reste à confirmer.
+Pour isoler la panne, le test de référence consiste à démarrer avec le premier processeur et une barrette fonctionnelle. On essaie ensuite le deuxième processeur dans le même socket en gardant la même mémoire.
+
+| Résultat du test comparatif | Interprétation |
+| --- | --- |
+| Le premier processeur permet d’atteindre le POST et le deuxième échoue dans la même configuration. | Le deuxième processeur ou sa compatibilité devient la première piste. |
+| Les deux processeurs fonctionnent séparément dans le premier socket, mais le démarrage échoue lorsqu’ils sont installés ensemble. | Vérifier le deuxième socket et le placement des barrettes associées. |
+| Le serveur affiche son inventaire matériel, puis signale une erreur de démarrage. | Relever le message et poursuivre l’analyse du stockage ou de l’ordre de démarrage. |
+
+Les photos attestent que le serveur a affiché un écran POST et qu’un accès au BIOS a été observé. Le résultat du test comparatif reste à confirmer.
 
 ## 3. Préparation du stockage
 
@@ -58,9 +72,11 @@ L’écran suivant présente un **volume logique RAID 5** d’une taille affich�
 
 *Figure 8. Volume RAID 5 proposé dans ORCA.*
 
+Une photo complémentaire du groupe 2 montre la sélection de trois disques SAS de 146,8 Go et du niveau RAID 5 dans ORCA. Le RAID 5 répartit les données et la parité sur les disques. La capacité équivalente à un disque sert à la parité, ce qui permet de tolérer la panne d’un disque. Le contrôleur présente l’ensemble à l’installateur comme un volume logique. [Photo de la sélection dans ORCA](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/1.Diagnostics/300151753/images/S%C3%A9lection%20des%20disques%20pour%20le%20RAID%205.jpg)
+
 ## 4. Système de fichiers et installation
 
-Dans mon rapport **2.Proxmox**, une première capture montre le volume logique `/dev/sda` de **273,40 Gio** sélectionné dans l’installateur. Le récapitulatif de `server237` indique **ext4** sur ce disque. Ces écrans montrent les paramètres choisis avant l’installation. Aucune des photos fournies ne montre l’exécution du formatage.
+Dans mon rapport **2.Proxmox**, une première capture montre que l’installateur reconnaît le volume logique `/dev/sda` de **273,40 Gio**. Le récapitulatif de `server237` indique **ext4** pour le disque sélectionné. Le contrôleur RAID regroupe les disques physiques en un volume logique. Le formatage sert ensuite à créer la structure ext4 sur une partition du volume pour que le système puisse y écrire ses fichiers. Les deux captures montrent les paramètres choisis avant l’installation. L’exécution du formatage reste sans capture.
 
 - [Volume logique sélectionné dans l’installateur](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/2.Proxmox/300153602/images/figure5.jpeg)
 - [Récapitulatif du choix d’ext4](https://github.com/CollegeBoreal/INF1085-201-26A-04/blob/main/2.Proxmox/300153602/images/figure7.jpeg)
