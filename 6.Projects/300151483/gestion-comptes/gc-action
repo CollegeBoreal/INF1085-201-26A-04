@@ -13,6 +13,7 @@ case "$ACTION" in
     valid "$A"; id "$A" >/dev/null 2>&1 && fail "L'utilisateur $A existe déjà."
     useradd -m -s /bin/bash "$A"; log "creer-utilisateur $A"; echo "Utilisateur $A créé (mot de passe verrouillé)." ;;
   supprimer-utilisateur)
+    valid "$A"; [ "$A" = b300151483 ] && fail "Compte administrateur protégé : suppression refusée."
     valid "$A"; id "$A" >/dev/null 2>&1 || fail "L'utilisateur $A n'existe pas."
     userdel "$A"; log "supprimer-utilisateur $A"; echo "Utilisateur $A supprimé (dossier personnel conservé)." ;;
   creer-groupe)
@@ -33,5 +34,10 @@ case "$ACTION" in
     valid "$A"; getent group "$A" >/dev/null || fail "Créez d'abord le groupe $A."
     install -d -m 2770 -o root -g "$A" "/srv/partages/$A"
     log "creer-partage /srv/partages/$A (groupe $A)"; echo "Dossier partagé /srv/partages/$A créé (accès : groupe $A seulement)." ;;
+  service)
+    case "$B" in start|stop|restart) ;; *) fail "Verbe inconnu (start, stop ou restart)." ;; esac
+    case "$A" in nginx|ssh|prometheus-node-exporter|etat-vm.timer) ;; *) fail "Service non géré par cette application." ;; esac
+    if [ "$B" = stop ] && { [ "$A" = nginx ] || [ "$A" = ssh ]; }; then fail "Arrêt refusé : coupe l'accès au serveur."; fi
+    systemctl "$B" "$A"; log "service $B $A"; echo "$A : $B effectué." ;;
   *) fail "Action inconnue." ;;
 esac

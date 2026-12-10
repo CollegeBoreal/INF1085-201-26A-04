@@ -13,7 +13,7 @@ from flask import Flask, request, redirect, render_template, flash
 LOG = "/var/log/gestion-comptes.log"
 PARTAGES = "/srv/partages"
 ACTIONS = {"creer-utilisateur", "supprimer-utilisateur", "creer-groupe",
-           "supprimer-groupe", "ajouter-membre", "retirer-membre", "creer-partage"}
+           "supprimer-groupe", "ajouter-membre", "retirer-membre", "creer-partage", "service"}
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("GC_SECRET", "a-changer")
@@ -23,6 +23,17 @@ def lancer(*args):
     r = subprocess.run(["sudo", "-n", "/usr/local/sbin/gc-action", *args],
                        capture_output=True, text=True, timeout=20)
     return r.returncode == 0, (r.stdout + r.stderr).strip()
+
+
+SERVICES = ["nginx", "ssh", "prometheus-node-exporter", "etat-vm.timer"]
+
+
+def services():
+    out = []
+    for s in SERVICES:
+        r = subprocess.run(["systemctl", "is-active", s], capture_output=True, text=True)
+        out.append((s, r.stdout.strip() or "inconnu"))
+    return out
 
 
 def utilisateurs():
@@ -54,7 +65,7 @@ def partages():
 @app.get("/")
 def index():
     return render_template("index.html", users=utilisateurs(), groups=groupes(),
-                           shares=partages(), log=journal())
+                           shares=partages(), log=journal(), services=services())
 
 
 @app.post("/action")
@@ -64,6 +75,8 @@ def action():
         flash("Action refusée.", "erreur")
         return redirect("./")
     args = [a] + [request.form.get(k, "").strip() for k in ("nom", "groupe") if request.form.get(k)]
+    if a == "service":
+        args = [a, request.form.get("nom", ""), request.form.get("verbe", "")]
     if a in ("ajouter-membre", "retirer-membre"):
         args = [a, request.form.get("nom", "").strip(), request.form.get("groupe", "").strip()]
     ok, msg = lancer(*args)

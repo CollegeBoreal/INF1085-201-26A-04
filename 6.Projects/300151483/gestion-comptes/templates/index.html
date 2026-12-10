@@ -3,30 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestionnaire de comptes</title>
+<title>Gestionnaire de comptes - jardin Linux</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f4f6f9;color:#1d2530;margin:0;padding:24px;line-height:1.5}
-h1{color:#0b4f9c;font-size:1.6rem;margin-top:0}
-h2{font-size:1.2rem;color:#0b4f9c;border-bottom:2px solid #d5dbe4;padding-bottom:4px}
-section{background:#fff;border:1px solid #9aa5b5;border-radius:6px;padding:16px;margin-bottom:20px}
-table{border-collapse:collapse;width:100%}
-caption{text-align:left;font-weight:bold;margin-bottom:6px}
-td,th{border:1px solid #9aa5b5;padding:6px 10px;text-align:left}
-th{background:#e8f0fb}
-label{display:block;font-weight:600;margin-top:8px}
-input,select{font:inherit;padding:6px;border:1px solid #5b6675;border-radius:4px;min-width:220px}
-button{font:inherit;background:#0b4f9c;color:#fff;border:0;border-radius:4px;padding:7px 14px;margin-top:10px;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0b4f9c;outline-offset:2px}
-.msg{padding:10px;border-radius:4px;margin-bottom:10px}
-.ok{background:#e7f6ec;color:#14532d;border:1px solid #14532d}
-.erreur{background:#fbeaea;color:#8b1a10;border:1px solid #8b1a10}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-pre{background:#1e2633;color:#d8e2f0;padding:12px;border-radius:4px;overflow:auto;font-size:13px;white-space:pre-wrap}
+:root{--vert:#1f6b3a;--vert-clair:#7bd389;--terre:#5a3e2b;--fond:#0e2a1d;--verre:rgba(255,255,255,.12);--texte:#f3fbf5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,Segoe UI,Arial,sans-serif;color:var(--texte);
+background:radial-gradient(circle at 20% 10%,#2f8f55 0,transparent 40%),radial-gradient(circle at 85% 90%,#8a6a3f 0,transparent 35%),linear-gradient(160deg,#0e2a1d,#15402b 55%,#1b3a26);padding:28px;position:relative;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:1200px;margin:auto}
+h1{font-size:2rem;margin:0 0 4px;color:#fff}
+.sous{color:var(--vert-clair);margin:0 0 22px}
+h2{font-size:1.2rem;color:var(--vert-clair);margin:0 0 12px}
+section{background:var(--verre);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+table{border-collapse:collapse;width:100%;background:rgba(0,0,0,.15);border-radius:10px;overflow:hidden}
+caption{text-align:left;font-weight:600;padding:6px 0;color:#dff5e4}
+td,th{padding:8px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
+th{background:rgba(123,211,137,.18)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:#dff5e4}
+input,select{font:inherit;padding:8px 10px;border:1px solid rgba(255,255,255,.35);border-radius:10px;min-width:220px;background:rgba(0,0,0,.25);color:#fff}
+select option{color:#000}
+button{font:inherit;font-weight:600;background:linear-gradient(135deg,#3fae63,#1f6b3a);color:#fff;border:0;border-radius:10px;padding:9px 16px;margin:10px 6px 0 0;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+button.secondaire{background:linear-gradient(135deg,#a4733e,#5a3e2b)}
+button.danger{background:linear-gradient(135deg,#c0583c,#7a2e1d)}
+:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+.msg{padding:12px 16px;border-radius:12px;margin-bottom:12px;font-weight:600}
+.ok{background:rgba(63,174,99,.25);border:1px solid #7bd389}
+.erreur{background:rgba(192,88,60,.3);border:1px solid #f0a58f}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.9rem;font-weight:700}
+.actif{background:#7bd389;color:#0e2a1d}
+.arret{background:#f0a58f;color:#3a0f05}
+td select{min-width:0;width:100%;max-width:200px}
+pre{background:rgba(0,0,0,.35);padding:12px;border-radius:12px;overflow:auto;font-size:13px;white-space:pre-wrap;color:#d6f5dd}
+.feuilles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.feuilles span{position:absolute;top:-50px;font-size:22px;opacity:.7;animation:tomber linear infinite}
+@keyframes tomber{0%{transform:translateY(0) rotate(0deg) translateX(0)}50%{transform:translateY(55vh) rotate(180deg) translateX(30px)}100%{transform:translateY(115vh) rotate(360deg) translateX(-20px)}}
+@media (prefers-reduced-motion: reduce){.feuilles{display:none}button{transition:none}}
 </style>
 </head>
 <body>
+<div class="feuilles" aria-hidden="true">
+{% for i in range(14) %}<span style="left:{{ (i*71) % 100 }}%;animation-delay:-{{ i*1.3 }}s;animation-duration:{{ 10 + (i % 5) * 2 }}s">{{ ['🍃','🌿','🍂','🌱'][i % 4] }}</span>{% endfor %}
+</div>
 <main>
-<h1>Gestionnaire de comptes et permissions</h1>
+<h1>Gestionnaire de comptes et services</h1>
+<p class="sous">Administration Linux de la VM b300151483, avec une touche de nature.</p>
 {% with messages = get_flashed_messages(with_categories=true) %}
   {% for cat, m in messages %}
   <div class="msg {{ cat }}" role="status">{{ m }}</div>
@@ -34,8 +55,35 @@ pre{background:#1e2633;color:#d8e2f0;padding:12px;border-radius:4px;overflow:aut
 {% endwith %}
 
 <div class="grille">
+<section aria-labelledby="h-services">
+<h2 id="h-services">🌿 Services du serveur</h2>
+<table>
+<caption>État des services</caption>
+<tr><th scope="col">Service</th><th scope="col">État</th><th scope="col">Action</th></tr>
+{% for nom, etat in services %}
+<tr>
+  <td>{{ nom }}</td>
+  <td><span class="badge {{ 'actif' if etat == 'active' else 'arret' }}">{{ 'En marche' if etat == 'active' else etat }}</span></td>
+  <td>
+    <form method="post" action="action" style="margin:0">
+      <input type="hidden" name="action" value="service">
+      <input type="hidden" name="nom" value="{{ nom }}">
+      <select name="verbe" aria-label="Action pour {{ nom }}">
+        <option value="restart">Redémarrer</option>
+        {% if nom not in ('nginx', 'ssh') %}<option value="stop">Arrêter</option>{% endif %}
+        <option value="start">Démarrer</option>
+      </select>
+      <button class="secondaire" type="submit">Appliquer</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+<p>Nginx et SSH ne peuvent pas être arrêtés ici : cela couperait l'accès à l'application.</p>
+</section>
+
 <section aria-labelledby="h-users">
-<h2 id="h-users">Utilisateurs</h2>
+<h2 id="h-users">👤 Utilisateurs</h2>
 <form method="post" action="action">
   <input type="hidden" name="action" value="creer-utilisateur">
   <label for="u-nom">Nouvel utilisateur</label>
@@ -51,12 +99,12 @@ pre{background:#1e2633;color:#d8e2f0;padding:12px;border-radius:4px;overflow:aut
   <input type="hidden" name="action" value="supprimer-utilisateur">
   <label for="u-del">Supprimer un utilisateur</label>
   <select id="u-del" name="nom">{% for u in users %}<option value="{{ u.pw_name }}">{{ u.pw_name }}</option>{% endfor %}</select>
-  <button type="submit">Supprimer</button>
+  <button class="danger" type="submit">Supprimer</button>
 </form>
 </section>
 
 <section aria-labelledby="h-groups">
-<h2 id="h-groups">Groupes</h2>
+<h2 id="h-groups">🌳 Groupes</h2>
 <form method="post" action="action">
   <input type="hidden" name="action" value="creer-groupe">
   <label for="g-nom">Nouveau groupe</label>
@@ -77,11 +125,10 @@ pre{background:#1e2633;color:#d8e2f0;padding:12px;border-radius:4px;overflow:aut
   <button type="submit">Ajouter au groupe</button>
 </form>
 </section>
-</div>
 
 <section aria-labelledby="h-shares">
-<h2 id="h-shares">Dossiers partagés</h2>
-<p>Chaque dossier partagé est accessible seulement au groupe du même nom (permissions 2770).</p>
+<h2 id="h-shares">🍀 Dossiers partagés</h2>
+<p>Accès réservé au groupe du même nom (permissions 2770).</p>
 <form method="post" action="action">
   <input type="hidden" name="action" value="creer-partage">
   <label for="p-grp">Groupe propriétaire</label>
@@ -92,10 +139,11 @@ pre{background:#1e2633;color:#d8e2f0;padding:12px;border-radius:4px;overflow:aut
 </section>
 
 <section aria-labelledby="h-log">
-<h2 id="h-log">Journal des actions</h2>
+<h2 id="h-log">📜 Journal des actions</h2>
 <pre>{% for line in log %}{{ line }}{% else %}Aucune action enregistrée.
 {% endfor %}</pre>
 </section>
+</div>
 </main>
 </body>
 </html>
