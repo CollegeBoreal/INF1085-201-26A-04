@@ -20,9 +20,9 @@ function Write-LabParticipationHeader {
     Write-Output "| Appréciation       | Signification                       |"
     Write-Output "|--------------------|-------------------------------------|"
     Write-Output "| ❌                 | Rien dans `README.md`               |"
-    Write-Output "| 🥉                 | NVMe Storage Créé                   |"
-    Write-Output "| 🥈                 | VM Storage assigné à NVMe           |"
-    Write-Output "| 🥇                 | Local LVM Storage libéré            |"
+    Write-Output "| 🥉                 | Utilisation de sa machine virtuelle ou gestionnaire de VMs |"
+    Write-Output "| 🥈                 | Installation de packages Linux (Web, App) |"
+    Write-Output "| 🥇                 | Ayant Accès API ou Base de données        |"
     Write-Output "| 🏆                 | `README.md` impeccable              |"
 
 }
