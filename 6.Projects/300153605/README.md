@@ -245,12 +245,4 @@ J'ai réussi à installer GLPI, créer des utilisateurs, enregistrer un ordinate
 
 Mon application est fonctionnelle et les tests réalisés sont réussis.
 
-## 📚 Références
 
-- https://glpi-install.readthedocs.io/
-- https://github.com/glpi-project/glpi
-- https://www.debian.org/doc/
-
----
-
-**Siham Ighmouracene – Collège Boréal – 2026**
