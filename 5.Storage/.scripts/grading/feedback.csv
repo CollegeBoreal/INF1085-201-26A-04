@@ -14,7 +14,7 @@
 "300151589","🥉","2️⃣ La doc est correcte mais le storage (nvme) est faux ❌ "
 "300151753","🥈","2️⃣ Local LVM Storage NON libéré ❌ "
 "300151834","🏆","2️⃣ Parfait"
-"300152247",":x:","1️⃣ Rien À corriger"
+"300152247","🛑","2️⃣ Je suis confus: tu es assigné à server238 et tes images montrent opérations sur server237 ❌  "
 "300153401",":x:","2️⃣ TOUJOURS Rien À corriger"
 "300153602","🥈","2️⃣ Local LVM Storage NON libéré ❌ "
 "300153605","🥈","1️⃣ Local LVM Storage NON libéré ❌ "
