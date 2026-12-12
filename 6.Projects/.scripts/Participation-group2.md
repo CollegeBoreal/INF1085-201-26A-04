@@ -17,9 +17,9 @@
 | Appréciation       | Signification                       |
 |--------------------|-------------------------------------|
 | ❌                 | Rien dans README.md               |
-| 🥉                 | NVMe Storage Créé                   |
-| 🥈                 | VM Storage assigné à NVMe           |
-| 🥇                 | Local LVM Storage libéré            |
+| 🥉                 | Utilisation de sa machine virtuelle ou gestionnaire de VMs |
+| 🥈                 | Installation de packages Linux (Web, App) |
+| 🥇                 | Ayant Accès API ou Base de données        |
 | 🏆                 | README.md impeccable              |
 
 ## :gear: Configuration
