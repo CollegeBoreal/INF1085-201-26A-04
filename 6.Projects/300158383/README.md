@@ -4,11 +4,11 @@
 **Numéro étudiant** — 300158383  
 **Cours** — INF1085 – Administration Linux  
 **VM** — 104 (`salma`) sur `server1` — `10.7.236.234`  
-**État** — page et script prêts, déploiement de Nginx en attente de l'accès root de la VM
+**État** — Nginx installé sur la VM 104 ; page publiée et vérifiée dans le navigateur à `http://10.7.236.234/` (2 décembre 2026)
 
 ## 1. Introduction et objectifs
 
-Le projet est un mini-site interne qui présente mes activités du cours INF1085. Il doit être servi par **Nginx** depuis ma VM Debian 13 (VM 104) et être consultable depuis un poste du réseau du laboratoire.
+Le projet est un mini-site interne qui présente la Kabylie en kabyle (« Tamurt n Leqbayel »). Il est servi par **Nginx** depuis ma VM Debian 13 (VM 104) et consultable depuis un poste du réseau du laboratoire.
 
 - Installer Nginx et l'activer au démarrage.
 - Publier la page `index.html` dans `/var/www/html`.
@@ -36,11 +36,11 @@ Poste du labo ──HTTP:80──► VM 104 (Debian 13, 10.7.236.234) ──► 
 
 ### 4. La page du site
 
-Le fichier [`index.html`](index.html) contient le titre **Laboratoire INF1085** et un tableau de mes six activités du cours.
+Le fichier [`index.html`](index.html) est la page publiée : elle présente la Kabylie en kabyle (« Tamurt n Leqbayel ») avec un tableau de géographie. Une première version de la page, « Laboratoire INF1085 », listait mes six activités du cours.
 
 ![Capture 1](images/01-apercu-page.png)
 
-Capture 1 · Aperçu de `index.html` : titre « Laboratoire INF1085 » et tableau des activités.
+Capture 1 · Première version de la page : titre « Laboratoire INF1085 » et tableau des activités.
 
 ### 5. Le script de déploiement
 
@@ -78,23 +78,28 @@ Capture 2 · `md5sum` sur la VM 104 : `deploy-nginx.sh` et `index.html` sont bie
 
 ### 7. Lancement
 
-Le script se lance en root :
+Après avoir obtenu l'accès root sur la VM, le script a été lancé en root :
 
 ```bash
 su -c 'bash /home/salma/projet/deploy-nginx.sh'
 ```
 
-> Étape en attente : le compte `salma` n'est pas dans le groupe `sudo` et le mot de passe root de la VM n'a pas été accepté. L'accès root a été demandé au professeur ; les résultats et captures seront ajoutés ici dès le déploiement.
+Nginx a été installé et activé, et la page a été publiée dans `/var/www/html`. Le contenu final de la page présente la Kabylie en kabyle (« Tamurt n Leqbayel »).
 
-## 8. Vérifications prévues
+### 8. Résultat
 
-| **Commande**                         | **Élément à vérifier**                    | **Résultat** |
-|--------------------------------------|-------------------------------------------|--------------|
-| `nginx -t`                           | `syntax is ok` / `test is successful`     | ⏳           |
-| `systemctl is-active nginx`          | `active`                                  | ⏳           |
-| `curl http://localhost/`             | `HTTP 200` et titre « Laboratoire INF1085 » | ⏳         |
-| `ss -ltnp \| grep ':80 '`            | Nginx écoute sur le port 80               | ⏳           |
-| `http://10.7.236.234/` (navigateur)  | Titre et tableau affichés                 | ⏳           |
+La page s'affiche dans le navigateur à l'adresse `http://10.7.236.234/`, ce qui confirme que Nginx sert bien le site sur le port 80 de la VM 104.
+
+![Capture 3](images/03-page-navigateur.png)
+
+Capture 3 · La page « Tamurt n Leqbayel » servie par Nginx, ouverte dans le navigateur à `http://10.7.236.234/` (2 décembre 2026).
+
+| **Vérification**                      | **Élément vérifié**                         | **Résultat** |
+|---------------------------------------|---------------------------------------------|--------------|
+| Installation de Nginx                 | Paquet installé par `deploy-nginx.sh`       | ✅           |
+| `http://10.7.236.234/` (navigateur)   | Titre et tableau de la page affichés        | ✅ (capture 3) |
+
+> Pour consulter le site, la VM 104 doit être démarrée dans Proxmox (`10.7.236.240`). Nginx est activé avec `systemctl enable --now nginx` et redémarre donc automatiquement avec la VM.
 
 ## 9. Problèmes rencontrés
 
@@ -102,8 +107,8 @@ su -c 'bash /home/salma/projet/deploy-nginx.sh'
 |------------------------------------------------|---------------------------------------------------|---------------------------------------------------|
 | Pas de résolution de noms dans la VM (`wget`)  | Le DNS `192.168.100.1` ne répond pas              | DNS `8.8.8.8` et `1.1.1.1` dans NetworkManager    |
 | Caractères répétés en tapant dans la console noVNC | Répétition automatique des touches de GNOME   | `gsettings set org.gnome.desktop.peripherals.keyboard repeat false` |
-| `su: Échec de l'authentification`              | Mot de passe root de la VM inconnu, pas de `sudo` | Accès root demandé au professeur                  |
+| `su: Échec de l'authentification`              | Pas d'accès root au départ, pas de `sudo`         | Accès root obtenu, puis script lancé en root      |
 
 ## 10. Conclusion
 
-La page `index.html` et le script de déploiement sont prêts et copiés sur la VM 104, qui a accès à Internet. Il reste à lancer le script en root pour installer Nginx, publier la page et faire les vérifications de la section 8.
+Le site est déployé sur la VM 104 : Nginx est installé, activé au démarrage, et sert la page à l'adresse `http://10.7.236.234/`, comme le montre la capture 3. Les fichiers `index.php` et `init-db.sh` (version PHP + SQLite) sont aussi préparés dans ce dossier pour une prochaine étape.
