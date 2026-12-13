@@ -27,6 +27,7 @@ sudo nmcli connection modify "Wired connection 1" ipv4.method manual ipv4.addres
 sudo nmcli connection up "Wired connection 1"
 ip -br -4 addr show dev ens18
 ```
+![VM 105 zizou dans Proxmox](images/vm105-proxmox.png)
 
 L’interface `ens18` affichait `UP` avec l’adresse `10.7.236.232/23`. L’hôte Proxmox ne pouvait toutefois pas joindre la VM. La vérification sur `server1` a montré que le port virtuel `fwpr105p0` n’était pas rattaché à `vmbr0`. Après un arrêt complet suivi d’un démarrage de la VM 105, le test du port SSH depuis mon PC Windows a réussi.
 
@@ -40,6 +41,10 @@ ssh zizou@10.7.236.232
 ```
 
 Le test a affiché `TcpTestSucceeded : True`. La connexion avec mon mot de passe a ouvert une session Debian avec l’invite `zizou@zizou:~$`.
+
+![Adresse fixe de la VM 105 sur ens18](images/vm105-ip.png)
+
+![Connexion SSH réussie depuis Windows](images/vm105-ssh.png)
 
 ## 4. Vérification de la clé publique de l’enseignant
 
@@ -56,3 +61,5 @@ SHA256:QjsnIAs7R7me0iGwUyFxHcoD4mLZZGfChh3OSCcDTVE
 ```
 
 L’enseignant peut vérifier l’authentification avec sa clé depuis le réseau du laboratoire en utilisant `ssh zizou@10.7.236.232`.
+
+![Empreinte de la clé publique du professeur](images/vm105-cle-prof.png)
