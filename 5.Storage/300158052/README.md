@@ -12,3 +12,19 @@ Dans l’onglet Hardware, le disque actif `scsi0` est sur
 sur `local-lvm` sous `Unused Disk 0`.
 
 ![Configuration du stockage de la VM 105](images/vm105-stockage.webp)
+
+## Vérification après le déplacement
+
+Depuis le shell du nœud Proxmox `server1`, j’ai exécuté les commandes suivantes.
+
+```bash
+qm list | awk 'NR == 1 || $1 == 105'
+qm config 105 | grep '^scsi0:'
+pvesm list nvme-storage --vmid 105
+```
+
+- `qm list` confirme que la VM 105 (`zizou`) est en cours d’exécution (`running`).
+- `qm config 105` confirme que le disque système `scsi0` de 32 Gio est sur `nvme-storage:vm-105-disk-0`.
+- `pvesm list` confirme que le volume est présent sur `nvme-storage` et associé à la VM 105.
+
+![Vérification de la VM 105 et de son disque sur nvme-storage](images/vm105-verification.webp)
