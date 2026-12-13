@@ -1,7 +1,7 @@
 # 🛡️ CyberLab — Centre de supervision et de cybersécurité Linux
 
 **🌐 [Voir la démo interactive de CyberLab (GitHub Pages)](https://murtada-nmd.github.io/cyberlab-demo/)**  
-*Cette URL sera opérationnelle après publication de la démo dans un dépôt personnel `Murtada-Nmd/cyberlab-demo`. La démo affiche des données fictives et ne donne aucun accès à la VM.*
+
 
 **Cours :** INF1085 — Laboratoire Linux / virtualisation  
 **Projet :** Tableau de bord de supervision et sécurité défensive  
