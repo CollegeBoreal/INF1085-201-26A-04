@@ -1,4 +1,4 @@
-# Precision au 12-12-2026 20:17
+# Precision au 16-12-2026 09:49
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -42,12 +42,12 @@
 | 24 | [300155881](../300155881/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500665?s=460&v=4' width=20 height=20></image>](https://github.com/fairouz97) | ubuntu@10.7.236.224 | [10.7.236.239](https://10.7.236.239:8006) | 300155881 | :white_check_mark: |
 | 25 | [300155884](../300155884/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266604081?s=460&v=4' width=20 height=20></image>](https://github.com/patricia-nguemedzi) | ubuntu@10.7.236.225 | [10.7.236.239](https://10.7.236.239:8006) | 300155884 | :white_check_mark: |
 | 26 | [300156533](../300156533/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231499534?s=460&v=4' width=20 height=20></image>](https://github.com/raoufrm-4) | abderraouf@10.7.236.226 | [10.7.236.239](https://10.7.236.239:8006) | 300156533 | :white_check_mark: |
-| 27 | [300156627](../300156627/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/118176543?s=460&v=4' width=20 height=20></image>](https://github.com/rougaiyatoudiallo) | rougaiyatoudiallo@10.7.236.227 | [10.7.236.239](https://10.7.236.239:8006) | 300156627 | :no_entry: |
+| 27 | [300156627](../300156627/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/118176543?s=460&v=4' width=20 height=20></image>](https://github.com/rougaiyatoudiallo) | rougaiyatoudiallo@10.7.236.227 | [10.7.236.239](https://10.7.236.239:8006) | 300156627 | :white_check_mark: |
 | 28 | [300157287](../300157287/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501940?s=460&v=4' width=20 height=20></image>](https://github.com/Cheikau) | ibrahim@10.7.236.228 | [10.7.236.240](https://10.7.236.240:8006) | 101 | :no_entry: |
 | 29 | [300157334](../300157334/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231569676?s=460&v=4' width=20 height=20></image>](https://github.com/laalahamdaoui16-alt) | laala2000@10.7.236.229 | [10.7.236.240](https://10.7.236.240:8006) | 100 | :no_entry: |
 | 30 | [300157440](../300157440/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231572368?s=460&v=4' width=20 height=20></image>](https://github.com/Houssam-eddinerachdi) | b300157440@10.7.236.230 | [10.7.236.240](https://10.7.236.240:8006) | 106 | :no_entry: |
 | 31 | [300157736](../300157736/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231500022?s=460&v=4' width=20 height=20></image>](https://github.com/souhilaazzouz036-tech) | souhila@10.7.236.231 | [10.7.236.240](https://10.7.236.240:8006) | 110 | :white_check_mark: |
-| 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | zizou@10.7.236.232 | [10.7.236.240](https://10.7.236.240:8006) | 105 | :no_entry: |
+| 32 | [300158052](../300158052/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/121287922?s=460&v=4' width=20 height=20></image>](https://github.com/zizoubouchelkia) | zizou@10.7.236.232 | [10.7.236.240](https://10.7.236.240:8006) | 105 | :white_check_mark: |
 | 33 | [300158185](../300158185/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939280?s=460&v=4' width=20 height=20></image>](https://github.com/Mohammed-mati) | mohammed18@10.7.236.233 | [10.7.236.240](https://10.7.236.240:8006) | 102 | :no_entry: |
 | 34 | [300158383](../300158383/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/231501135?s=460&v=4' width=20 height=20></image>](https://github.com/salmabaali) | salma@10.7.236.234 | [10.7.236.240](https://10.7.236.240:8006) | 104 | :no_entry: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 22 📈 64.71% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{34} s_i\$ = 24 📈 70.59% |
